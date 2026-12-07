@@ -1,0 +1,100 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ManageAmaiLambdasAndLayers",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:CreateFunction",
+        "lambda:UpdateFunctionCode",
+        "lambda:UpdateFunctionConfiguration",
+        "lambda:GetFunction",
+        "lambda:GetFunctionConfiguration",
+        "lambda:ListFunctions",
+        "lambda:PublishVersion",
+        "lambda:CreateFunctionUrlConfig",
+        "lambda:UpdateFunctionUrlConfig",
+        "lambda:GetFunctionUrlConfig",
+        "lambda:AddPermission",
+        "lambda:PublishLayerVersion",
+        "lambda:GetLayerVersion"
+      ],
+      "Resource": [
+        "arn:aws:lambda:us-east-1:095192198510:function:amai-*",
+        "arn:aws:lambda:us-east-1:095192198510:layer:boto3-compatible",
+        "arn:aws:lambda:us-east-1:095192198510:layer:boto3-compatible:*"
+      ]
+    },
+    {
+      "Sid": "ManageAmaiDynamoDB",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:CreateTable",
+        "dynamodb:DescribeTable",
+        "dynamodb:UpdateTable",
+        "dynamodb:ListTables",
+        "dynamodb:PutItem",
+        "dynamodb:BatchWriteItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:095192198510:table/amai-*",
+        "arn:aws:dynamodb:us-east-1:095192198510:table/mani"
+      ]
+    },
+    {
+      "Sid": "ManageAmaiS3",
+      "Effect": "Allow",
+      "Action": [
+        "s3:CreateBucket",
+        "s3:PutBucketPolicy",
+        "s3:PutBucketWebsite",
+        "s3:PutBucketCors",
+        "s3:PutBucketPublicAccessBlock",
+        "s3:ListBucket",
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::amai-frontend-maniraj",
+        "arn:aws:s3:::amai-frontend-maniraj/*",
+        "arn:aws:s3:::amai-pdfs-maniraj",
+        "arn:aws:s3:::amai-pdfs-maniraj/*"
+      ]
+    },
+    {
+      "Sid": "ManageApiGatewayAndMonitoring",
+      "Effect": "Allow",
+      "Action": [
+        "apigateway:*",
+        "cloudwatch:PutMetricAlarm",
+        "cloudwatch:DescribeAlarms",
+        "logs:CreateLogGroup",
+        "logs:PutRetentionPolicy",
+        "logs:DescribeLogGroups",
+        "sns:CreateTopic",
+        "sns:Subscribe",
+        "sns:ListTopics",
+        "scheduler:CreateSchedule",
+        "scheduler:UpdateSchedule",
+        "scheduler:GetSchedule"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "PassAndCreateAmaiRoles",
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetRole",
+        "iam:CreateRole",
+        "iam:AttachRolePolicy",
+        "iam:PutRolePolicy",
+        "iam:PassRole"
+      ],
+      "Resource": [
+        "arn:aws:iam::095192198510:role/amai-*",
+        "arn:aws:iam::095192198510:role/service-role/amai-*"
+      ]
+    }
+  ]
+}

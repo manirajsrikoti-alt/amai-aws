@@ -1,0 +1,38 @@
+{
+  "Table": {
+    "AttributeDefinitions": [
+      {
+        "AttributeName": "idempotencyKey",
+        "AttributeType": "S"
+      }
+    ],
+    "TableName": "amai-tool-idempotency",
+    "KeySchema": [
+      {
+        "AttributeName": "idempotencyKey",
+        "KeyType": "HASH"
+      }
+    ],
+    "TableStatus": "ACTIVE",
+    "CreationDateTime": "2026-06-17T14:24:02.316000+05:30",
+    "ProvisionedThroughput": {
+      "NumberOfDecreasesToday": 0,
+      "ReadCapacityUnits": 0,
+      "WriteCapacityUnits": 0
+    },
+    "TableSizeBytes": 0,
+    "ItemCount": 0,
+    "TableArn": "arn:aws:dynamodb:us-east-1:095192198510:table/amai-tool-idempotency",
+    "TableId": "a8095bb8-18f9-4fbb-9699-65ac9186debf",
+    "BillingModeSummary": {
+      "BillingMode": "PAY_PER_REQUEST",
+      "LastUpdateToPayPerRequestDateTime": "2026-06-17T14:24:02.316000+05:30"
+    },
+    "DeletionProtectionEnabled": false,
+    "WarmThroughput": {
+      "ReadUnitsPerSecond": 12000,
+      "WriteUnitsPerSecond": 4000,
+      "Status": "ACTIVE"
+    }
+  }
+}

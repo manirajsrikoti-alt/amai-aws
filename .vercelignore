@@ -1,0 +1,16 @@
+.git/
+node_modules/
+public/
+layers/
+iam/
+infra/dynamodb/
+infra/api-gateway/
+infra/monitoring/
+infra/scheduler/
+infra/s3/
+s3-assets/manirajsrikoti/
+s3-assets/cdk-hnb659fds-assets-095192198510-us-east-1/
+s3-assets/bedrock-video-generation-us-east-1-wu3att/
+.env
+.env.local
+.DS_Store

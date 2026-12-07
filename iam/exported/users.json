@@ -1,0 +1,44 @@
+[
+  {
+    "Path": "/",
+    "UserName": "AMAI-Developer",
+    "UserId": "AIDARMKPFVVXFTCRWZKGA",
+    "Arn": "arn:aws:iam::095192198510:user/AMAI-Developer",
+    "CreateDate": "2026-06-08T17:19:21+00:00",
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AdministratorAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+      },
+      {
+        "PolicyName": "AmazonDynamoDBFullAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/AmazonDynamoDBFullAccess"
+      },
+      {
+        "PolicyName": "AmazonS3FullAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/AmazonS3FullAccess"
+      },
+      {
+        "PolicyName": "AmazonBedrockFullAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/AmazonBedrockFullAccess"
+      }
+    ],
+    "InlinePolicies": [
+      "BedrockAgentFullAccess"
+    ]
+  },
+  {
+    "Path": "/",
+    "UserName": "BedrockAPIKey-fzre",
+    "UserId": "AIDARMKPFVVXGJK25UDYB",
+    "Arn": "arn:aws:iam::095192198510:user/BedrockAPIKey-fzre",
+    "CreateDate": "2026-10-25T17:10:17+00:00",
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AmazonBedrockLimitedAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/AmazonBedrockLimitedAccess"
+      }
+    ],
+    "InlinePolicies": []
+  }
+]

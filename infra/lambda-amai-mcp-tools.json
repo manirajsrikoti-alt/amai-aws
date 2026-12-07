@@ -1,0 +1,51 @@
+{
+  "Configuration": {
+    "FunctionName": "amai-mcp-tools",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-mcp-tools",
+    "Runtime": "nodejs24.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 5843,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-07-25T06:51:38.000+0000",
+    "CodeSha256": "3BWkEiuYb2Vdqq63FZytEDbU7U8KPL17BorZSL/Aw+A=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "SERPER_API_KEY": "<REDACTED_IN_GIT>",
+        "AWS_LOCATION_API_KEY": "<REDACTED_IN_GIT>",
+        "AWS_LOCATION_INDEX_NAME": "AMAI-PlaceIndex"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "8d6dc4c4-2f38-4116-9872-0da410a0a421",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:e2a10cf4a19b479b41df57bd581034ae0e89a78d399639a11cf95e6e63c9b669"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-mcp-tools"
+    }
+  },
+  "Code": {
+    "RepositoryType": "S3",
+    "Location": "<REDACTED_PRESIGNED_URL>"
+  }
+}

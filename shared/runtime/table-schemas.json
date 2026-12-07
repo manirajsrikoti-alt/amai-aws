@@ -1,0 +1,167 @@
+{
+  "amai-ab-tests": {
+    "pk": "customerId",
+    "sk": "contentId",
+    "types": {
+      "contentId": "S",
+      "customerId": "S"
+    }
+  },
+  "amai-agent-history": {
+    "pk": "function_name",
+    "sk": "timestamp",
+    "types": {
+      "function_name": "S",
+      "timestamp": "S"
+    }
+  },
+  "amai-agent-locks": {
+    "pk": "function_name",
+    "sk": null,
+    "types": {
+      "function_name": "S"
+    }
+  },
+  "amai-analytics": {
+    "pk": "customerId",
+    "sk": "timestamp",
+    "types": {
+      "customerId": "S",
+      "timestamp": "S"
+    }
+  },
+  "amai-brand-voices": {
+    "pk": "customerId",
+    "sk": "createdAt",
+    "types": {
+      "createdAt": "S",
+      "customerId": "S"
+    }
+  },
+  "amai-calls": {
+    "pk": "call_id",
+    "sk": null,
+    "types": {
+      "call_id": "S"
+    }
+  },
+  "amai-competitor-cache": {
+    "pk": "cacheKey",
+    "sk": null,
+    "types": {
+      "cacheKey": "S"
+    }
+  },
+  "amai-conversations": {
+    "pk": "phoneNumber",
+    "sk": "timestamp",
+    "types": {
+      "phoneNumber": "S",
+      "timestamp": "S"
+    }
+  },
+  "amai-creator-learned-tasks": {
+    "pk": "command",
+    "sk": null,
+    "types": {
+      "command": "S"
+    }
+  },
+  "amai-critic": {
+    "pk": "customerId",
+    "sk": "timestamp",
+    "types": {
+      "customerId": "S",
+      "timestamp": "S"
+    }
+  },
+  "amai-customers": {
+    "pk": "phone",
+    "sk": null,
+    "types": {
+      "phone": "S"
+    }
+  },
+  "amai-insights": {
+    "pk": "customerId",
+    "sk": null,
+    "types": {
+      "customerId": "S"
+    }
+  },
+  "amai-memory": {
+    "pk": "primaryKey",
+    "sk": null,
+    "types": {
+      "primaryKey": "S"
+    }
+  },
+  "amai-pdfs": {
+    "pk": "business_name",
+    "sk": null,
+    "types": {
+      "business_name": "S"
+    }
+  },
+  "amai-performance": {
+    "pk": "customerId",
+    "sk": "postedAt",
+    "types": {
+      "customerId": "S",
+      "postedAt": "S"
+    }
+  },
+  "amai-research": {
+    "pk": "customerId",
+    "sk": "type",
+    "types": {
+      "customerId": "S",
+      "type": "S"
+    }
+  },
+  "amai-social-content": {
+    "pk": "customerId",
+    "sk": "createdAt",
+    "types": {
+      "createdAt": "S",
+      "customerId": "S"
+    }
+  },
+  "amai-strategy": {
+    "pk": "customerId",
+    "sk": "timestamp",
+    "types": {
+      "customerId": "S",
+      "timestamp": "S"
+    }
+  },
+  "amai-tool-idempotency": {
+    "pk": "idempotencyKey",
+    "sk": null,
+    "types": {
+      "idempotencyKey": "S"
+    }
+  },
+  "amai-user-tokens": {
+    "pk": "userId",
+    "sk": null,
+    "types": {
+      "userId": "S"
+    }
+  },
+  "amai-writer-performance": {
+    "pk": "customerId",
+    "sk": "contentId",
+    "types": {
+      "contentId": "S",
+      "customerId": "S"
+    }
+  },
+  "mani": {
+    "pk": "phone",
+    "sk": null,
+    "types": {
+      "phone": "S"
+    }
+  }
+}

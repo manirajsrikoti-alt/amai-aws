@@ -1,0 +1,47 @@
+{
+  "name": "vellum-workspace",
+  "private": true,
+  "workspaces": [
+    "assistant",
+    "assistant/src/api",
+    "cli",
+    "clients/docs",
+    "clients/macos",
+    "clients/linux",
+    "clients/windows",
+    "clients/web",
+    "credential-executor",
+    "gateway",
+    "packages/assistant-client",
+    "packages/avatar-catalog",
+    "packages/avatar-manifest",
+    "packages/ces-client",
+    "packages/credential-storage",
+    "packages/design-library",
+    "packages/egress-proxy",
+    "packages/electron-desktop",
+    "packages/electron-utils",
+    "packages/environments",
+    "packages/gateway-client",
+    "packages/ipc-contract",
+    "packages/ipc-server-utils",
+    "packages/local-mode",
+    "packages/native-sidecar",
+    "packages/service-contracts",
+    "packages/slack-text",
+    "packages/twilio-client"
+  ],
+  "trustedDependencies": [
+    "@playwright/browser-chromium"
+  ],
+  "overrides": {
+    "es-toolkit": "1.46.1",
+    "lodash": "4.18.1",
+    "path-to-regexp": "8.4.2"
+  },
+  "patchedDependencies": {
+    "app-builder-lib@26.8.1": "patches/app-builder-lib@26.8.1.patch",
+    "storybook@10.4.0": "patches/storybook@10.4.0.patch",
+    "@capacitor-community/camera-preview@8.0.1": "patches/@capacitor-community%2Fcamera-preview@8.0.1.patch"
+  }
+}

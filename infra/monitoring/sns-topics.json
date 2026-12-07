@@ -1,0 +1,6 @@
+[
+  {
+    "TopicArn": "arn:aws:sns:us-east-1:095192198510:amai-agent-notifications",
+    "Subscriptions": []
+  }
+]

@@ -1,0 +1,444 @@
+{
+  "_meta": {
+    "version": "1.2.0",
+    "updated_at": "2026-06-17",
+    "description": "AMAI marketing benchmark knowledge base, keyed by industry then city. Use the 'default' city entry for any city not explicitly listed.",
+    "industries": [
+      "restaurant",
+      "ecommerce",
+      "gym",
+      "salon"
+    ],
+    "fallback_industry": "restaurant",
+    "schema_fields": {
+      "average_budget": "string, display format with currency symbol",
+      "average_budget_inr": "number, plain rupee value for math/comparisons",
+      "avg_roi": "string, display format e.g. '3-5x'",
+      "avg_roi_min": "number, lower bound multiplier",
+      "avg_roi_max": "number, upper bound multiplier",
+      "avg_customer_acquisition_cost": "string, display format with currency symbol",
+      "avg_customer_acquisition_cost_inr": "number, plain rupee cost to acquire one new customer",
+      "avg_customer_ltv_inr": "number, plain rupee estimated lifetime value of one customer - compare against CAC to judge whether spend is worthwhile (LTV:CAC of 3:1 or higher is generally considered healthy)",
+      "avg_ad_platform_cpc": "object {google_ads_inr, meta_ads_inr} - average cost per click on each platform. Use with funnel_rates to derive implied CAC: cpc / (click_to_lead_rate * lead_to_customer_rate). This should roughly reconcile with avg_customer_acquisition_cost_inr - if it doesn't, one of the two numbers needs review.",
+      "funnel_rates": "object {click_to_lead_rate, lead_to_customer_rate} - both 0-1. click_to_lead_rate is the share of ad clicks that become a lead/inquiry; lead_to_customer_rate is the share of leads that convert to a paying customer. avg_conversion_rate (lead_to_customer_rate) is the more commonly requested of the two in isolation.",
+      "avg_organic_share_pct": "number 0-100, percent of total traffic/leads coming from unpaid search (SEO) rather than paid ads. Compare against recommended_channel_split.seo_organic - a low budget allocation despite high organic share suggests under-investment in a channel that's already working.",
+      "avg_referral_rate_pct": "number 0-100, percent of new customers attributable to word-of-mouth/referral rather than any tracked marketing channel. High values suggest referral/loyalty programs deserve more attention than paid acquisition.",
+      "avg_market_growth_rate_pct": "number, annual industry growth rate percent. This lives in the top-level '_industry_meta' block (one entry per industry, e.g. _industry_meta.restaurant.avg_market_growth_rate_pct), NOT nested under individual cities - city-level growth rate data is not reliable at this granularity, and keeping it out of the per-city objects also keeps city iteration clean (no special keys to skip).",
+      "seasonal_insights": "array of {period, months (1-12, Jan=1), demand_multiplier, note} - demand_multiplier is relative to an average month (1.0 = baseline, 1.8 = 80% above baseline). Use this to scale recommended ad spend up or down by month.",
+      "recommended_channel_split": "object mapping channel name to percent of budget (0-100), should sum to 100",
+      "top_keywords": "array of strings, used as ad/SEO keyword suggestions",
+      "competitors": "array of strings, known competitor brand names in this market",
+      "best_practices": "array of strings, actionable marketing tips"
+    }
+  },
+  "restaurant": {
+    "default": {
+      "average_budget": "₹15,000",
+      "average_budget_inr": 15000,
+      "avg_roi": "3-5x",
+      "avg_roi_min": 3,
+      "avg_roi_max": 5,
+      "avg_customer_acquisition_cost": "₹150",
+      "avg_customer_acquisition_cost_inr": 150,
+      "avg_customer_ltv_inr": 750,
+      "seasonal_insights": [
+        {
+          "period": "Festival season",
+          "months": [
+            10,
+            11
+          ],
+          "demand_multiplier": 1.6,
+          "note": "Diwali/festive period drives higher dine-out and gifting-related food orders"
+        },
+        {
+          "period": "Monsoon",
+          "months": [
+            7,
+            8
+          ],
+          "demand_multiplier": 0.85,
+          "note": "Foot traffic drops, but delivery orders rise - shift budget toward delivery-platform ads"
+        },
+        {
+          "period": "Summer break",
+          "months": [
+            4,
+            5
+          ],
+          "demand_multiplier": 1.1,
+          "note": "Family outings and short trips increase casual dining"
+        }
+      ],
+      "recommended_channel_split": {
+        "google_ads": 35,
+        "instagram_facebook": 35,
+        "whatsapp_email": 15,
+        "seo_organic": 15
+      },
+      "top_keywords": [
+        "restaurant near me",
+        "best food delivery"
+      ],
+      "competitors": [],
+      "best_practices": [
+        "Post on Instagram at 7 PM for peak engagement",
+        "Google My Business listing is essential for local discovery",
+        "WhatsApp ordering increases conversions by up to 40%"
+      ],
+      "avg_ad_platform_cpc": {
+        "google_ads_inr": 8,
+        "meta_ads_inr": 5
+      },
+      "funnel_rates": {
+        "click_to_lead_rate": 0.12,
+        "lead_to_customer_rate": 0.55
+      },
+      "avg_organic_share_pct": 38,
+      "avg_referral_rate_pct": 22
+    },
+    "Warangal": {
+      "average_budget": "₹15,000",
+      "average_budget_inr": 15000,
+      "avg_roi": "3-5x",
+      "avg_roi_min": 3,
+      "avg_roi_max": 5,
+      "avg_customer_acquisition_cost": "₹140",
+      "avg_customer_acquisition_cost_inr": 140,
+      "avg_customer_ltv_inr": 700,
+      "seasonal_insights": [
+        {
+          "period": "Festival season",
+          "months": [
+            10,
+            11
+          ],
+          "demand_multiplier": 1.5,
+          "note": "Local festival footfall increases dine-in orders"
+        },
+        {
+          "period": "Monsoon",
+          "months": [
+            7,
+            8
+          ],
+          "demand_multiplier": 0.8,
+          "note": "Lower dine-in traffic, shift budget to delivery promotion"
+        }
+      ],
+      "recommended_channel_split": {
+        "google_ads": 30,
+        "instagram_facebook": 35,
+        "whatsapp_email": 20,
+        "seo_organic": 15
+      },
+      "top_keywords": [
+        "pizza near me",
+        "best biryani Warangal"
+      ],
+      "competitors": [
+        "Dominos",
+        "Pizza Hut"
+      ],
+      "best_practices": [
+        "Post on Instagram at 7 PM for peak engagement",
+        "Google My Business listing is essential for local discovery",
+        "WhatsApp ordering increases conversions by up to 40%"
+      ],
+      "avg_ad_platform_cpc": {
+        "google_ads_inr": 8,
+        "meta_ads_inr": 5
+      },
+      "funnel_rates": {
+        "click_to_lead_rate": 0.12,
+        "lead_to_customer_rate": 0.55
+      },
+      "avg_organic_share_pct": 38,
+      "avg_referral_rate_pct": 22
+    },
+    "Hyderabad": {
+      "average_budget": "₹22,000",
+      "average_budget_inr": 22000,
+      "avg_roi": "3-4x",
+      "avg_roi_min": 3,
+      "avg_roi_max": 4,
+      "avg_customer_acquisition_cost": "₹190",
+      "avg_customer_acquisition_cost_inr": 190,
+      "avg_customer_ltv_inr": 950,
+      "seasonal_insights": [
+        {
+          "period": "Festival season",
+          "months": [
+            10,
+            11
+          ],
+          "demand_multiplier": 1.7,
+          "note": "Diwali and biryani-gifting season drives the year's highest order volume"
+        },
+        {
+          "period": "Monsoon",
+          "months": [
+            7,
+            8
+          ],
+          "demand_multiplier": 0.9,
+          "note": "Dine-in dips, delivery share of orders rises"
+        },
+        {
+          "period": "IT-sector appraisal season",
+          "months": [
+            3,
+            4
+          ],
+          "demand_multiplier": 1.2,
+          "note": "Bonus payouts correlate with higher discretionary dining spend in this market"
+        }
+      ],
+      "recommended_channel_split": {
+        "google_ads": 40,
+        "instagram_facebook": 30,
+        "whatsapp_email": 15,
+        "seo_organic": 15
+      },
+      "top_keywords": [
+        "biryani near me",
+        "best biryani Hyderabad",
+        "cloud kitchen Hyderabad"
+      ],
+      "competitors": [
+        "Paradise Biryani",
+        "Bawarchi",
+        "Zomato-listed local chains"
+      ],
+      "best_practices": [
+        "Hyderabad food searches peak around lunch (12-1 PM) and dinner (8-9 PM)",
+        "Strong competition means Google Maps ranking matters more than ad spend alone",
+        "Bundle offers (combo meals) outperform discount-only promotions"
+      ],
+      "avg_ad_platform_cpc": {
+        "google_ads_inr": 13,
+        "meta_ads_inr": 8
+      },
+      "funnel_rates": {
+        "click_to_lead_rate": 0.12,
+        "lead_to_customer_rate": 0.55
+      },
+      "avg_organic_share_pct": 38,
+      "avg_referral_rate_pct": 22
+    }
+  },
+  "ecommerce": {
+    "default": {
+      "average_budget": "₹25,000",
+      "average_budget_inr": 25000,
+      "avg_roi": "4-6x",
+      "avg_roi_min": 4,
+      "avg_roi_max": 6,
+      "avg_customer_acquisition_cost": "₹320",
+      "avg_customer_acquisition_cost_inr": 320,
+      "avg_customer_ltv_inr": 1450,
+      "seasonal_insights": [
+        {
+          "period": "Festive sale season",
+          "months": [
+            10,
+            11
+          ],
+          "demand_multiplier": 2.2,
+          "note": "Diwali/Big Billion Days-style sale period - the single highest-volume window of the year"
+        },
+        {
+          "period": "End of season sale",
+          "months": [
+            1
+          ],
+          "demand_multiplier": 1.3,
+          "note": "Clearance and New Year sale demand spike"
+        },
+        {
+          "period": "Monsoon lull",
+          "months": [
+            7,
+            8
+          ],
+          "demand_multiplier": 0.85,
+          "note": "Lower discretionary spend outside of essentials"
+        }
+      ],
+      "recommended_channel_split": {
+        "google_ads": 30,
+        "instagram_facebook": 40,
+        "whatsapp_email": 10,
+        "seo_organic": 20
+      },
+      "top_keywords": [
+        "buy online",
+        "best price"
+      ],
+      "competitors": [],
+      "best_practices": [
+        "Retargeting ads typically recover 15-25% of abandoned carts",
+        "Product video content outperforms static images on conversion rate"
+      ],
+      "avg_ad_platform_cpc": {
+        "google_ads_inr": 18,
+        "meta_ads_inr": 12
+      },
+      "funnel_rates": {
+        "click_to_lead_rate": 0.16,
+        "lead_to_customer_rate": 0.35
+      },
+      "avg_organic_share_pct": 25,
+      "avg_referral_rate_pct": 12
+    }
+  },
+  "gym": {
+    "default": {
+      "average_budget": "₹10,000",
+      "average_budget_inr": 10000,
+      "avg_roi": "2-3x",
+      "avg_roi_min": 2,
+      "avg_roi_max": 3,
+      "avg_customer_acquisition_cost": "₹600",
+      "avg_customer_acquisition_cost_inr": 600,
+      "avg_customer_ltv_inr": 3600,
+      "seasonal_insights": [
+        {
+          "period": "New Year resolution season",
+          "months": [
+            1
+          ],
+          "demand_multiplier": 2.5,
+          "note": "By far the highest new-membership search and sign-up volume of the year"
+        },
+        {
+          "period": "Post-festival season",
+          "months": [
+            11
+          ],
+          "demand_multiplier": 1.4,
+          "note": "Post-Diwali fitness resolutions drive a smaller secondary peak"
+        },
+        {
+          "period": "Summer pre-wedding season",
+          "months": [
+            3,
+            4
+          ],
+          "demand_multiplier": 1.3,
+          "note": "Wedding season prep drives short-term membership and personal training interest"
+        }
+      ],
+      "recommended_channel_split": {
+        "google_ads": 25,
+        "instagram_facebook": 45,
+        "whatsapp_email": 10,
+        "seo_organic": 20
+      },
+      "top_keywords": [
+        "gym near me",
+        "fitness center"
+      ],
+      "competitors": [],
+      "best_practices": [
+        "January and post-festival periods see the highest new-membership search volume",
+        "Free trial offers convert better than discounted long-term plans for first contact"
+      ],
+      "avg_ad_platform_cpc": {
+        "google_ads_inr": 22,
+        "meta_ads_inr": 14
+      },
+      "funnel_rates": {
+        "click_to_lead_rate": 0.1,
+        "lead_to_customer_rate": 0.3
+      },
+      "avg_organic_share_pct": 20,
+      "avg_referral_rate_pct": 35
+    }
+  },
+  "salon": {
+    "default": {
+      "average_budget": "₹8,000",
+      "average_budget_inr": 8000,
+      "avg_roi": "2-4x",
+      "avg_roi_min": 2,
+      "avg_roi_max": 4,
+      "avg_customer_acquisition_cost": "₹220",
+      "avg_customer_acquisition_cost_inr": 220,
+      "avg_customer_ltv_inr": 1100,
+      "seasonal_insights": [
+        {
+          "period": "Wedding season",
+          "months": [
+            11,
+            12,
+            1,
+            2
+          ],
+          "demand_multiplier": 1.9,
+          "note": "Wedding and festive grooming bookings are the dominant demand driver in this category"
+        },
+        {
+          "period": "Festival season",
+          "months": [
+            10
+          ],
+          "demand_multiplier": 1.5,
+          "note": "Pre-Diwali grooming and styling appointments spike"
+        },
+        {
+          "period": "Monsoon lull",
+          "months": [
+            7,
+            8
+          ],
+          "demand_multiplier": 0.9,
+          "note": "Lower footfall, good window for retention offers rather than acquisition spend"
+        }
+      ],
+      "recommended_channel_split": {
+        "google_ads": 15,
+        "instagram_facebook": 55,
+        "whatsapp_email": 15,
+        "seo_organic": 15
+      },
+      "top_keywords": [
+        "salon near me",
+        "best salon"
+      ],
+      "competitors": [],
+      "best_practices": [
+        "Before/after photo content drives the highest Instagram engagement for this category",
+        "Appointment booking links in bio reduce no-shows when paired with WhatsApp reminders"
+      ],
+      "avg_ad_platform_cpc": {
+        "google_ads_inr": 10,
+        "meta_ads_inr": 7
+      },
+      "funnel_rates": {
+        "click_to_lead_rate": 0.15,
+        "lead_to_customer_rate": 0.4
+      },
+      "avg_organic_share_pct": 22,
+      "avg_referral_rate_pct": 41
+    }
+  },
+  "_industry_meta": {
+    "restaurant": {
+      "avg_market_growth_rate_pct": 9,
+      "note": "Annual industry growth rate for restaurant in India, applies across all cities for this industry."
+    },
+    "ecommerce": {
+      "avg_market_growth_rate_pct": 19,
+      "note": "Annual industry growth rate for ecommerce in India, applies across all cities for this industry."
+    },
+    "gym": {
+      "avg_market_growth_rate_pct": 11,
+      "note": "Annual industry growth rate for gym in India, applies across all cities for this industry."
+    },
+    "salon": {
+      "avg_market_growth_rate_pct": 13,
+      "note": "Annual industry growth rate for salon in India, applies across all cities for this industry."
+    }
+  }
+}

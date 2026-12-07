@@ -1,0 +1,46 @@
+{
+  "Table": {
+    "AttributeDefinitions": [
+      {
+        "AttributeName": "customerId",
+        "AttributeType": "S"
+      },
+      {
+        "AttributeName": "timestamp",
+        "AttributeType": "S"
+      }
+    ],
+    "TableName": "amai-strategy",
+    "KeySchema": [
+      {
+        "AttributeName": "customerId",
+        "KeyType": "HASH"
+      },
+      {
+        "AttributeName": "timestamp",
+        "KeyType": "RANGE"
+      }
+    ],
+    "TableStatus": "ACTIVE",
+    "CreationDateTime": "2026-07-26T00:16:15.244000+05:30",
+    "ProvisionedThroughput": {
+      "NumberOfDecreasesToday": 0,
+      "ReadCapacityUnits": 0,
+      "WriteCapacityUnits": 0
+    },
+    "TableSizeBytes": 0,
+    "ItemCount": 0,
+    "TableArn": "arn:aws:dynamodb:us-east-1:095192198510:table/amai-strategy",
+    "TableId": "8d17ef00-f01a-4b71-b8c0-7519fcaf2cd9",
+    "BillingModeSummary": {
+      "BillingMode": "PAY_PER_REQUEST",
+      "LastUpdateToPayPerRequestDateTime": "2026-07-26T00:16:15.244000+05:30"
+    },
+    "DeletionProtectionEnabled": false,
+    "WarmThroughput": {
+      "ReadUnitsPerSecond": 12000,
+      "WriteUnitsPerSecond": 4000,
+      "Status": "ACTIVE"
+    }
+  }
+}

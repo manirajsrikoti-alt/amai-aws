@@ -1,0 +1,23 @@
+# Secrets & env
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+lambdas/**/node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Build / packaging artifacts
+*.zip
+dist/
+public/
+.vercel/
+supabase/.temp/
+
+# OS
+.DS_Store
+.vercel
+.env*

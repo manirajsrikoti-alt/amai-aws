@@ -1,0 +1,538 @@
+[
+  {
+    "PolicyName": "AmazonBedrockAgentCoreHarnessExecutionPolicy_9f1wv",
+    "PolicyId": "ANPARMKPFVVXAWLQIMZVD",
+    "Arn": "arn:aws:iam::095192198510:policy/service-role/AmazonBedrockAgentCoreHarnessExecutionPolicy_9f1wv",
+    "Path": "/service-role/",
+    "DefaultVersionId": "v1",
+    "AttachmentCount": 1,
+    "PermissionsBoundaryUsageCount": 0,
+    "IsAttachable": true,
+    "CreateDate": "2026-07-16T00:25:08+00:00",
+    "UpdateDate": "2026-07-16T00:25:08+00:00",
+    "Document": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "BedrockModelInvocation",
+          "Effect": "Allow",
+          "Action": [
+            "bedrock:InvokeModel",
+            "bedrock:InvokeModelWithResponseStream"
+          ],
+          "Resource": [
+            "arn:aws:bedrock:*::foundation-model/*",
+            "arn:aws:bedrock:us-east-1:095192198510:*"
+          ]
+        },
+        {
+          "Sid": "BedrockMantleInference",
+          "Effect": "Allow",
+          "Action": [
+            "bedrock-mantle:CreateInference"
+          ],
+          "Resource": "arn:aws:bedrock-mantle:us-east-1:095192198510:*"
+        },
+        {
+          "Sid": "BedrockMantleCallWithBearerToken",
+          "Effect": "Allow",
+          "Action": [
+            "bedrock-mantle:CallWithBearerToken"
+          ],
+          "Resource": "*"
+        },
+        {
+          "Sid": "EcrPublicTokenAccess",
+          "Effect": "Allow",
+          "Action": [
+            "ecr-public:GetAuthorizationToken"
+          ],
+          "Resource": "*"
+        },
+        {
+          "Sid": "StsForEcrPublicPull",
+          "Effect": "Allow",
+          "Action": [
+            "sts:GetServiceBearerToken"
+          ],
+          "Resource": "*"
+        },
+        {
+          "Sid": "XRayTracingAccess",
+          "Effect": "Allow",
+          "Action": [
+            "xray:PutTraceSegments",
+            "xray:PutTelemetryRecords",
+            "xray:GetSamplingRules",
+            "xray:GetSamplingTargets"
+          ],
+          "Resource": "*"
+        },
+        {
+          "Sid": "CloudWatchLogsGroup",
+          "Effect": "Allow",
+          "Action": [
+            "logs:CreateLogGroup",
+            "logs:DescribeLogStreams"
+          ],
+          "Resource": "arn:aws:logs:us-east-1:095192198510:log-group:/aws/bedrock-agentcore/runtimes/*"
+        },
+        {
+          "Sid": "CloudWatchLogsDescribeGroups",
+          "Effect": "Allow",
+          "Action": [
+            "logs:DescribeLogGroups"
+          ],
+          "Resource": "arn:aws:logs:us-east-1:095192198510:log-group:*"
+        },
+        {
+          "Sid": "CloudWatchLogsStream",
+          "Effect": "Allow",
+          "Action": [
+            "logs:CreateLogStream",
+            "logs:PutLogEvents"
+          ],
+          "Resource": "arn:aws:logs:us-east-1:095192198510:log-group:/aws/bedrock-agentcore/runtimes/*:log-stream:*"
+        },
+        {
+          "Sid": "CloudWatchMetricsPublish",
+          "Effect": "Allow",
+          "Resource": "*",
+          "Action": "cloudwatch:PutMetricData",
+          "Condition": {
+            "StringEquals": {
+              "cloudwatch:namespace": "bedrock-agentcore"
+            }
+          }
+        },
+        {
+          "Sid": "AgentCoreWorkloadIdentity",
+          "Effect": "Allow",
+          "Action": [
+            "bedrock-agentcore:GetWorkloadAccessToken",
+            "bedrock-agentcore:GetWorkloadAccessTokenForJWT"
+          ],
+          "Resource": [
+            "arn:aws:bedrock-agentcore:us-east-1:095192198510:workload-identity-directory/default",
+            "arn:aws:bedrock-agentcore:us-east-1:095192198510:workload-identity-directory/default/workload-identity/harness_harness_x9icr-*"
+          ]
+        },
+        {
+          "Sid": "AgentCoreBrowserDefault",
+          "Effect": "Allow",
+          "Action": [
+            "bedrock-agentcore:StartBrowserSession",
+            "bedrock-agentcore:StopBrowserSession",
+            "bedrock-agentcore:GetBrowserSession",
+            "bedrock-agentcore:ListBrowserSessions",
+            "bedrock-agentcore:UpdateBrowserStream",
+            "bedrock-agentcore:ConnectBrowserAutomationStream",
+            "bedrock-agentcore:ConnectBrowserLiveViewStream"
+          ],
+          "Resource": "arn:aws:bedrock-agentcore:us-east-1:aws:browser/*"
+        },
+        {
+          "Sid": "AgentCoreCodeInterpreterDefault",
+          "Effect": "Allow",
+          "Action": [
+            "bedrock-agentcore:StartCodeInterpreterSession",
+            "bedrock-agentcore:StopCodeInterpreterSession",
+            "bedrock-agentcore:GetCodeInterpreterSession",
+            "bedrock-agentcore:ListCodeInterpreterSessions",
+            "bedrock-agentcore:InvokeCodeInterpreter"
+          ],
+          "Resource": "arn:aws:bedrock-agentcore:us-east-1:aws:code-interpreter/*"
+        },
+        {
+          "Sid": "EFSClientAccess",
+          "Effect": "Allow",
+          "Action": [
+            "elasticfilesystem:ClientMount",
+            "elasticfilesystem:ClientWrite"
+          ],
+          "Resource": "arn:aws:elasticfilesystem:us-east-1:095192198510:file-system/*",
+          "Condition": {
+            "ArnLike": {
+              "elasticfilesystem:AccessPointArn": "arn:aws:elasticfilesystem:us-east-1:095192198510:access-point/*"
+            }
+          }
+        },
+        {
+          "Sid": "EFSDescribe",
+          "Effect": "Allow",
+          "Action": [
+            "elasticfilesystem:DescribeAccessPoints",
+            "elasticfilesystem:DescribeMountTargets"
+          ],
+          "Resource": [
+            "arn:aws:elasticfilesystem:us-east-1:095192198510:file-system/*",
+            "arn:aws:elasticfilesystem:us-east-1:095192198510:access-point/*"
+          ]
+        },
+        {
+          "Sid": "S3FilesClientAccess",
+          "Effect": "Allow",
+          "Action": [
+            "s3files:ClientMount",
+            "s3files:ClientWrite",
+            "s3files:ClientRootAccess"
+          ],
+          "Resource": "arn:aws:s3files:us-east-1:095192198510:file-system/*",
+          "Condition": {
+            "ArnLike": {
+              "s3files:AccessPointArn": "arn:aws:s3files:us-east-1:095192198510:file-system/*/access-point/*"
+            }
+          }
+        },
+        {
+          "Sid": "S3FilesDescribe",
+          "Effect": "Allow",
+          "Action": [
+            "s3files:GetAccessPoint",
+            "s3files:ListMountTargets"
+          ],
+          "Resource": [
+            "arn:aws:s3files:us-east-1:095192198510:file-system/*",
+            "arn:aws:s3files:us-east-1:095192198510:file-system/*/access-point/*"
+          ]
+        },
+        {
+          "Sid": "AgentCoreMemory",
+          "Effect": "Allow",
+          "Action": [
+            "bedrock-agentcore:CreateEvent",
+            "bedrock-agentcore:DeleteEvent",
+            "bedrock-agentcore:GetEvent",
+            "bedrock-agentcore:ListEvents",
+            "bedrock-agentcore:RetrieveMemoryRecords"
+          ],
+          "Resource": "arn:aws:bedrock-agentcore:us-east-1:095192198510:memory/harness_harness_x9icr_*"
+        }
+      ]
+    }
+  },
+  {
+    "PolicyName": "AWSLambdaBasicExecutionRole-79427f45-a2be-4752-9b91-9baa43ff720a",
+    "PolicyId": "ANPARMKPFVVXD3OUUWFFX",
+    "Arn": "arn:aws:iam::095192198510:policy/service-role/AWSLambdaBasicExecutionRole-79427f45-a2be-4752-9b91-9baa43ff720a",
+    "Path": "/service-role/",
+    "DefaultVersionId": "v1",
+    "AttachmentCount": 1,
+    "PermissionsBoundaryUsageCount": 0,
+    "IsAttachable": true,
+    "CreateDate": "2026-07-16T23:46:39+00:00",
+    "UpdateDate": "2026-07-16T23:46:39+00:00",
+    "Document": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": "logs:CreateLogGroup",
+          "Resource": "arn:aws:logs:us-east-1:095192198510:*"
+        },
+        {
+          "Effect": "Allow",
+          "Action": [
+            "logs:CreateLogStream",
+            "logs:PutLogEvents"
+          ],
+          "Resource": [
+            "arn:aws:logs:us-east-1:095192198510:log-group:/aws/lambda/amai-novasearch:*"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "PolicyName": "AmazonBedrockAgentCoreGatewayWebSearchToolProd_911099",
+    "PolicyId": "ANPARMKPFVVXEQLXF2KWW",
+    "Arn": "arn:aws:iam::095192198510:policy/service-role/AmazonBedrockAgentCoreGatewayWebSearchToolProd_911099",
+    "Path": "/service-role/",
+    "DefaultVersionId": "v1",
+    "AttachmentCount": 1,
+    "PermissionsBoundaryUsageCount": 0,
+    "IsAttachable": true,
+    "CreateDate": "2026-07-15T23:41:10+00:00",
+    "UpdateDate": "2026-07-15T23:41:10+00:00",
+    "Document": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "InvokeWebSearchTool",
+          "Effect": "Allow",
+          "Action": "bedrock-agentcore:InvokeWebSearch",
+          "Resource": "arn:aws:bedrock-agentcore:us-east-1:aws:tool/web-search.v1"
+        }
+      ]
+    }
+  },
+  {
+    "PolicyName": "AmazonBedrockAgentCoreGatewayWebSearchToolProd_74E9F1",
+    "PolicyId": "ANPARMKPFVVXHIGYFA5CE",
+    "Arn": "arn:aws:iam::095192198510:policy/service-role/AmazonBedrockAgentCoreGatewayWebSearchToolProd_74E9F1",
+    "Path": "/service-role/",
+    "DefaultVersionId": "v1",
+    "AttachmentCount": 1,
+    "PermissionsBoundaryUsageCount": 0,
+    "IsAttachable": true,
+    "CreateDate": "2026-07-16T00:51:42+00:00",
+    "UpdateDate": "2026-07-16T00:51:42+00:00",
+    "Document": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "InvokeWebSearchTool",
+          "Effect": "Allow",
+          "Action": "bedrock-agentcore:InvokeWebSearch",
+          "Resource": "arn:aws:bedrock-agentcore:us-east-1:aws:tool/web-search.v1"
+        }
+      ]
+    }
+  },
+  {
+    "PolicyName": "AWSLambdaBasicExecutionRole-9db5dd68-8167-45c6-81ea-95893a5750cb",
+    "PolicyId": "ANPARMKPFVVXHTU2FBSGC",
+    "Arn": "arn:aws:iam::095192198510:policy/service-role/AWSLambdaBasicExecutionRole-9db5dd68-8167-45c6-81ea-95893a5750cb",
+    "Path": "/service-role/",
+    "DefaultVersionId": "v1",
+    "AttachmentCount": 1,
+    "PermissionsBoundaryUsageCount": 0,
+    "IsAttachable": true,
+    "CreateDate": "2026-07-20T22:16:10+00:00",
+    "UpdateDate": "2026-07-20T22:16:10+00:00",
+    "Document": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": "logs:CreateLogGroup",
+          "Resource": "arn:aws:logs:us-east-1:095192198510:*"
+        },
+        {
+          "Effect": "Allow",
+          "Action": [
+            "logs:CreateLogStream",
+            "logs:PutLogEvents"
+          ],
+          "Resource": [
+            "arn:aws:logs:us-east-1:095192198510:log-group:/aws/lambda/amai-social-writer:*"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "PolicyName": "AWSLambdaBasicExecutionRole-5a12ae28-8157-40fe-bd9e-0cae9d46888a",
+    "PolicyId": "ANPARMKPFVVXJIHYRNAIN",
+    "Arn": "arn:aws:iam::095192198510:policy/service-role/AWSLambdaBasicExecutionRole-5a12ae28-8157-40fe-bd9e-0cae9d46888a",
+    "Path": "/service-role/",
+    "DefaultVersionId": "v1",
+    "AttachmentCount": 1,
+    "PermissionsBoundaryUsageCount": 0,
+    "IsAttachable": true,
+    "CreateDate": "2026-07-16T23:42:25+00:00",
+    "UpdateDate": "2026-07-16T23:42:25+00:00",
+    "Document": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": "logs:CreateLogGroup",
+          "Resource": "arn:aws:logs:us-east-1:095192198510:*"
+        },
+        {
+          "Effect": "Allow",
+          "Action": [
+            "logs:CreateLogStream",
+            "logs:PutLogEvents"
+          ],
+          "Resource": [
+            "arn:aws:logs:us-east-1:095192198510:log-group:/aws/lambda/amai-competitor-agent:*"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "PolicyName": "AmazonBedrockAgentCoreGatewayBasePolicyProd_FB5325",
+    "PolicyId": "ANPARMKPFVVXJWO5JJE4B",
+    "Arn": "arn:aws:iam::095192198510:policy/service-role/AmazonBedrockAgentCoreGatewayBasePolicyProd_FB5325",
+    "Path": "/service-role/",
+    "DefaultVersionId": "v1",
+    "AttachmentCount": 1,
+    "PermissionsBoundaryUsageCount": 0,
+    "IsAttachable": true,
+    "CreateDate": "2026-07-15T23:41:00+00:00",
+    "UpdateDate": "2026-07-15T23:41:00+00:00",
+    "Document": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "GetGateway",
+          "Effect": "Allow",
+          "Action": [
+            "bedrock-agentcore:GetGateway"
+          ],
+          "Resource": [
+            "arn:aws:bedrock-agentcore:us-east-1:095192198510:gateway/amai-websearch-gateway-*"
+          ]
+        },
+        {
+          "Sid": "GetConfigurationBundleVersion",
+          "Effect": "Allow",
+          "Action": [
+            "bedrock-agentcore:GetConfigurationBundleVersion"
+          ],
+          "Resource": [
+            "arn:aws:bedrock-agentcore:us-east-1:095192198510:configuration-bundle/*"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "aws:RequestedRegion": "us-east-1"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "PolicyName": "AWSLambdaBasicExecutionRole-5ad3f0b7-0969-4024-90ea-ad4c98ec98c1",
+    "PolicyId": "ANPARMKPFVVXLMZL2JPVV",
+    "Arn": "arn:aws:iam::095192198510:policy/service-role/AWSLambdaBasicExecutionRole-5ad3f0b7-0969-4024-90ea-ad4c98ec98c1",
+    "Path": "/service-role/",
+    "DefaultVersionId": "v1",
+    "AttachmentCount": 1,
+    "PermissionsBoundaryUsageCount": 0,
+    "IsAttachable": true,
+    "CreateDate": "2026-07-20T22:14:11+00:00",
+    "UpdateDate": "2026-07-20T22:14:11+00:00",
+    "Document": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": "logs:CreateLogGroup",
+          "Resource": "arn:aws:logs:us-east-1:095192198510:*"
+        },
+        {
+          "Effect": "Allow",
+          "Action": [
+            "logs:CreateLogStream",
+            "logs:PutLogEvents"
+          ],
+          "Resource": [
+            "arn:aws:logs:us-east-1:095192198510:log-group:/aws/lambda/amai-social-poster:*"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "PolicyName": "AWSLambdaBasicExecutionRole-a1745077-5ed0-445d-b200-e8ae66e14437",
+    "PolicyId": "ANPARMKPFVVXNXJ4YW3NA",
+    "Arn": "arn:aws:iam::095192198510:policy/service-role/AWSLambdaBasicExecutionRole-a1745077-5ed0-445d-b200-e8ae66e14437",
+    "Path": "/service-role/",
+    "DefaultVersionId": "v1",
+    "AttachmentCount": 1,
+    "PermissionsBoundaryUsageCount": 0,
+    "IsAttachable": true,
+    "CreateDate": "2026-07-20T22:12:26+00:00",
+    "UpdateDate": "2026-07-20T22:12:26+00:00",
+    "Document": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": "logs:CreateLogGroup",
+          "Resource": "arn:aws:logs:us-east-1:095192198510:*"
+        },
+        {
+          "Effect": "Allow",
+          "Action": [
+            "logs:CreateLogStream",
+            "logs:PutLogEvents"
+          ],
+          "Resource": [
+            "arn:aws:logs:us-east-1:095192198510:log-group:/aws/lambda/amai-socail-planner:*"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "PolicyName": "AWSLambdaBasicExecutionRole-8079c926-c609-4a54-9276-f4b783bd6f61",
+    "PolicyId": "ANPARMKPFVVXNXQCOUCY4",
+    "Arn": "arn:aws:iam::095192198510:policy/service-role/AWSLambdaBasicExecutionRole-8079c926-c609-4a54-9276-f4b783bd6f61",
+    "Path": "/service-role/",
+    "DefaultVersionId": "v1",
+    "AttachmentCount": 1,
+    "PermissionsBoundaryUsageCount": 0,
+    "IsAttachable": true,
+    "CreateDate": "2026-07-20T22:13:16+00:00",
+    "UpdateDate": "2026-07-20T22:13:16+00:00",
+    "Document": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": "logs:CreateLogGroup",
+          "Resource": "arn:aws:logs:us-east-1:095192198510:*"
+        },
+        {
+          "Effect": "Allow",
+          "Action": [
+            "logs:CreateLogStream",
+            "logs:PutLogEvents"
+          ],
+          "Resource": [
+            "arn:aws:logs:us-east-1:095192198510:log-group:/aws/lambda/amai-social-planner:*"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "PolicyName": "AmazonBedrockAgentCoreGatewayBasePolicyProd_6E49EF",
+    "PolicyId": "ANPARMKPFVVXPYKP6FGYX",
+    "Arn": "arn:aws:iam::095192198510:policy/service-role/AmazonBedrockAgentCoreGatewayBasePolicyProd_6E49EF",
+    "Path": "/service-role/",
+    "DefaultVersionId": "v1",
+    "AttachmentCount": 1,
+    "PermissionsBoundaryUsageCount": 0,
+    "IsAttachable": true,
+    "CreateDate": "2026-07-16T00:51:33+00:00",
+    "UpdateDate": "2026-07-16T00:51:33+00:00",
+    "Document": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "GetGateway",
+          "Effect": "Allow",
+          "Action": [
+            "bedrock-agentcore:GetGateway"
+          ],
+          "Resource": [
+            "arn:aws:bedrock-agentcore:us-east-1:095192198510:gateway/amai-websearch-gateway-*"
+          ]
+        },
+        {
+          "Sid": "GetConfigurationBundleVersion",
+          "Effect": "Allow",
+          "Action": [
+            "bedrock-agentcore:GetConfigurationBundleVersion"
+          ],
+          "Resource": [
+            "arn:aws:bedrock-agentcore:us-east-1:095192198510:configuration-bundle/*"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "aws:RequestedRegion": "us-east-1"
+            }
+          }
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "Table": {
+    "AttributeDefinitions": [
+      {
+        "AttributeName": "phone",
+        "AttributeType": "S"
+      }
+    ],
+    "TableName": "mani",
+    "KeySchema": [
+      {
+        "AttributeName": "phone",
+        "KeyType": "HASH"
+      }
+    ],
+    "TableStatus": "ACTIVE",
+    "CreationDateTime": "2026-12-01T20:59:52.364000+05:30",
+    "ProvisionedThroughput": {
+      "NumberOfDecreasesToday": 0,
+      "ReadCapacityUnits": 0,
+      "WriteCapacityUnits": 0
+    },
+    "TableSizeBytes": 0,
+    "ItemCount": 0,
+    "TableArn": "arn:aws:dynamodb:us-east-1:095192198510:table/mani",
+    "TableId": "f4e17cca-a4a2-4ffb-85d7-86fd08412008",
+    "BillingModeSummary": {
+      "BillingMode": "PAY_PER_REQUEST",
+      "LastUpdateToPayPerRequestDateTime": "2026-12-01T20:59:52.364000+05:30"
+    },
+    "TableClassSummary": {
+      "TableClass": "STANDARD"
+    },
+    "DeletionProtectionEnabled": false,
+    "WarmThroughput": {
+      "ReadUnitsPerSecond": 12000,
+      "WriteUnitsPerSecond": 4000,
+      "Status": "ACTIVE"
+    }
+  }
+}

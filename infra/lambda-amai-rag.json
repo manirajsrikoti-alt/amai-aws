@@ -1,0 +1,50 @@
+{
+  "Configuration": {
+    "FunctionName": "amai-rag",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-rag",
+    "Runtime": "nodejs18.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 3812465,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-06-17T19:44:39.853+0000",
+    "CodeSha256": "rjfJD/Y375YijDX5NNdqmH1lLzkEmIy2dH7VsyWFp9w=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "KNOWLEDGE_BUCKET": "amai-pdfs-maniraj",
+        "KNOWLEDGE_KEY": "knowledge/knowledge.json"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "13190f8a-ff80-4c82-800e-25eca15356ca",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:6142085c48f8ddf451e505bf20bb9ebc02a540b974a9898df948c22764025aaf"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-rag"
+    }
+  },
+  "Code": {
+    "RepositoryType": "S3",
+    "Location": "<REDACTED_PRESIGNED_URL>"
+  }
+}

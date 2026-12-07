@@ -1,0 +1,41 @@
+{
+  "Table": {
+    "AttributeDefinitions": [
+      {
+        "AttributeName": "business_name",
+        "AttributeType": "S"
+      }
+    ],
+    "TableName": "amai-pdfs",
+    "KeySchema": [
+      {
+        "AttributeName": "business_name",
+        "KeyType": "HASH"
+      }
+    ],
+    "TableStatus": "ACTIVE",
+    "CreationDateTime": "2026-06-08T22:19:34.580000+05:30",
+    "ProvisionedThroughput": {
+      "NumberOfDecreasesToday": 0,
+      "ReadCapacityUnits": 0,
+      "WriteCapacityUnits": 0
+    },
+    "TableSizeBytes": 0,
+    "ItemCount": 0,
+    "TableArn": "arn:aws:dynamodb:us-east-1:095192198510:table/amai-pdfs",
+    "TableId": "78245f44-678a-4838-ae76-10ae916797bb",
+    "BillingModeSummary": {
+      "BillingMode": "PAY_PER_REQUEST",
+      "LastUpdateToPayPerRequestDateTime": "2026-06-08T22:19:34.580000+05:30"
+    },
+    "TableClassSummary": {
+      "TableClass": "STANDARD"
+    },
+    "DeletionProtectionEnabled": false,
+    "WarmThroughput": {
+      "ReadUnitsPerSecond": 12000,
+      "WriteUnitsPerSecond": 4000,
+      "Status": "ACTIVE"
+    }
+  }
+}

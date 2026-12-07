@@ -1,0 +1,55 @@
+{
+  "Configuration": {
+    "FunctionName": "amai-researcher-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-researcher-agent",
+    "Runtime": "nodejs20.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 10139,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-07-25T06:59:47.000+0000",
+    "CodeSha256": "658tCXhti+JmOvpXVklQREPEFrr1UsIBVlQxordEg64=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "SERPER_API_KEY": "<REDACTED_IN_GIT>",
+        "CACHE_TTL_MS": "86400000",
+        "MAX_CONCURRENT_SEARCHES": "3",
+        "PERFORMANCE_TABLE": "amai-performance",
+        "RESEARCH_TABLE": "amai-research",
+        "BEDROCK_MODEL": "amazon.nova-micro-v1:0",
+        "MEMORY_TABLE": "amai-memory"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "80b48407-d03b-4148-afa7-a55a4d2dfcd1",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:18671876e7cc385452255180c58ca50cf8763398a4248ae92ed14410d196b942"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-researcher-agent"
+    }
+  },
+  "Code": {
+    "RepositoryType": "S3",
+    "Location": "<REDACTED_PRESIGNED_URL>"
+  }
+}

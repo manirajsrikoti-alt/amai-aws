@@ -1,0 +1,38 @@
+{
+  "Table": {
+    "AttributeDefinitions": [
+      {
+        "AttributeName": "command",
+        "AttributeType": "S"
+      }
+    ],
+    "TableName": "amai-creator-learned-tasks",
+    "KeySchema": [
+      {
+        "AttributeName": "command",
+        "KeyType": "HASH"
+      }
+    ],
+    "TableStatus": "ACTIVE",
+    "CreationDateTime": "2026-06-28T09:54:17.755000+05:30",
+    "ProvisionedThroughput": {
+      "NumberOfDecreasesToday": 0,
+      "ReadCapacityUnits": 0,
+      "WriteCapacityUnits": 0
+    },
+    "TableSizeBytes": 1134,
+    "ItemCount": 2,
+    "TableArn": "arn:aws:dynamodb:us-east-1:095192198510:table/amai-creator-learned-tasks",
+    "TableId": "e774c16b-8406-4ad8-a090-b13879201770",
+    "BillingModeSummary": {
+      "BillingMode": "PAY_PER_REQUEST",
+      "LastUpdateToPayPerRequestDateTime": "2026-06-28T09:54:17.755000+05:30"
+    },
+    "DeletionProtectionEnabled": false,
+    "WarmThroughput": {
+      "ReadUnitsPerSecond": 12000,
+      "WriteUnitsPerSecond": 4000,
+      "Status": "ACTIVE"
+    }
+  }
+}

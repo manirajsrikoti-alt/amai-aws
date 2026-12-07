@@ -1,0 +1,46 @@
+{
+  "Table": {
+    "AttributeDefinitions": [
+      {
+        "AttributeName": "customerId",
+        "AttributeType": "S"
+      },
+      {
+        "AttributeName": "postedAt",
+        "AttributeType": "S"
+      }
+    ],
+    "TableName": "amai-performance",
+    "KeySchema": [
+      {
+        "AttributeName": "customerId",
+        "KeyType": "HASH"
+      },
+      {
+        "AttributeName": "postedAt",
+        "KeyType": "RANGE"
+      }
+    ],
+    "TableStatus": "ACTIVE",
+    "CreationDateTime": "2026-07-25T09:47:05.916000+05:30",
+    "ProvisionedThroughput": {
+      "NumberOfDecreasesToday": 0,
+      "ReadCapacityUnits": 0,
+      "WriteCapacityUnits": 0
+    },
+    "TableSizeBytes": 2385,
+    "ItemCount": 10,
+    "TableArn": "arn:aws:dynamodb:us-east-1:095192198510:table/amai-performance",
+    "TableId": "94cbc877-aa6d-4236-97db-51a331583e8b",
+    "BillingModeSummary": {
+      "BillingMode": "PAY_PER_REQUEST",
+      "LastUpdateToPayPerRequestDateTime": "2026-07-25T09:47:05.916000+05:30"
+    },
+    "DeletionProtectionEnabled": false,
+    "WarmThroughput": {
+      "ReadUnitsPerSecond": 12000,
+      "WriteUnitsPerSecond": 4000,
+      "Status": "ACTIVE"
+    }
+  }
+}

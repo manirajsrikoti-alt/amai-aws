@@ -1,0 +1,44 @@
+{
+  "Configuration": {
+    "FunctionName": "amai-chat-v2",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-chat-v2",
+    "Runtime": "python3.14",
+    "Role": "arn:aws:iam::095192198510:role/amai-lambda-role",
+    "Handler": "lambda_function.lambda_handler",
+    "CodeSize": 16310,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 512,
+    "LastModified": "2026-07-19T16:04:47.000+0000",
+    "CodeSha256": "c1D+7ixwWm0kFMDvAUmud0O3G08yywc4qFeL03iImjI=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "4f2210ea-3cb9-410e-a1db-81a804dee3c6",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:eaebdc1115476ede1dce9876df554dcaaae527c20c43bd19bfeaa754e9eafb4d"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-chat-v2"
+    }
+  },
+  "Code": {
+    "RepositoryType": "S3",
+    "Location": "<REDACTED_PRESIGNED_URL>"
+  }
+}

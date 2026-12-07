@@ -1,0 +1,1083 @@
+{
+  "Items": [
+    {
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "imageUrl": {
+        "S": "https://picsum.photos/800/800"
+      },
+      "status": {
+        "S": "pending_approval"
+      },
+      "createdAt": {
+        "S": "2026-07-24T21:27:12.413Z"
+      }
+    },
+    {
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "imageUrl": {
+        "S": "https://picsum.photos/800/800"
+      },
+      "status": {
+        "S": "pending_approval"
+      },
+      "createdAt": {
+        "S": "2026-07-24T21:33:13.506Z"
+      }
+    },
+    {
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "imageUrl": {
+        "S": "https://picsum.photos/800/800"
+      },
+      "status": {
+        "S": "pending_approval"
+      },
+      "createdAt": {
+        "S": "2026-07-24T21:36:44.974Z"
+      }
+    },
+    {
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "imageUrl": {
+        "S": "https://picsum.photos/800/800"
+      },
+      "status": {
+        "S": "pending_approval"
+      },
+      "createdAt": {
+        "S": "2026-07-24T23:54:45.209Z"
+      }
+    },
+    {
+      "contentId": {
+        "S": "post_001"
+      },
+      "creationId": {
+        "S": "17937565431318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "engagement": {
+        "N": "45"
+      },
+      "graphPostId": {
+        "S": "18109283600061171"
+      },
+      "hashtags": {
+        "S": "[\"#customer\", \"#story\", \"#icecream\"]"
+      },
+      "postedAt": {
+        "S": "2026-07-25T00:46:42.862Z"
+      },
+      "reach": {
+        "N": "1200"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "theme": {
+        "S": "Customer Story"
+      },
+      "type": {
+        "S": "static"
+      },
+      "createdAt": {
+        "S": "2026-07-25T00:46:28.963Z"
+      }
+    },
+    {
+      "contentId": {
+        "S": "post_002"
+      },
+      "creationId": {
+        "S": "17937566382318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "engagement": {
+        "N": "35"
+      },
+      "graphPostId": {
+        "S": "18051080039789747"
+      },
+      "hashtags": {
+        "S": "[\"#behindthescenes\", \"#process\", \"#icecream\"]"
+      },
+      "postedAt": {
+        "S": "2026-07-25T00:53:06.692Z"
+      },
+      "reach": {
+        "N": "900"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "theme": {
+        "S": "Behind the Scenes"
+      },
+      "type": {
+        "S": "reels"
+      },
+      "createdAt": {
+        "S": "2026-07-25T00:52:53.687Z"
+      }
+    },
+    {
+      "contentId": {
+        "S": "post_003"
+      },
+      "creationId": {
+        "S": "17937566703318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "engagement": {
+        "N": "55"
+      },
+      "graphPostId": {
+        "S": "17878284303502885"
+      },
+      "hashtags": {
+        "S": "[\"#product\", \"#spotlight\", \"#icecream\"]"
+      },
+      "postedAt": {
+        "S": "2026-07-25T00:55:01.081Z"
+      },
+      "reach": {
+        "N": "1500"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "theme": {
+        "S": "Product Spotlight"
+      },
+      "type": {
+        "S": "carousel"
+      },
+      "createdAt": {
+        "S": "2026-07-25T00:54:48.024Z"
+      }
+    },
+    {
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "lastError": {
+        "S": "Reel processing failed \u2014 check the video meets Instagram's requirements (MP4/MOV, H.264+AAC, max 90s via API, max 100MB, public URL)"
+      },
+      "status": {
+        "S": "failed"
+      },
+      "createdAt": {
+        "S": "2026-07-25T03:11:48.000Z"
+      }
+    },
+    {
+      "contentId": {
+        "S": "post_004"
+      },
+      "creationId": {
+        "S": "17937583008318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "engagement": {
+        "N": "60"
+      },
+      "graphPostId": {
+        "S": "17908747893446129"
+      },
+      "hashtags": {
+        "S": "[\"#customer\", \"#testimonial\", \"#icecream\"]"
+      },
+      "mediaType": {
+        "S": "REELS"
+      },
+      "postedAt": {
+        "S": "2026-07-25T03:12:45.079Z"
+      },
+      "reach": {
+        "N": "1800"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "theme": {
+        "S": "Customer Story"
+      },
+      "type": {
+        "S": "reels"
+      },
+      "createdAt": {
+        "S": "2026-07-25T03:12:26.000Z"
+      }
+    },
+    {
+      "contentId": {
+        "S": "post_005"
+      },
+      "creationId": {
+        "S": "17937696807318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "engagement": {
+        "N": "40"
+      },
+      "graphPostId": {
+        "S": "18105962219026344"
+      },
+      "hashtags": {
+        "S": "[\"#tips\", \"#education\", \"#icecream\"]"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-07-25T18:49:26.973Z"
+      },
+      "reach": {
+        "N": "1000"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "theme": {
+        "S": "Educational Tips"
+      },
+      "type": {
+        "S": "static"
+      },
+      "createdAt": {
+        "S": "2026-07-25T18:49:11.762Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17937760353318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "17912695464242956"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-07-26T04:56:29.583Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-07-26T04:56:14.925Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17937900564318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18054186140560269"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-07-26T22:18:17.368Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-07-26T22:18:00.000Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17937901248318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18191894125376455"
+      },
+      "mediaType": {
+        "S": "REELS"
+      },
+      "postedAt": {
+        "S": "2026-07-26T22:22:25.246Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-07-26T22:20:52.000Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17937907059318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18097571537343399"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-07-26T23:31:11.334Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-07-26T23:31:00.937Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17937967683318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "17886601947437007"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-07-27T09:00:43.857Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-07-27T09:00:30.701Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17937994905318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18065255540722858"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-07-27T13:00:51.619Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-07-27T13:00:35.456Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17938035768318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "17891541168397538"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-07-27T18:00:27.518Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-07-27T18:00:12.848Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17938121775318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "17906302359284765"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-07-28T09:00:44.163Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-07-28T09:00:30.575Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17938149792318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18072038189651306"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-07-28T13:00:47.811Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-07-28T13:00:35.358Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17938187874318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "17868524592587867"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-07-28T18:00:29.219Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-07-28T18:00:12.847Z"
+      }
+    },
+    {
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "lastError": {
+        "S": "Media ID is not available"
+      },
+      "status": {
+        "S": "failed"
+      },
+      "createdAt": {
+        "S": "2026-07-29T09:00:30.579Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17938300128318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18132389170619568"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-07-29T13:00:53.065Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-07-29T13:00:35.657Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17938346061318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18135283975611974"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-07-29T18:00:27.794Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-07-29T18:00:12.523Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17938837299318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18101256418946775"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-08-01T18:00:46.887Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-08-01T18:00:33.185Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17939024868318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18455324206186709"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-08-02T18:00:48.333Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-08-02T18:00:34.257Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17939185338318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18021687887906509"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-08-03T18:00:50.207Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-08-03T18:00:36.296Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17939962656318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18112328378080013"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-08-08T18:00:44.762Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-08-08T18:00:33.416Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17940128748318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18225736648323654"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-08-09T18:00:45.713Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-08-09T18:00:32.804Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17940291291318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18113984222475803"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-08-10T18:00:51.807Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-08-10T18:00:39.304Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17941211208318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18091377725114771"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-08-15T18:00:41.037Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-08-15T18:00:30.834Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17941413798318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18090900434649848"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-08-16T18:00:45.052Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-08-16T18:00:31.436Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17941607115318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "17885944545455934"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-08-17T18:00:55.594Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-08-17T18:00:43.898Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17942435142318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "17904214818539668"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-08-22T18:00:48.980Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-08-22T18:00:35.937Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17942582835318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18113954416763528"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-08-23T18:00:42.317Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-08-23T18:00:29.619Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17942730696318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18167199202458449"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-08-24T18:00:50.947Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-08-24T18:00:38.613Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17942870283318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18078958187334739"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-08-25T18:00:48.154Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-08-25T18:00:36.073Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17943620217318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18097742942570374"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-08-30T18:00:43.328Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-08-30T18:00:33.715Z"
+      }
+    },
+    {
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "lastError": {
+        "S": "Only photo or video can be accepted as media type."
+      },
+      "status": {
+        "S": "failed"
+      },
+      "createdAt": {
+        "S": "2026-08-31T18:00:40.326Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17943910941318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18020758037920068"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-09-01T18:00:57.873Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-09-01T18:00:45.256Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17944656504318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18114885118954752"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-09-06T18:00:44.564Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-09-06T18:00:35.020Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17944800708318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18037970033838553"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-09-07T18:00:40.590Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-09-07T18:00:28.655Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17944934988318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18070054550767187"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-09-08T18:00:49.764Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-09-08T18:00:38.839Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17945672613318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18018512588926472"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-09-13T18:00:44.715Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-09-13T18:00:35.291Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17945831145318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "17954786082017795"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-09-14T18:00:53.470Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-09-14T18:00:42.980Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17945987793318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18101726924625813"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-09-15T18:00:49.872Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-09-15T18:00:40.446Z"
+      }
+    },
+    {
+      "creationId": {
+        "S": "17946728295318142"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "graphPostId": {
+        "S": "18150460504542837"
+      },
+      "mediaType": {
+        "S": "IMAGE"
+      },
+      "postedAt": {
+        "S": "2026-09-20T18:00:43.889Z"
+      },
+      "status": {
+        "S": "posted"
+      },
+      "createdAt": {
+        "S": "2026-09-20T18:00:34.107Z"
+      }
+    }
+  ],
+  "Count": 46,
+  "ScannedCount": 46,
+  "ConsumedCapacity": null
+}

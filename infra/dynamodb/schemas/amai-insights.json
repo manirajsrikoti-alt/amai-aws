@@ -1,0 +1,38 @@
+{
+  "Table": {
+    "AttributeDefinitions": [
+      {
+        "AttributeName": "customerId",
+        "AttributeType": "S"
+      }
+    ],
+    "TableName": "amai-insights",
+    "KeySchema": [
+      {
+        "AttributeName": "customerId",
+        "KeyType": "HASH"
+      }
+    ],
+    "TableStatus": "ACTIVE",
+    "CreationDateTime": "2026-07-25T09:47:07.247000+05:30",
+    "ProvisionedThroughput": {
+      "NumberOfDecreasesToday": 0,
+      "ReadCapacityUnits": 0,
+      "WriteCapacityUnits": 0
+    },
+    "TableSizeBytes": 1663,
+    "ItemCount": 1,
+    "TableArn": "arn:aws:dynamodb:us-east-1:095192198510:table/amai-insights",
+    "TableId": "b3887b08-f80b-4a0d-b3fb-9c856ce609a9",
+    "BillingModeSummary": {
+      "BillingMode": "PAY_PER_REQUEST",
+      "LastUpdateToPayPerRequestDateTime": "2026-07-25T09:47:07.247000+05:30"
+    },
+    "DeletionProtectionEnabled": false,
+    "WarmThroughput": {
+      "ReadUnitsPerSecond": 12000,
+      "WriteUnitsPerSecond": 4000,
+      "Status": "ACTIVE"
+    }
+  }
+}

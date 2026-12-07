@@ -1,0 +1,29 @@
+{
+  "Items": [
+    {
+      "plan": {
+        "S": "{\"description\":\"Fix Amai issues by updating the PDF template, adding fallback RAG data, and fixing the orchestrator agent.\",\"steps\":[{\"handler\":\"fix_pdf_template\",\"params\":{\"issue\":\"Budget and goal fields are swapped in the PDF - budget shows phone number and goal shows budget\"},\"description\":\"Fix the PDF template to correct the swapped budget and goal fields.\"},{\"handler\":\"update_website\",\"params\":{\"issue\":\"RAG insights data is empty - need to add fallback RAG data with channel allocation and metrics\"},\"description\":\"Update the website to add fallback RAG data with channel allocation and metrics.\"},{\"handler\":\"fix_frontend\",\"params\":{\"file\":\"orchestrator_agent_complete.py\",\"function\":\"amai-orchestrator-agent\"},\"description\":\"Fix the frontend to ensure the orchestrator agent is correctly configured.\"}]}"
+      },
+      "command": {
+        "S": "fix_amai_issues"
+      },
+      "learned_at": {
+        "S": "2026-06-28T17:10:34.778Z"
+      }
+    },
+    {
+      "plan": {
+        "S": "{\"description\":\"Create an S3 bucket using available handlers\",\"steps\":[{\"handler\":\"create_s3_bucket\",\"params\":{\"bucket\":\"amai-test-bucket-123\"},\"description\":\"Create the S3 bucket\",\"_unknown\":true}]}"
+      },
+      "command": {
+        "S": "create_s3_bucket"
+      },
+      "learned_at": {
+        "S": "2026-06-28T04:24:42.256Z"
+      }
+    }
+  ],
+  "Count": 2,
+  "ScannedCount": 2,
+  "ConsumedCapacity": null
+}

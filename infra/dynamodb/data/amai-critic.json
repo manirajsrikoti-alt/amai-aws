@@ -1,0 +1,87 @@
+{
+  "Items": [
+    {
+      "ttl": {
+        "N": "1792742676"
+      },
+      "score": {
+        "N": "64"
+      },
+      "review": {
+        "S": "{\"content_id\":\"test_001\",\"caption\":\"We have the best ice cream in Warangal! All natural ingredients. Come try our new flavors!\",\"hashtags\":[\"#icecream\",\"#warangal\",\"#smallbusiness\",\"#dessert\",\"#foodie\"],\"theme\":\"Product Spotlight\",\"format\":\"reels\",\"platform\":\"instagram\",\"score\":64,\"passed\":false,\"auto_approve\":false,\"details\":{\"structure\":{\"score\":5,\"message\":\"Too short (16 words)\"},\"hook\":{\"score\":0,\"message\":\"Weak hook - consider question or direct address\"},\"cta\":{\"score\":0,\"message\":\"No clear CTA detected\"},\"readability\":{\"score\":8,\"message\":\"Good readability\"},\"hashtags\":{\"score\":8,\"message\":\"5 hashtags + industry\"},\"brand_voice\":{\"score\":13,\"message\":\"Good brand alignment\"},\"platform_fit\":{\"score\":10,\"message\":\"Well optimized for reels\"},\"engagement_potential\":{\"score\":5,\"message\":\"Standard engagement potential\"},\"ai_analysis\":{\"hook\":{\"score\":70,\"feedback\":\"The opening statement is attention-grabbing but could be more compelling.\"},\"structure\":{\"score\":65,\"feedback\":\"The flow is logical but could benefit from more line breaks for readability.\"},\"cta\":{\"score\":60,\"feedback\":\"CTA is present but could be more compelling and direct.\"},\"hashtags\":{\"score\":80,\"feedback\":\"Good mix of local and industry tags, but could include more niche hashtags.\"},\"brand_voice\":{\"score\":70,\"feedback\":\"Friendly tone is present but could be more personalized to the brand's unique voice.\"},\"platform_fit\":{\"score\":85,\"feedback\":\"Optimized for Reels, good use of short and sweet format.\"},\"readability\":{\"score\":85,\"feedback\":\"Easy to read, good sentence variety, but could use more emojis for visual appeal.\"},\"engagement_potential\":{\"score\":65,\"feedback\":\"Potential for comments but could encourage more interaction, e.g., a poll or question.\"}},\"brand_voice_alignment\":{\"tone_match\":true,\"values_reflected\":[\"community\",\"quality\"],\"forbidden_words_used\":[],\"missing_required\":[]},\"performance_prediction\":{\"estimated_engagement_rate\":\"2-4%\",\"estimated_reach\":\"800-1500\",\"confidence\":\"medium\"}},\"improvements\":{\"critical_improvements\":[\"Added hook\",\"Strengthened CTA\",\"Added location hashtags\"],\"suggestions\":[\"Use more engaging language\",\"Include a call to action for location-specific engagement\"],\"improved_caption\":\"\ud83c\udf66 Ready to taste the best ice cream in Warangal? Our all-natural ingredients and new flavors are waiting for you! Stop by today and indulge in a sweet treat you won't forget! \ud83c\udf3f\ud83c\udf68 #WarangalIceCream #NaturalGoodness #TryNewFlavors\",\"improved_hashtags\":[\"#WarangalIceCream\",\"#NaturalGoodness\",\"#TryNewFlavors\"],\"rationale\":\"The revised caption includes a compelling hook to grab attention, a stronger call to action that encourages immediate engagement, and location-specific hashtags to boost visibility. The language is more engaging and friendly, aligning with the brand's voice.\",\"estimated_new_score\":85,\"changes_made\":[\"Added hook\",\"Strengthened CTA\",\"Added location hashtags\"]},\"reviewedAt\":\"2026-07-25T08:04:36.803Z\"}"
+      },
+      "status": {
+        "S": "reviewed"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "timestamp": {
+        "S": "2026-07-25T08:04:36.803Z"
+      }
+    },
+    {
+      "score": {
+        "N": "65"
+      },
+      "ttl": {
+        "N": "1792742681"
+      },
+      "review": {
+        "S": "{\"content_id\":\"batch_1784966679232_8egf185ir\",\"caption\":\"Best ice cream in town!\",\"hashtags\":[\"#icecream\"],\"format\":\"reels\",\"platform\":\"instagram\",\"score\":65,\"passed\":false,\"auto_approve\":false,\"details\":{\"structure\":{\"score\":5,\"message\":\"Too short (5 words)\"},\"hook\":{\"score\":0,\"message\":\"Weak hook - consider question or direct address\"},\"cta\":{\"score\":0,\"message\":\"No clear CTA detected\"},\"readability\":{\"score\":6,\"message\":\"Could improve formatting\"},\"hashtags\":{\"score\":4,\"message\":\"1 hashtags + industry\"},\"brand_voice\":{\"score\":13,\"message\":\"Good brand alignment\"},\"platform_fit\":{\"score\":8,\"message\":\"Well optimized for reels\"},\"engagement_potential\":{\"score\":5,\"message\":\"Standard engagement potential\"},\"ai_analysis\":{\"hook\":{\"score\":70,\"feedback\":\"The phrase 'Best ice cream in town!' is catchy and creates curiosity, but it could be more engaging.\"},\"structure\":{\"score\":70,\"feedback\":\"The caption is short and to the point but could benefit from line breaks for better readability.\"},\"cta\":{\"score\":60,\"feedback\":\"The CTA is implied but not explicitly stated. Adding a direct CTA like 'Visit us now!' would be more effective.\"},\"hashtags\":{\"score\":85,\"feedback\":\"The hashtag '#icecream' is relevant and popular. However, adding more niche hashtags like '#IceMagicWarangal' could improve local targeting.\"},\"brand_voice\":{\"score\":75,\"feedback\":\"The caption matches the friendly tone of Ice Magic and appeals to local customers, but it could more explicitly mention the unique aspects of Ice Magic.\"},\"platform_fit\":{\"score\":80,\"feedback\":\"The caption is optimized for Instagram Reels, but adding a bit more visual context or a prompt for interaction would enhance the fit.\"},\"readability\":{\"score\":90,\"feedback\":\"The caption is easy to read and uses a simple, friendly tone. However, it could benefit from a bit more sentence variety.\"},\"engagement_potential\":{\"score\":70,\"feedback\":\"The phrase 'Best ice cream in town!' encourages comments, but a direct question or interactive prompt could boost engagement further.\"}},\"brand_voice_alignment\":{\"tone_match\":true,\"values_reflected\":[],\"forbidden_words_used\":[],\"missing_required\":[]},\"performance_prediction\":{\"estimated_engagement_rate\":\"3-5%\",\"estimated_reach\":\"1000-2000\",\"confidence\":\"medium\"}},\"improvements\":{\"critical_improvements\":[\"Added hook\",\"Strengthened CTA\",\"Added location hashtags\"],\"suggestions\":[\"Use emojis to enhance visual appeal\",\"Include a call to action for local customers\"],\"improved_caption\":\"\ud83c\udf66 Discover the best ice cream in town! \ud83c\udf1f Try our creamy flavors today and let us know your favorite! #TasteTheJoy #BestIceCreamInTown\",\"improved_hashtags\":[\"#optimized\",\"#besticecream\",\"#localtreats\"],\"rationale\":\"The hook 'Discover the best ice cream in town!' grabs attention immediately. The call to action 'Try our creamy flavors today and let us know your favorite!' encourages engagement. Adding location-specific hashtags increases visibility among local customers. These changes will likely improve the score by providing a more compelling and structured message.\",\"estimated_new_score\":85,\"changes_made\":[\"Added hook\",\"Strengthened CTA\",\"Added location hashtags\"]},\"reviewedAt\":\"2026-07-25T08:04:41.362Z\"}"
+      },
+      "status": {
+        "S": "reviewed"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "timestamp": {
+        "S": "2026-07-25T08:04:41.362Z"
+      }
+    },
+    {
+      "ttl": {
+        "N": "1792742683"
+      },
+      "score": {
+        "N": "60"
+      },
+      "review": {
+        "S": "{\"content_id\":\"batch_1784966681385_ouclndex9\",\"caption\":\"Check out our new flavor! You will love it!\",\"hashtags\":[\"#newflavor\",\"#icecream\"],\"format\":\"static\",\"platform\":\"instagram\",\"score\":60,\"passed\":false,\"auto_approve\":false,\"details\":{\"structure\":{\"score\":5,\"message\":\"Too short (9 words)\"},\"hook\":{\"score\":0,\"message\":\"Weak hook - consider question or direct address\"},\"cta\":{\"score\":0,\"message\":\"No clear CTA detected\"},\"readability\":{\"score\":6,\"message\":\"Could improve formatting\"},\"hashtags\":{\"score\":4,\"message\":\"2 hashtags + industry\"},\"brand_voice\":{\"score\":13,\"message\":\"Good brand alignment\"},\"platform_fit\":{\"score\":5,\"message\":\"Consider platform-specific optimization\"},\"engagement_potential\":{\"score\":5,\"message\":\"Standard engagement potential\"},\"ai_analysis\":{\"hook\":{\"score\":60,\"feedback\":\"The caption starts with a simple statement rather than a question or intriguing hook.\"},\"structure\":{\"score\":70,\"feedback\":\"The caption has a logical flow but could benefit from more breaks for readability.\"},\"cta\":{\"score\":50,\"feedback\":\"The CTA is present but lacks urgency and specificity.\"},\"hashtags\":{\"score\":80,\"feedback\":\"Good mix of local and industry-specific hashtags, but could use more variety.\"},\"brand_voice\":{\"score\":75,\"feedback\":\"The caption matches the friendly tone but could better reflect the brand's unique selling proposition.\"},\"platform_fit\":{\"score\":80,\"feedback\":\"Optimized for Instagram static post, but could leverage more visual elements.\"},\"readability\":{\"score\":85,\"feedback\":\"Easy to read, but could use more sentence variety and perhaps a few emojis for better engagement.\"},\"engagement_potential\":{\"score\":65,\"feedback\":\"Potential for comments but lacks a strong hook or question to drive interaction.\"}},\"brand_voice_alignment\":{\"tone_match\":true,\"values_reflected\":[],\"forbidden_words_used\":[],\"missing_required\":[]},\"performance_prediction\":{\"estimated_engagement_rate\":\"2-4%\",\"estimated_reach\":\"800-1500\",\"confidence\":\"medium\"}},\"improvements\":{\"critical_improvements\":[\"Added hook\",\"Strengthened CTA\",\"Added location hashtags\"],\"suggestions\":[\"Include a question to engage audience\",\"Use emojis to enhance visual appeal\"],\"improved_caption\":\"Hey ice cream lovers! \ud83c\udf08 Dive into our latest flavor \u2013 it\u2019s a taste sensation you won\u2019t want to miss! \ud83c\udf66 #TryItNow #FlavorOfTheMonth\",\"improved_hashtags\":[\"#optimized\",\"#newflavor\",\"#icecream\",\"#tastesensation\"],\"rationale\":\"The hook 'Hey ice cream lovers!' grabs attention immediately. The CTA 'Try it now!' encourages immediate action. Adding location-specific hashtags can increase local engagement. The question at the end encourages interaction, and emojis make the post more visually appealing.\",\"estimated_new_score\":85,\"changes_made\":[\"Added hook\",\"Strengthened CTA\",\"Added location hashtags\"]},\"reviewedAt\":\"2026-07-25T08:04:43.256Z\"}"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "status": {
+        "S": "reviewed"
+      },
+      "timestamp": {
+        "S": "2026-07-25T08:04:43.256Z"
+      }
+    },
+    {
+      "ttl": {
+        "N": "1792742685"
+      },
+      "score": {
+        "N": "63"
+      },
+      "review": {
+        "S": "{\"content_id\":\"batch_1784966683264_dn28s852a\",\"caption\":\"Come visit us at our Warangal store today!\",\"hashtags\":[\"#warangal\",\"#shoplocal\"],\"format\":\"stories\",\"platform\":\"instagram\",\"score\":63,\"passed\":false,\"auto_approve\":false,\"details\":{\"structure\":{\"score\":5,\"message\":\"Too short (8 words)\"},\"hook\":{\"score\":0,\"message\":\"Weak hook - consider question or direct address\"},\"cta\":{\"score\":5,\"message\":\"CTA found: conversion\"},\"readability\":{\"score\":6,\"message\":\"Could improve formatting\"},\"hashtags\":{\"score\":6,\"message\":\"2 hashtags + location + industry\"},\"brand_voice\":{\"score\":13,\"message\":\"Good brand alignment\"},\"platform_fit\":{\"score\":8,\"message\":\"Well optimized for stories\"},\"engagement_potential\":{\"score\":5,\"message\":\"Standard engagement potential\"},\"ai_analysis\":{\"hook\":{\"score\":60,\"feedback\":\"The opening sentence is direct but lacks a hook to grab attention immediately.\"},\"structure\":{\"score\":70,\"feedback\":\"The message is straightforward but could benefit from more breaks for readability.\"},\"cta\":{\"score\":60,\"feedback\":\"The CTA is clear but could be more compelling.\"},\"hashtags\":{\"score\":80,\"feedback\":\"Good mix of local and relevant hashtags.\"},\"brand_voice\":{\"score\":70,\"feedback\":\"The friendly tone is present but could be more personalized to the brand.\"},\"platform_fit\":{\"score\":80,\"feedback\":\"Optimized for Instagram stories, but could use more visual elements.\"},\"readability\":{\"score\":85,\"feedback\":\"Easy to read but could use more sentence variety.\"},\"engagement_potential\":{\"score\":65,\"feedback\":\"Potential for comments but lacks a strong engagement hook.\"}},\"brand_voice_alignment\":{\"tone_match\":true,\"values_reflected\":[],\"forbidden_words_used\":[],\"missing_required\":[]},\"performance_prediction\":{\"estimated_engagement_rate\":\"2-4%\",\"estimated_reach\":\"800-1500\",\"confidence\":\"medium\"}},\"improvements\":{\"critical_improvements\":[\"Added hook\",\"Strengthened CTA\",\"Added location hashtags\"],\"suggestions\":[\"Include a unique selling proposition\",\"Define brand values and tone more clearly\",\"Specify target audience\"],\"improved_caption\":\"Hey locals! Swing by our Warangal store today and discover what makes us special! \ud83c\udf1f #SupportLocal #WarangalLove\",\"improved_hashtags\":[\"#optimized\",\"#shoplocal\",\"#WarangalStore\",\"#SupportLocal\"],\"rationale\":\"The hook 'Hey locals!' grabs attention, the strengthened CTA 'Swing by our Warangal store today and discover what makes us special!' encourages immediate action, and the added location hashtags increase visibility. These changes should improve engagement and clarity.\",\"estimated_new_score\":85,\"changes_made\":[\"Added hook\",\"Strengthened CTA\",\"Added location hashtags\"]},\"reviewedAt\":\"2026-07-25T08:04:45.000Z\"}"
+      },
+      "status": {
+        "S": "reviewed"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "timestamp": {
+        "S": "2026-07-25T08:04:45.000Z"
+      }
+    }
+  ],
+  "Count": 4,
+  "ScannedCount": 4,
+  "ConsumedCapacity": null
+}

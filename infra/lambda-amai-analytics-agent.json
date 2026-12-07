@@ -1,0 +1,67 @@
+{
+  "Configuration": {
+    "FunctionName": "amai-analytics-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-analytics-agent",
+    "Runtime": "nodejs20.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 23071,
+    "Description": "",
+    "Timeout": 120,
+    "MemorySize": 512,
+    "LastModified": "2026-07-29T23:37:26.000+0000",
+    "CodeSha256": "hV+Vz8XJCOZmz/+SsYWqtQZloTNmKREQxOcIrU5mWJU=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "STRATEGY_TABLE": "amai-strategy",
+        "STRATEGIST_AGENT": "amai-strategist-agent",
+        "MEMORY_AGENT": "amai-memory-agent",
+        "RESEARCHER_AGENT": "amai-researcher-agent",
+        "BEDROCK_MODEL_FALLBACK": "amazon.nova-lite-v1:0",
+        "MAX_LOOKBACK_DAYS": "365",
+        "PREDICTION_CONFIDENCE_DAYS": "14",
+        "DEFAULT_LOOKBACK_DAYS": "30",
+        "ANALYTICS_TABLE": "amai-analytics",
+        "CONTENT_TABLE": "amai-social-content",
+        "ANOMALY_THRESHOLD": "2.0",
+        "CRITIC_AGENT": "amai-critic-agent",
+        "CRITIC_TABLE": "amai-critic",
+        "CACHE_TTL_MS": "1800000",
+        "PERFORMANCE_TABLE": "amai-performance",
+        "MIN_POSTS_FOR_ANALYSIS": "3",
+        "RESEARCH_TABLE": "amai-research",
+        "MEMORY_TABLE": "amai-memory",
+        "BEDROCK_MODEL_ANALYTICS": "nvidia.nemotron-nano-3-30b"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "abb63d41-a7f1-42fd-9009-22ee61c7bf5a",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:18671876e7cc385452255180c58ca50cf8763398a4248ae92ed14410d196b942"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-analytics-agent"
+    }
+  },
+  "Code": {
+    "RepositoryType": "S3",
+    "Location": "<REDACTED_PRESIGNED_URL>"
+  }
+}

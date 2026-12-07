@@ -1,0 +1,49 @@
+{
+  "Configuration": {
+    "FunctionName": "amai-websearch",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-websearch",
+    "Runtime": "nodejs24.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 898,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 256,
+    "LastModified": "2026-07-18T00:15:38.000+0000",
+    "CodeSha256": "HcugcdFzwbDU5moFNQCBDEpFvq7/l6BAZE1aO0zxXKY=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "GATEWAY_URL": "https://amai-websearch-gateway-8a5dvw4qnd.gateway.bedrock-agentcore.us-east-1.amazonaws.com"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "0f3a532c-9971-447c-ab32-6bd348245d33",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:e2a10cf4a19b479b41df57bd581034ae0e89a78d399639a11cf95e6e63c9b669"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-websearch"
+    }
+  },
+  "Code": {
+    "RepositoryType": "S3",
+    "Location": "<REDACTED_PRESIGNED_URL>"
+  }
+}

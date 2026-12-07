@@ -1,0 +1,38 @@
+{
+  "Table": {
+    "AttributeDefinitions": [
+      {
+        "AttributeName": "primaryKey",
+        "AttributeType": "S"
+      }
+    ],
+    "TableName": "amai-memory",
+    "KeySchema": [
+      {
+        "AttributeName": "primaryKey",
+        "KeyType": "HASH"
+      }
+    ],
+    "TableStatus": "ACTIVE",
+    "CreationDateTime": "2026-06-27T01:09:38.476000+05:30",
+    "ProvisionedThroughput": {
+      "NumberOfDecreasesToday": 0,
+      "ReadCapacityUnits": 0,
+      "WriteCapacityUnits": 0
+    },
+    "TableSizeBytes": 382470,
+    "ItemCount": 191,
+    "TableArn": "arn:aws:dynamodb:us-east-1:095192198510:table/amai-memory",
+    "TableId": "94604404-875b-4a93-b507-207298249990",
+    "BillingModeSummary": {
+      "BillingMode": "PAY_PER_REQUEST",
+      "LastUpdateToPayPerRequestDateTime": "2026-06-27T01:09:38.476000+05:30"
+    },
+    "DeletionProtectionEnabled": false,
+    "WarmThroughput": {
+      "ReadUnitsPerSecond": 12000,
+      "WriteUnitsPerSecond": 4000,
+      "Status": "ACTIVE"
+    }
+  }
+}

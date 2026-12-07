@@ -1,0 +1,21 @@
+{
+  "Items": [
+    {
+      "ttl": {
+        "N": "1788798290"
+      },
+      "insights": {
+        "S": "{\"best_types\":[{\"key\":\"reel\",\"avg\":212.75,\"count\":4,\"avgReach\":4500,\"engagementRate\":4.727777777777778},{\"key\":\"static\",\"avg\":15.5,\"count\":6,\"avgReach\":400,\"engagementRate\":3.875}],\"best_themes\":[{\"key\":\"Customer Story\",\"avg\":134.57142857142858,\"count\":7,\"avgReach\":2914.285714285714,\"engagementRate\":4.617647058823529},{\"key\":\"Product Spotlight\",\"avg\":1,\"count\":1,\"avgReach\":0,\"engagementRate\":0},{\"key\":\"Behind the Scenes\",\"avg\":1,\"count\":1,\"avgReach\":0,\"engagementRate\":0},{\"key\":\"Educational Tips\",\"avg\":0,\"count\":1,\"avgReach\":0,\"engagementRate\":0}],\"best_days\":[{\"key\":\"6\",\"avg\":112.375,\"count\":8,\"avgReach\":0,\"engagementRate\":0},{\"key\":\"0\",\"avg\":22.5,\"count\":2,\"avgReach\":0,\"engagementRate\":0}],\"best_hours\":[{\"key\":\"12\",\"avg\":350,\"count\":1,\"avgReach\":0,\"engagementRate\":0},{\"key\":\"9\",\"avg\":250,\"count\":1,\"avgReach\":0,\"engagementRate\":0},{\"key\":\"10\",\"avg\":250,\"count\":1,\"avgReach\":0,\"engagementRate\":0},{\"key\":\"0\",\"avg\":22.5,\"count\":2,\"avgReach\":0,\"engagementRate\":0},{\"key\":\"6\",\"avg\":12,\"count\":4,\"avgReach\":0,\"engagementRate\":0},{\"key\":\"8\",\"avg\":1,\"count\":1,\"avgReach\":0,\"engagementRate\":0}],\"best_hashtags\":[{\"key\":\"icecream\",\"avg\":59,\"count\":6,\"avgReach\":0,\"engagementRate\":0},{\"key\":\"story\",\"avg\":23,\"count\":2,\"avgReach\":0,\"engagementRate\":0},{\"key\":\"customer\",\"avg\":15.666666666666666,\"count\":3,\"avgReach\":0,\"engagementRate\":0}],\"caption_length\":[{\"key\":\"short\",\"avg\":null,\"count\":10,\"avgReach\":0,\"engagementRate\":0}],\"total_posts\":10,\"total_engagement\":944,\"total_reach\":20400,\"avg_engagement\":94.4,\"avg_reach\":2040,\"overall_engagement_rate\":4.627450980392156,\"period_days\":30}"
+      },
+      "updatedAt": {
+        "S": "2026-08-08T16:24:50.800Z"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      }
+    }
+  ],
+  "Count": 1,
+  "ScannedCount": 1,
+  "ConsumedCapacity": null
+}

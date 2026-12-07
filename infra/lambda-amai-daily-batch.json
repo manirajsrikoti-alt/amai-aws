@@ -1,0 +1,57 @@
+{
+  "Configuration": {
+    "FunctionName": "amai-daily-batch",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-daily-batch",
+    "Runtime": "nodejs20.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 4452585,
+    "Description": "",
+    "Timeout": 300,
+    "MemorySize": 256,
+    "LastModified": "2026-07-29T23:51:12.000+0000",
+    "CodeSha256": "eEprWGaDPt6hWrfmgMnMZZOLmLrFocf8SthfxGFVnKU=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "CONTENT_TABLE": "amai-social-content",
+        "TIMEZONE_OFFSET_HOURS": "5.5",
+        "ANALYTICS_AGENT": "amai-analytics-agent",
+        "WRITER_FUNCTION": "amai-social-writer",
+        "USER_TOKEN_TABLE": "amai-user-tokens",
+        "POSTER_FUNCTION": "amai-social-poster",
+        "ENABLE_SMART_SCHEDULING": "true",
+        "MEMORY_TABLE": "amai-memory",
+        "PLANNER_FUNCTION": "amai-social-planner"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "ec6c354d-d82f-446c-bcc1-0bcf28b35281",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:18671876e7cc385452255180c58ca50cf8763398a4248ae92ed14410d196b942"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-daily-batch"
+    }
+  },
+  "Code": {
+    "RepositoryType": "S3",
+    "Location": "<REDACTED_PRESIGNED_URL>"
+  }
+}

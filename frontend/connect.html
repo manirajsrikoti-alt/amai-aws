@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AMAI — Connect Instagram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #080808;
+      --surface: #111;
+      --border:  #1e1e1e;
+      --accent:  #ff4b2b;
+      --accent2: #ff8c00;
+      --text:    #f0ede8;
+      --muted:   #888;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      max-width: 440px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.4rem;
+      margin-bottom: 12px; line-height: 1.3;
+    }
+
+    p.sub {
+      color: var(--muted); font-size: 0.92rem; line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .ig-connect-btn {
+      display: inline-block;
+      background: linear-gradient(135deg,#833ab4,#fd1d1d);
+      color: white; padding: 14px 28px; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .ig-connect-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .phone-line {
+      margin-top: 20px; font-size: 0.8rem; color: #666;
+    }
+    .phone-line b { color: var(--muted); font-weight: 500; }
+
+    .missing-state {
+      display: none;
+    }
+    .missing-state.show { display: block; }
+    .connected-state { display: none; }
+    .connected-state.show { display: block; }
+    .default-state { }
+    .default-state.hide { display: none; }
+
+    .status-icon { font-size: 2.4rem; margin-bottom: 16px; }
+    .back-link {
+      display: inline-block; margin-top: 20px; color: var(--muted);
+      font-size: 0.85rem; text-decoration: none;
+    }
+    .back-link:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="logo">AMAI</div>
+
+    <!-- Default state: phone known, ready to connect -->
+    <div id="defaultState" class="default-state">
+      <h1>Connect your Instagram</h1>
+      <p class="sub">Link your Instagram Business account so AMAI can start creating and posting content for you.</p>
+      <a id="connectInstaBtn" href="#" class="ig-connect-btn">🔗 Connect Instagram</a>
+      <div class="phone-line">Connecting as <b id="phoneDisplay"></b></div>
+    </div>
+
+    <!-- Shown if no phone number is on file yet -->
+    <div id="missingState" class="missing-state">
+      <div class="status-icon">💬</div>
+      <h1>Let's finish setting up first</h1>
+      <p class="sub">We need a few details about your business before connecting Instagram. Head back to the chat to finish onboarding — it only takes a minute.</p>
+      <a href="chat.html" class="ig-connect-btn" style="background:linear-gradient(135deg,#ff4b2b,#ff8c00);">Go to AMAI Chat</a>
+    </div>
+  </div>
+
+<script>
+  // ── Instagram OAuth config ──
+  // IMPORTANT: this is the Instagram App ID from Meta App Dashboard →
+  // Instagram → API setup with Instagram login — NOT the main Facebook App ID.
+  const APP_ID = '886379964066320';
+  const REDIRECT_URI = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname.endsWith('.vercel.app'))
+    ? `${location.origin}/api/auth/instagram/callback`
+    : 'https://bftinpj2m55kdlxexopw73uswe0kgolx.lambda-url.us-east-1.on.aws/';
+
+  function buildInstagramConnectUrl(phone) {
+    const params = new URLSearchParams({
+      client_id: APP_ID,
+      redirect_uri: REDIRECT_URI,
+      response_type: 'code',
+      scope: 'instagram_business_basic,instagram_business_content_publish',
+      state: phone // the confirmed phone number — same identifier used everywhere
+                   // else in this system (amai-memory, amai-social-content, etc.)
+    });
+    return `https://www.instagram.com/oauth/authorize?${params.toString()}`;
+  }
+
+  function init() {
+    const phoneNumber = localStorage.getItem('amai_phone');
+
+    if (!phoneNumber) {
+      // No phone on file — this visitor hasn't finished onboarding in chat.html yet.
+      // Don't build a button with a made-up/anonymous state; send them back instead.
+      document.getElementById('missingState').classList.add('show');
+      document.getElementById('defaultState').style.display = 'none';
+      return;
+    }
+
+    document.getElementById('phoneDisplay').textContent = phoneNumber;
+    document.getElementById('connectInstaBtn').href = buildInstagramConnectUrl(phoneNumber);
+  }
+
+  window.addEventListener('load', init);
+</script>
+</body>
+</html>

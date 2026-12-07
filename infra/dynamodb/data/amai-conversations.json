@@ -1,0 +1,75 @@
+{
+  "Items": [
+    {
+      "phoneNumber": {
+        "S": "919876543210"
+      },
+      "collectedAnswers": {
+        "S": "{\"business name\":\"Moon Light Restaurant\",\"products or services\":\"Pizzas, burgers, Indian food\",\"city\":\"Warangal\",\"phone number\":\"9876543210\",\"Instagram account (yes/no)\":\"No\",\"website (yes/no)\":\"No\",\"how customers find them\":\"Word of mouth\",\"main competitors\":\"Dominos and Pizza Hut\",\"what makes them different\":\"Homemade recipes and cheaper prices\",\"monthly marketing budget in rupees\":\"10000\",\"main business goal\":\"Get more delivery orders\"}"
+      },
+      "lastUpdated": {
+        "S": "2026-06-13T15:50:00Z"
+      },
+      "currentQuestion": {
+        "N": "12"
+      },
+      "timestamp": {
+        "S": "current"
+      }
+    },
+    {
+      "phoneNumber": {
+        "S": "unknown"
+      },
+      "collectedAnswers": {
+        "S": "{\"business name\":\"My business is Moon Light Restaurant\"}"
+      },
+      "lastUpdated": {
+        "S": "2026-06-13T15:14:11.389Z"
+      },
+      "currentQuestion": {
+        "N": "2"
+      },
+      "timestamp": {
+        "S": "current"
+      }
+    },
+    {
+      "phoneNumber": {
+        "S": "9182399929"
+      },
+      "collectedAnswers": {
+        "S": "{\"business name\":\"Moon Light Restaurant\",\"products or services\":\"Pizzas, burgers\",\"city\":\"Warangal\",\"phone number\":\"9182399929\"}"
+      },
+      "lastUpdated": {
+        "S": "2026-06-13T20:20:00Z"
+      },
+      "currentQuestion": {
+        "N": "12"
+      },
+      "timestamp": {
+        "S": "current"
+      }
+    },
+    {
+      "phoneNumber": {
+        "S": "919876543211"
+      },
+      "collectedAnswers": {
+        "S": "{\"business name\":\"\u0c28\u0c3e \u0c35\u0c4d\u0c2f\u0c3e\u0c2a\u0c3e\u0c30\u0c02 \u0c2e\u0c42\u0c28\u0c4d \u0c32\u0c48\u0c1f\u0c4d \u0c30\u0c46\u0c38\u0c4d\u0c1f\u0c3e\u0c30\u0c46\u0c02\u0c1f\u0c4d\"}"
+      },
+      "lastUpdated": {
+        "S": "2026-06-13T15:15:02.698Z"
+      },
+      "currentQuestion": {
+        "N": "2"
+      },
+      "timestamp": {
+        "S": "current"
+      }
+    }
+  ],
+  "Count": 4,
+  "ScannedCount": 4,
+  "ConsumedCapacity": null
+}

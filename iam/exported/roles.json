@@ -1,0 +1,1284 @@
+[
+  {
+    "Path": "/",
+    "RoleName": "amai-bedrock-agent-role",
+    "RoleId": "AROARMKPFVVXKG4YVXMNO",
+    "Arn": "arn:aws:iam::095192198510:role/amai-bedrock-agent-role",
+    "CreateDate": "2026-06-16T19:23:22+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "bedrock.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AWSLambdaRole",
+        "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaRole"
+      },
+      {
+        "PolicyName": "AmazonBedrockFullAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/AmazonBedrockFullAccess"
+      }
+    ],
+    "InlinePolicies": {}
+  },
+  {
+    "Path": "/service-role/",
+    "RoleName": "amai-competitor-agent-role-sj1nrbm4",
+    "RoleId": "AROARMKPFVVXCCGF3DB66",
+    "Arn": "arn:aws:iam::095192198510:role/service-role/amai-competitor-agent-role-sj1nrbm4",
+    "CreateDate": "2026-07-16T23:42:25+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "lambda.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AWSLambdaBasicExecutionRole-5a12ae28-8157-40fe-bd9e-0cae9d46888a",
+        "PolicyArn": "arn:aws:iam::095192198510:policy/service-role/AWSLambdaBasicExecutionRole-5a12ae28-8157-40fe-bd9e-0cae9d46888a"
+      }
+    ],
+    "InlinePolicies": {
+      "BedrockInvokeNovaGrounding": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": "bedrock:InvokeModel",
+            "Resource": [
+              "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-2-lite-v1:0",
+              "arn:aws:bedrock:us-east-1:095192198510:inference-profile/us.amazon.nova-2-lite-v1:0"
+            ]
+          }
+        ]
+      },
+      "CompetitorAgentDataAccess": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "dynamodb:GetItem",
+              "dynamodb:PutItem"
+            ],
+            "Resource": "arn:aws:dynamodb:us-east-1:095192198510:table/amai-competitor-cache"
+          },
+          {
+            "Effect": "Allow",
+            "Action": "geo:SearchPlaceIndexForText",
+            "Resource": "arn:aws:geo:us-east-1:095192198510:place-index/AMAI-PlaceIndex"
+          },
+          {
+            "Effect": "Allow",
+            "Action": "bedrock:InvokeModel",
+            "Resource": [
+              "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-micro-v1:0",
+              "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-2-lite-v1:0",
+              "arn:aws:bedrock:us-east-2::foundation-model/amazon.nova-2-lite-v1:0",
+              "arn:aws:bedrock:us-west-2::foundation-model/amazon.nova-2-lite-v1:0",
+              "arn:aws:bedrock:us-east-1:095192198510:inference-profile/us.amazon.nova-2-lite-v1:0"
+            ]
+          },
+          {
+            "Effect": "Allow",
+            "Action": "bedrock:InvokeTool",
+            "Resource": "arn:aws:bedrock::095192198510:system-tool/amazon.nova_grounding"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "Path": "/",
+    "RoleName": "amai-lambda-role",
+    "RoleId": "AROARMKPFVVXIJU67IDIB",
+    "Arn": "arn:aws:iam::095192198510:role/amai-lambda-role",
+    "CreateDate": "2026-06-08T16:31:21+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "lambda.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "Description": "Allows Lambda to access Bedrock, DynamoDB, and S3 for AMAI project",
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AmazonDynamoDBFullAccesswithDataPipeline",
+        "PolicyArn": "arn:aws:iam::aws:policy/AmazonDynamoDBFullAccesswithDataPipeline"
+      },
+      {
+        "PolicyName": "AWSLambdaBasicExecutionRole",
+        "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+      },
+      {
+        "PolicyName": "AmazonDynamoDBFullAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/AmazonDynamoDBFullAccess"
+      },
+      {
+        "PolicyName": "AmazonS3FullAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/AmazonS3FullAccess"
+      },
+      {
+        "PolicyName": "AmazonBedrockFullAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/AmazonBedrockFullAccess"
+      },
+      {
+        "PolicyName": "AmazonDynamoDBFullAccess_v2",
+        "PolicyArn": "arn:aws:iam::aws:policy/AmazonDynamoDBFullAccess_v2"
+      }
+    ],
+    "InlinePolicies": {
+      "EventBridgeSchedulerAccess": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "scheduler:CreateSchedule",
+              "scheduler:DeleteSchedule",
+              "scheduler:GetSchedule"
+            ],
+            "Resource": "*"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "Path": "/service-role/",
+    "RoleName": "amai-novasearch-role-r9ozyu4c",
+    "RoleId": "AROARMKPFVVXEEWG5PCAX",
+    "Arn": "arn:aws:iam::095192198510:role/service-role/amai-novasearch-role-r9ozyu4c",
+    "CreateDate": "2026-07-16T23:46:39+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "lambda.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AWSLambdaBasicExecutionRole-79427f45-a2be-4752-9b91-9baa43ff720a",
+        "PolicyArn": "arn:aws:iam::095192198510:policy/service-role/AWSLambdaBasicExecutionRole-79427f45-a2be-4752-9b91-9baa43ff720a"
+      }
+    ],
+    "InlinePolicies": {}
+  },
+  {
+    "Path": "/",
+    "RoleName": "amai-scheduler-role",
+    "RoleId": "AROARMKPFVVXCTS3KPLZR",
+    "Arn": "arn:aws:iam::095192198510:role/amai-scheduler-role",
+    "CreateDate": "2026-06-13T16:39:20+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "scheduler.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AWSLambdaRole",
+        "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaRole"
+      }
+    ],
+    "InlinePolicies": {}
+  },
+  {
+    "Path": "/service-role/",
+    "RoleName": "amai-socail-planner-role-ghs50dop",
+    "RoleId": "AROARMKPFVVXLCEQWSCHB",
+    "Arn": "arn:aws:iam::095192198510:role/service-role/amai-socail-planner-role-ghs50dop",
+    "CreateDate": "2026-07-20T22:12:26+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "lambda.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AWSLambdaBasicExecutionRole-a1745077-5ed0-445d-b200-e8ae66e14437",
+        "PolicyArn": "arn:aws:iam::095192198510:policy/service-role/AWSLambdaBasicExecutionRole-a1745077-5ed0-445d-b200-e8ae66e14437"
+      }
+    ],
+    "InlinePolicies": {}
+  },
+  {
+    "Path": "/service-role/",
+    "RoleName": "amai-social-planner-role-m3zzxa87",
+    "RoleId": "AROARMKPFVVXHEKEFK7CK",
+    "Arn": "arn:aws:iam::095192198510:role/service-role/amai-social-planner-role-m3zzxa87",
+    "CreateDate": "2026-07-20T22:13:16+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "lambda.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AWSLambdaBasicExecutionRole-8079c926-c609-4a54-9276-f4b783bd6f61",
+        "PolicyArn": "arn:aws:iam::095192198510:policy/service-role/AWSLambdaBasicExecutionRole-8079c926-c609-4a54-9276-f4b783bd6f61"
+      }
+    ],
+    "InlinePolicies": {}
+  },
+  {
+    "Path": "/service-role/",
+    "RoleName": "amai-social-poster-role-qn8c7s00",
+    "RoleId": "AROARMKPFVVXIYAODFUZR",
+    "Arn": "arn:aws:iam::095192198510:role/service-role/amai-social-poster-role-qn8c7s00",
+    "CreateDate": "2026-07-20T22:14:11+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "lambda.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AWSLambdaBasicExecutionRole-5ad3f0b7-0969-4024-90ea-ad4c98ec98c1",
+        "PolicyArn": "arn:aws:iam::095192198510:policy/service-role/AWSLambdaBasicExecutionRole-5ad3f0b7-0969-4024-90ea-ad4c98ec98c1"
+      }
+    ],
+    "InlinePolicies": {
+      "DynamoDBAccess": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "dynamodb:GetItem",
+              "dynamodb:PutItem",
+              "dynamodb:UpdateItem",
+              "dynamodb:Query",
+              "dynamodb:Scan"
+            ],
+            "Resource": [
+              "arn:aws:dynamodb:us-east-1:095192198510:table/amai-user-tokens",
+              "arn:aws:dynamodb:us-east-1:095192198510:table/amai-social-content"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "Path": "/service-role/",
+    "RoleName": "amai-social-writer-role-ah7fw0db",
+    "RoleId": "AROARMKPFVVXPGQRC52FZ",
+    "Arn": "arn:aws:iam::095192198510:role/service-role/amai-social-writer-role-ah7fw0db",
+    "CreateDate": "2026-07-20T22:16:10+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "lambda.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AmazonBedrockFullAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/AmazonBedrockFullAccess"
+      },
+      {
+        "PolicyName": "AWSLambdaBasicExecutionRole-9db5dd68-8167-45c6-81ea-95893a5750cb",
+        "PolicyArn": "arn:aws:iam::095192198510:policy/service-role/AWSLambdaBasicExecutionRole-9db5dd68-8167-45c6-81ea-95893a5750cb"
+      }
+    ],
+    "InlinePolicies": {
+      "BedrockAccess": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": "bedrock:InvokeModel",
+            "Resource": [
+              "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-pro-v1:0",
+              "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-lite-v1:0",
+              "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-micro-v1:0"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "Path": "/",
+    "RoleName": "amai-test-creator-execution-role",
+    "RoleId": "AROARMKPFVVXJ4T2AUEX6",
+    "Arn": "arn:aws:iam::095192198510:role/amai-test-creator-execution-role",
+    "CreateDate": "2026-06-28T03:23:22+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "lambda.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AWSLambdaBasicExecutionRole",
+        "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+      }
+    ],
+    "InlinePolicies": {}
+  },
+  {
+    "Path": "/",
+    "RoleName": "amai-test-final-execution-role",
+    "RoleId": "AROARMKPFVVXDX5GRCBE3",
+    "Arn": "arn:aws:iam::095192198510:role/amai-test-final-execution-role",
+    "CreateDate": "2026-06-28T04:18:57+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "lambda.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AWSLambdaBasicExecutionRole",
+        "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+      }
+    ],
+    "InlinePolicies": {}
+  },
+  {
+    "Path": "/",
+    "RoleName": "amai-test-fn-v2-execution-role",
+    "RoleId": "AROARMKPFVVXI72ZF52KW",
+    "Arn": "arn:aws:iam::095192198510:role/amai-test-fn-v2-execution-role",
+    "CreateDate": "2026-06-28T03:27:29+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "lambda.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AWSLambdaBasicExecutionRole",
+        "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+      }
+    ],
+    "InlinePolicies": {}
+  },
+  {
+    "Path": "/",
+    "RoleName": "amai-voice-role",
+    "RoleId": "AROARMKPFVVXP225JCC7M",
+    "Arn": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "CreateDate": "2026-06-12T20:05:36+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "lambda.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AWSLambdaBasicExecutionRole",
+        "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+      },
+      {
+        "PolicyName": "AmazonDynamoDBFullAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/AmazonDynamoDBFullAccess"
+      },
+      {
+        "PolicyName": "AmazonBedrockFullAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/AmazonBedrockFullAccess"
+      },
+      {
+        "PolicyName": "AWSLambda_FullAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/AWSLambda_FullAccess"
+      }
+    ],
+    "InlinePolicies": {
+      "AMAI-Location-Permissions": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "geo:SearchPlaceIndexForText",
+              "geo:GetPlace",
+              "geo:SearchPlaceIndexForPosition",
+              "geo:SearchPlaceIndexForSuggestions"
+            ],
+            "Resource": [
+              "arn:aws:geo:us-east-1:095192198510:place-index/AMAI-PlaceIndex"
+            ]
+          },
+          {
+            "Effect": "Allow",
+            "Action": [
+              "geo:DescribePlaceIndex"
+            ],
+            "Resource": "*"
+          }
+        ]
+      },
+      "Bedrock-Invoke-Permission": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": "bedrock:InvokeModel",
+            "Resource": "arn:aws:bedrock:us-east-1::foundation-model/*"
+          }
+        ]
+      },
+      "BedrockMarketplaceAccess": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "AllowModelInvocation",
+            "Effect": "Allow",
+            "Action": [
+              "bedrock:InvokeModel",
+              "bedrock:InvokeModelWithResponseStream"
+            ],
+            "Resource": "*"
+          },
+          {
+            "Sid": "AllowMarketplaceSubscription",
+            "Effect": "Allow",
+            "Action": [
+              "aws-marketplace:ViewSubscriptions",
+              "aws-marketplace:Subscribe",
+              "aws-marketplace:Unsubscribe"
+            ],
+            "Resource": "*"
+          }
+        ]
+      },
+      "CloudWatch-Logs-Permission": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "logs:DescribeLogStreams",
+              "logs:GetLogEvents",
+              "logs:FilterLogEvents"
+            ],
+            "Resource": "arn:aws:logs:us-east-1:*:log-group:/aws/lambda/*"
+          }
+        ]
+      },
+      "CreatorAgentAPIAccess": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "apigateway:*",
+              "dynamodb:*",
+              "iam:*",
+              "events:*",
+              "sns:*"
+            ],
+            "Resource": "*"
+          }
+        ]
+      },
+      "CreatorAgentBedrockAccess": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": "bedrock:InvokeModel",
+            "Resource": "arn:aws:bedrock:us-east-1::foundation-model/*"
+          }
+        ]
+      },
+      "CreatorAgentFullAccess": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "s3:*",
+              "lambda:*",
+              "apigateway:*",
+              "dynamodb:*",
+              "iam:*",
+              "events:*",
+              "sns:*",
+              "bedrock:InvokeModel",
+              "logs:*",
+              "cloudwatch:*"
+            ],
+            "Resource": "*"
+          }
+        ]
+      },
+      "CreatorAgentS3Access": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "s3:GetObject",
+              "s3:PutObject",
+              "s3:ListBucket",
+              "s3:DeleteObject"
+            ],
+            "Resource": [
+              "arn:aws:s3:::amai-frontend-maniraj/*",
+              "arn:aws:s3:::amai-frontend-maniraj",
+              "arn:aws:s3:::amai-pdfs-maniraj/*",
+              "arn:aws:s3:::amai-pdfs-maniraj"
+            ]
+          }
+        ]
+      },
+      "CreatorAgentS3FullAccess": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "s3:CreateBucket",
+              "s3:DeleteBucket",
+              "s3:ListBucket",
+              "s3:ListAllMyBuckets",
+              "s3:GetObject",
+              "s3:PutObject",
+              "s3:DeleteObject",
+              "s3:PutBucketPolicy",
+              "s3:GetBucketPolicy",
+              "s3:DeleteBucketPolicy"
+            ],
+            "Resource": "*"
+          }
+        ]
+      },
+      "DynamoDB-Permission": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "dynamodb:PutItem",
+              "dynamodb:Query",
+              "dynamodb:GetItem"
+            ],
+            "Resource": "arn:aws:dynamodb:us-east-1:*:table/amai-agent-*"
+          }
+        ]
+      },
+      "DynamoDBAccess": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "dynamodb:GetItem",
+              "dynamodb:PutItem",
+              "dynamodb:UpdateItem",
+              "dynamodb:DeleteItem"
+            ],
+            "Resource": "arn:aws:dynamodb:us-east-1:095192198510:table/amai-conversations"
+          }
+        ]
+      },
+      "EventBridgeSchedulerAccess": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "scheduler:CreateSchedule",
+              "scheduler:DeleteSchedule",
+              "scheduler:GetSchedule"
+            ],
+            "Resource": "*"
+          }
+        ]
+      },
+      "GatewayInvokePolicy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": "bedrock-agentcore:InvokeGateway",
+            "Resource": "arn:aws:bedrock-agentcore:us-east-1:095192198510:gateway/amai-websearch-gateway-pybmzjl7rx"
+          }
+        ]
+      },
+      "Lambda-Invoke-Permission": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "lambda:InvokeFunction",
+              "lambda:GetFunction",
+              "lambda:UpdateFunctionCode",
+              "lambda:PublishVersion"
+            ],
+            "Resource": "arn:aws:lambda:us-east-1:*:function:amai-*"
+          },
+          {
+            "Effect": "Allow",
+            "Action": [
+              "lambda:GetFunctionConfiguration",
+              "lambda:ListVersionsByFunction",
+              "lambda:UpdateAlias",
+              "lambda:CreateAlias"
+            ],
+            "Resource": "arn:aws:lambda:us-east-1:*:function:amai-*"
+          }
+        ]
+      },
+      "S3-Read-Permission": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": "s3:GetObject",
+            "Resource": "arn:aws:s3:::*/*"
+          }
+        ]
+      },
+      "SNS-Publish-Permission": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": "sns:Publish",
+            "Resource": "arn:aws:sns:us-east-1:*:amai-agent-notifications"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "Path": "/service-role/",
+    "RoleName": "AmazonBedrockAgentCoreGatewayDefaultServiceRole1784158584248",
+    "RoleId": "AROARMKPFVVXB2RHGB7W5",
+    "Arn": "arn:aws:iam::095192198510:role/service-role/AmazonBedrockAgentCoreGatewayDefaultServiceRole1784158584248",
+    "CreateDate": "2026-07-15T23:41:00+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "AmazonBedrockAgentCoreGatewayBasePolicyProd",
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "bedrock-agentcore.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole",
+          "Condition": {
+            "StringEquals": {
+              "aws:SourceAccount": "095192198510"
+            },
+            "ArnLike": {
+              "aws:SourceArn": "arn:aws:bedrock-agentcore:us-east-1:095192198510:gateway/amai-websearch-gateway-*"
+            }
+          }
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AmazonBedrockAgentCoreGatewayBasePolicyProd_FB5325",
+        "PolicyArn": "arn:aws:iam::095192198510:policy/service-role/AmazonBedrockAgentCoreGatewayBasePolicyProd_FB5325"
+      },
+      {
+        "PolicyName": "AmazonBedrockAgentCoreGatewayWebSearchToolProd_911099",
+        "PolicyArn": "arn:aws:iam::095192198510:policy/service-role/AmazonBedrockAgentCoreGatewayWebSearchToolProd_911099"
+      }
+    ],
+    "InlinePolicies": {}
+  },
+  {
+    "Path": "/service-role/",
+    "RoleName": "AmazonBedrockAgentCoreGatewayDefaultServiceRole1784162862375",
+    "RoleId": "AROARMKPFVVXFO6ASNURN",
+    "Arn": "arn:aws:iam::095192198510:role/service-role/AmazonBedrockAgentCoreGatewayDefaultServiceRole1784162862375",
+    "CreateDate": "2026-07-16T00:51:33+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "AmazonBedrockAgentCoreGatewayBasePolicyProd",
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "bedrock-agentcore.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole",
+          "Condition": {
+            "StringEquals": {
+              "aws:SourceAccount": "095192198510"
+            },
+            "ArnLike": {
+              "aws:SourceArn": "arn:aws:bedrock-agentcore:us-east-1:095192198510:gateway/amai-websearch-gateway-*"
+            }
+          }
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AmazonBedrockAgentCoreGatewayWebSearchToolProd_74E9F1",
+        "PolicyArn": "arn:aws:iam::095192198510:policy/service-role/AmazonBedrockAgentCoreGatewayWebSearchToolProd_74E9F1"
+      },
+      {
+        "PolicyName": "AmazonBedrockAgentCoreGatewayBasePolicyProd_6E49EF",
+        "PolicyArn": "arn:aws:iam::095192198510:policy/service-role/AmazonBedrockAgentCoreGatewayBasePolicyProd_6E49EF"
+      }
+    ],
+    "InlinePolicies": {}
+  },
+  {
+    "Path": "/service-role/",
+    "RoleName": "AmazonBedrockAgentCoreHarnessDefaultServiceRole-2lis4",
+    "RoleId": "AROARMKPFVVXGPLRI54EG",
+    "Arn": "arn:aws:iam::095192198510:role/service-role/AmazonBedrockAgentCoreHarnessDefaultServiceRole-2lis4",
+    "CreateDate": "2026-07-16T00:25:08+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "bedrock-agentcore.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole",
+          "Condition": {
+            "StringEquals": {
+              "aws:SourceAccount": "095192198510"
+            },
+            "ArnLike": {
+              "aws:SourceArn": "arn:aws:bedrock-agentcore:us-east-1:095192198510:*"
+            }
+          }
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AmazonBedrockAgentCoreHarnessExecutionPolicy_9f1wv",
+        "PolicyArn": "arn:aws:iam::095192198510:policy/service-role/AmazonBedrockAgentCoreHarnessExecutionPolicy_9f1wv"
+      }
+    ],
+    "InlinePolicies": {}
+  },
+  {
+    "Path": "/",
+    "RoleName": "cdk-hnb659fds-cfn-exec-role-095192198510-us-east-1",
+    "RoleId": "AROARMKPFVVXG3GAAPUSH",
+    "Arn": "arn:aws:iam::095192198510:role/cdk-hnb659fds-cfn-exec-role-095192198510-us-east-1",
+    "CreateDate": "2026-06-12T13:00:37+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "cloudformation.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "Description": "",
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AdministratorAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+      }
+    ],
+    "InlinePolicies": {}
+  },
+  {
+    "Path": "/",
+    "RoleName": "cdk-hnb659fds-deploy-role-095192198510-us-east-1",
+    "RoleId": "AROARMKPFVVXHVTCY3GAC",
+    "Arn": "arn:aws:iam::095192198510:role/cdk-hnb659fds-deploy-role-095192198510-us-east-1",
+    "CreateDate": "2026-06-12T13:00:57+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2008-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::095192198510:root"
+          },
+          "Action": "sts:AssumeRole",
+          "Condition": {
+            "Null": {
+              "sts:ExternalId": "true"
+            }
+          }
+        },
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::095192198510:root"
+          },
+          "Action": "sts:TagSession"
+        }
+      ]
+    },
+    "Description": "",
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AWSCloudFormationReadOnlyAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/AWSCloudFormationReadOnlyAccess"
+      }
+    ],
+    "InlinePolicies": {
+      "default": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Action": [
+              "cloudformation:CreateChangeSet",
+              "cloudformation:DeleteChangeSet",
+              "cloudformation:ExecuteChangeSet",
+              "cloudformation:CreateStack",
+              "cloudformation:UpdateStack",
+              "cloudformation:RollbackStack",
+              "cloudformation:ContinueUpdateRollback"
+            ],
+            "Resource": "*",
+            "Effect": "Allow",
+            "Sid": "DeployPermissions"
+          },
+          {
+            "Condition": {
+              "StringNotEquals": {
+                "s3:ResourceAccount": "095192198510"
+              }
+            },
+            "Action": [
+              "s3:GetObject*",
+              "s3:GetBucket*",
+              "s3:List*",
+              "s3:Abort*",
+              "s3:DeleteObject*",
+              "s3:PutObject*"
+            ],
+            "Resource": "*",
+            "Effect": "Allow",
+            "Sid": "PipelineCrossAccountArtifactsBucket"
+          },
+          {
+            "Condition": {
+              "StringEquals": {
+                "kms:ViaService": "s3.us-east-1.amazonaws.com"
+              }
+            },
+            "Action": [
+              "kms:Decrypt",
+              "kms:DescribeKey",
+              "kms:Encrypt",
+              "kms:ReEncrypt*",
+              "kms:GenerateDataKey*"
+            ],
+            "Resource": "*",
+            "Effect": "Allow",
+            "Sid": "PipelineCrossAccountArtifactsKey"
+          },
+          {
+            "Action": "iam:PassRole",
+            "Resource": "arn:aws:iam::095192198510:role/cdk-hnb659fds-cfn-exec-role-095192198510-us-east-1",
+            "Effect": "Allow"
+          },
+          {
+            "Action": [
+              "cloudformation:DeleteStack",
+              "cloudformation:UpdateTerminationProtection",
+              "sts:GetCallerIdentity"
+            ],
+            "Resource": "*",
+            "Effect": "Allow",
+            "Sid": "CliPermissions"
+          },
+          {
+            "Action": [
+              "s3:GetObject*",
+              "s3:GetBucket*",
+              "s3:List*"
+            ],
+            "Resource": [
+              "arn:aws:s3:::cdk-hnb659fds-assets-095192198510-us-east-1",
+              "arn:aws:s3:::cdk-hnb659fds-assets-095192198510-us-east-1/*"
+            ],
+            "Effect": "Allow",
+            "Sid": "CliStagingBucket"
+          },
+          {
+            "Action": [
+              "ssm:GetParameter",
+              "ssm:GetParameters"
+            ],
+            "Resource": [
+              "arn:aws:ssm:us-east-1:095192198510:parameter/cdk-bootstrap/hnb659fds/version"
+            ],
+            "Effect": "Allow",
+            "Sid": "ReadVersion"
+          },
+          {
+            "Action": [
+              "cloudformation:CreateStackRefactor",
+              "cloudformation:ExecuteStackRefactor"
+            ],
+            "Resource": "*",
+            "Effect": "Allow",
+            "Sid": "Refactor"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "Path": "/",
+    "RoleName": "cdk-hnb659fds-file-publishing-role-095192198510-us-east-1",
+    "RoleId": "AROARMKPFVVXNH6DM3SPA",
+    "Arn": "arn:aws:iam::095192198510:role/cdk-hnb659fds-file-publishing-role-095192198510-us-east-1",
+    "CreateDate": "2026-06-12T13:00:37+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2008-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::095192198510:root"
+          },
+          "Action": "sts:AssumeRole",
+          "Condition": {
+            "Null": {
+              "sts:ExternalId": "true"
+            }
+          }
+        },
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::095192198510:root"
+          },
+          "Action": "sts:TagSession"
+        }
+      ]
+    },
+    "Description": "",
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [],
+    "InlinePolicies": {
+      "cdk-hnb659fds-file-publishing-role-default-policy-095192198510-us-east-1": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Condition": {
+              "StringEquals": {
+                "aws:ResourceAccount": [
+                  "095192198510"
+                ]
+              }
+            },
+            "Action": [
+              "s3:GetObject*",
+              "s3:GetBucket*",
+              "s3:GetEncryptionConfiguration",
+              "s3:List*",
+              "s3:DeleteObject*",
+              "s3:PutObject*",
+              "s3:Abort*"
+            ],
+            "Resource": [
+              "arn:aws:s3:::cdk-hnb659fds-assets-095192198510-us-east-1",
+              "arn:aws:s3:::cdk-hnb659fds-assets-095192198510-us-east-1/*"
+            ],
+            "Effect": "Allow"
+          },
+          {
+            "Action": [
+              "kms:Decrypt",
+              "kms:DescribeKey",
+              "kms:Encrypt",
+              "kms:ReEncrypt*",
+              "kms:GenerateDataKey*"
+            ],
+            "Resource": "arn:aws:kms:us-east-1:095192198510:key/AWS_MANAGED_KEY",
+            "Effect": "Allow"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "Path": "/",
+    "RoleName": "cdk-hnb659fds-image-publishing-role-095192198510-us-east-1",
+    "RoleId": "AROARMKPFVVXI5SNTOLVW",
+    "Arn": "arn:aws:iam::095192198510:role/cdk-hnb659fds-image-publishing-role-095192198510-us-east-1",
+    "CreateDate": "2026-06-12T13:00:37+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2008-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::095192198510:root"
+          },
+          "Action": "sts:AssumeRole",
+          "Condition": {
+            "Null": {
+              "sts:ExternalId": "true"
+            }
+          }
+        },
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::095192198510:root"
+          },
+          "Action": "sts:TagSession"
+        }
+      ]
+    },
+    "Description": "",
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [],
+    "InlinePolicies": {
+      "cdk-hnb659fds-image-publishing-role-default-policy-095192198510-us-east-1": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Action": [
+              "ecr:PutImage",
+              "ecr:InitiateLayerUpload",
+              "ecr:UploadLayerPart",
+              "ecr:CompleteLayerUpload",
+              "ecr:BatchCheckLayerAvailability",
+              "ecr:DescribeRepositories",
+              "ecr:DescribeImages",
+              "ecr:BatchGetImage",
+              "ecr:GetDownloadUrlForLayer"
+            ],
+            "Resource": "arn:aws:ecr:us-east-1:095192198510:repository/cdk-hnb659fds-container-assets-095192198510-us-east-1",
+            "Effect": "Allow"
+          },
+          {
+            "Action": [
+              "ecr:GetAuthorizationToken"
+            ],
+            "Resource": "*",
+            "Effect": "Allow"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "Path": "/",
+    "RoleName": "cdk-hnb659fds-lookup-role-095192198510-us-east-1",
+    "RoleId": "AROARMKPFVVXPCVQK2AN3",
+    "Arn": "arn:aws:iam::095192198510:role/cdk-hnb659fds-lookup-role-095192198510-us-east-1",
+    "CreateDate": "2026-06-12T13:00:38+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2008-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::095192198510:root"
+          },
+          "Action": "sts:AssumeRole",
+          "Condition": {
+            "Null": {
+              "sts:ExternalId": "true"
+            }
+          }
+        },
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::095192198510:root"
+          },
+          "Action": "sts:TagSession"
+        }
+      ]
+    },
+    "Description": "",
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "ReadOnlyAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+      }
+    ],
+    "InlinePolicies": {
+      "LookupRolePolicy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Action": [
+              "kms:Decrypt"
+            ],
+            "Resource": "*",
+            "Effect": "Deny",
+            "Sid": "DontReadSecrets"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "Path": "/",
+    "RoleName": "create-vpc-role",
+    "RoleId": "AROARMKPFVVXGESSQHS52",
+    "Arn": "arn:aws:iam::095192198510:role/create-vpc-role",
+    "CreateDate": "2026-06-28T03:29:20+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "lambda.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AWSLambdaBasicExecutionRole",
+        "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+      }
+    ],
+    "InlinePolicies": {}
+  },
+  {
+    "Path": "/",
+    "RoleName": "rds-monitoring-role",
+    "RoleId": "AROARMKPFVVXM5RNH3VEC",
+    "Arn": "arn:aws:iam::095192198510:role/rds-monitoring-role",
+    "CreateDate": "2026-06-26T10:00:07+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "",
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "monitoring.rds.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600,
+    "AttachedPolicies": [
+      {
+        "PolicyName": "AmazonRDSEnhancedMonitoringRole",
+        "PolicyArn": "arn:aws:iam::aws:policy/service-role/AmazonRDSEnhancedMonitoringRole"
+      }
+    ],
+    "InlinePolicies": {}
+  }
+]

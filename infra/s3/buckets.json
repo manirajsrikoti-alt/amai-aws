@@ -1,0 +1,97 @@
+[
+  {
+    "Name": "amai-frontend-maniraj",
+    "CreationDate": "2026-06-08T16:35:54+00:00",
+    "Policy": {
+      "Policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::amai-frontend-maniraj/*\"}]}"
+    },
+    "Website": {
+      "IndexDocument": {
+        "Suffix": "index.html"
+      },
+      "ErrorDocument": {
+        "Key": "error.html"
+      }
+    },
+    "Cors": null,
+    "PublicAccessBlock": {
+      "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": false,
+        "IgnorePublicAcls": false,
+        "BlockPublicPolicy": false,
+        "RestrictPublicBuckets": false
+      }
+    }
+  },
+  {
+    "Name": "amai-pdfs-maniraj",
+    "CreationDate": "2026-06-08T16:47:31+00:00",
+    "Policy": {
+      "Policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"PublicReadGetObject\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::amai-pdfs-maniraj/*\"}]}"
+    },
+    "Website": {
+      "IndexDocument": {
+        "Suffix": "index.html"
+      },
+      "ErrorDocument": {
+        "Key": "error.html"
+      }
+    },
+    "Cors": null,
+    "PublicAccessBlock": {
+      "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": false,
+        "IgnorePublicAcls": false,
+        "BlockPublicPolicy": false,
+        "RestrictPublicBuckets": false
+      }
+    }
+  },
+  {
+    "Name": "bedrock-video-generation-us-east-1-wu3att",
+    "CreationDate": "2026-07-26T23:43:16+00:00",
+    "Policy": null,
+    "Website": null,
+    "Cors": null,
+    "PublicAccessBlock": {
+      "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+      }
+    }
+  },
+  {
+    "Name": "cdk-hnb659fds-assets-095192198510-us-east-1",
+    "CreationDate": "2026-06-12T13:00:39+00:00",
+    "Policy": {
+      "Policy": "{\"Version\":\"2012-10-17\",\"Id\":\"AccessControl\",\"Statement\":[{\"Sid\":\"AllowSSLRequestsOnly\",\"Effect\":\"Deny\",\"Principal\":\"*\",\"Action\":\"s3:*\",\"Resource\":[\"arn:aws:s3:::cdk-hnb659fds-assets-095192198510-us-east-1\",\"arn:aws:s3:::cdk-hnb659fds-assets-095192198510-us-east-1/*\"],\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}}}]}"
+    },
+    "Website": null,
+    "Cors": null,
+    "PublicAccessBlock": {
+      "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+      }
+    }
+  },
+  {
+    "Name": "manirajsrikoti",
+    "CreationDate": "2026-10-23T12:44:38+00:00",
+    "Policy": null,
+    "Website": null,
+    "Cors": null,
+    "PublicAccessBlock": {
+      "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+      }
+    }
+  }
+]

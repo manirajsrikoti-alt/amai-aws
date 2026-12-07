@@ -1,0 +1,44 @@
+{
+  "Configuration": {
+    "FunctionName": "amai-social-writer",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-social-writer",
+    "Runtime": "nodejs24.x",
+    "Role": "arn:aws:iam::095192198510:role/service-role/amai-social-writer-role-ah7fw0db",
+    "Handler": "index.handler",
+    "CodeSize": 10390,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-07-30T10:38:23.000+0000",
+    "CodeSha256": "/dqkFRA2K+g/KGhyUIHe5qw4U9PYv1OCUV/RRMRVImY=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "8cf290ac-d074-4e22-ab8f-cbaa68f865af",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:e2a10cf4a19b479b41df57bd581034ae0e89a78d399639a11cf95e6e63c9b669"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-social-writer"
+    }
+  },
+  "Code": {
+    "RepositoryType": "S3",
+    "Location": "<REDACTED_PRESIGNED_URL>"
+  }
+}

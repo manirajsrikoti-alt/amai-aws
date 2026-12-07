@@ -1,0 +1,15 @@
+{
+  "item": [
+    {
+      "deploymentId": "3bbtmt",
+      "stageName": "prod",
+      "cacheClusterEnabled": false,
+      "cacheClusterSize": "0.5",
+      "cacheClusterStatus": "NOT_AVAILABLE",
+      "methodSettings": {},
+      "tracingEnabled": false,
+      "createdDate": "2026-06-08T23:08:04+05:30",
+      "lastUpdatedDate": "2026-06-25T15:13:05+05:30"
+    }
+  ]
+}

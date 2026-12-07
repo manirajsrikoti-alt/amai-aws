@@ -1,0 +1,38 @@
+{
+  "Table": {
+    "AttributeDefinitions": [
+      {
+        "AttributeName": "phone",
+        "AttributeType": "S"
+      }
+    ],
+    "TableName": "amai-customers",
+    "KeySchema": [
+      {
+        "AttributeName": "phone",
+        "KeyType": "HASH"
+      }
+    ],
+    "TableStatus": "ACTIVE",
+    "CreationDateTime": "2026-06-10T23:29:41.676000+05:30",
+    "ProvisionedThroughput": {
+      "NumberOfDecreasesToday": 0,
+      "ReadCapacityUnits": 0,
+      "WriteCapacityUnits": 0
+    },
+    "TableSizeBytes": 8564,
+    "ItemCount": 37,
+    "TableArn": "arn:aws:dynamodb:us-east-1:095192198510:table/amai-customers",
+    "TableId": "fb3a3ea6-c357-44c5-9e5f-b3fa43333247",
+    "BillingModeSummary": {
+      "BillingMode": "PAY_PER_REQUEST",
+      "LastUpdateToPayPerRequestDateTime": "2026-06-10T23:29:41.676000+05:30"
+    },
+    "DeletionProtectionEnabled": false,
+    "WarmThroughput": {
+      "ReadUnitsPerSecond": 12000,
+      "WriteUnitsPerSecond": 4000,
+      "Status": "ACTIVE"
+    }
+  }
+}

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AMAI — Receptionist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #080808;
+      --surface:     #111;
+      --border:      #1e1e1e;
+      --accent:      #ff4b2b;
+      --accent2:     #ff8c00;
+      --text:        #f0ede8;
+      --muted:       #555;
+      --bubble-ai:   #111;
+      --bubble-user: rgba(255,75,43,0.12);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8,8,8,0.95);
+      backdrop-filter: blur(20px);
+      flex-shrink: 0;
+    }
+    .logo {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .agent-info { display: flex; align-items: center; gap: 0.8rem; }
+    .agent-avatar {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.85rem; color: white;
+    }
+    .agent-details { line-height: 1.3; }
+    .agent-name { font-size: 0.88rem; font-weight: 500; }
+    .agent-status { font-size: 0.7rem; color: #22c55e; display: flex; align-items: center; gap: 0.3rem; }
+    .status-dot { width: 5px; height: 5px; background: #22c55e; border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .back-btn { color: var(--muted); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.05em; transition: color 0.2s; }
+    .back-btn:hover { color: var(--text); }
+
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+    .scroll-area::-webkit-scrollbar { width: 4px; }
+    .scroll-area::-webkit-scrollbar-track { background: transparent; }
+    .scroll-area::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .messages {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-height: 100%;
+    }
+
+    .message { display: flex; gap: 0.8rem; max-width: 680px; animation: msgIn 0.3s ease; }
+    .message.user { flex-direction: row-reverse; margin-left: auto; }
+    @keyframes msgIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+    .msg-avatar {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.7rem;
+      color: white; flex-shrink: 0; margin-top: 2px;
+    }
+    .msg-avatar.user-av {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); font-size: 1rem;
+    }
+
+    .bubble {
+      background: var(--bubble-ai); border: 1px solid var(--border);
+      padding: 0.85rem 1.1rem; border-radius: 2px 10px 10px 10px;
+      font-size: 0.9rem; line-height: 1.6; color: var(--text); max-width: 520px;
+    }
+    .message.user .bubble {
+      background: var(--bubble-user); border-color: rgba(255,75,43,0.25);
+      border-radius: 10px 2px 10px 10px;
+    }
+
+    .typing-bubble {
+      background: var(--bubble-ai); border: 1px solid var(--border);
+      padding: 0.85rem 1.1rem; border-radius: 2px 10px 10px 10px;
+      display: flex; gap: 5px; align-items: center;
+    }
+    .td { width: 7px; height: 7px; background: var(--muted); border-radius: 50%; animation: td 1.2s infinite; }
+    .td:nth-child(2){animation-delay:.2s} .td:nth-child(3){animation-delay:.4s}
+    @keyframes td { 0%,60%,100%{transform:translateY(0);opacity:.4} 30%{transform:translateY(-5px);opacity:1} }
+
+    /* RAG card — injected into message stream */
+    .rag-row {
+      display: flex;
+      gap: 0.8rem;
+      max-width: 680px;
+      animation: msgIn 0.4s ease;
+    }
+    .rag-insights {
+      flex: 1;
+      max-width: 580px;
+      background: linear-gradient(145deg, #111, #0d0d0d);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 2px 14px 14px 14px;
+      padding: 1.25rem 1.5rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .rag-insights:hover {
+      border-color: rgba(255,75,43,0.2);
+      box-shadow: 0 20px 60px rgba(255,75,43,0.04);
+    }
+    .rag-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1rem; padding-bottom: 0.9rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .rag-header-left { display: flex; align-items: center; gap: 0.75rem; }
+    .rag-title {
+      font-size: 1rem; font-weight: 700;
+      background: linear-gradient(135deg, #ff8c00, #ff4b2b);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .rag-badge {
+      font-size: 0.6rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.06em; padding: 0.2rem 0.55rem; border-radius: 100px;
+      background: rgba(255,75,43,0.12); color: #ff6b4a;
+      border: 1px solid rgba(255,75,43,0.15);
+    }
+    .rag-response {
+      font-size: 0.88rem; line-height: 1.8; color: #c8c4be; margin-bottom: 1.1rem;
+    }
+    .rag-response strong { color: #f0ede8; font-weight: 600; }
+    .rag-key-metrics {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr));
+      gap: 0.6rem; padding-top: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.05); margin-bottom: 1rem;
+    }
+    .key-metric {
+      background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 10px; padding: 0.6rem 0.8rem;
+    }
+    .km-label { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.06em; color: #666; }
+    .km-value { font-size: 1rem; font-weight: 700; color: #f0ede8; margin-top: 0.15rem; }
+    .km-value.green { color: #22c55e; }
+    .km-value.gold  { color: #ffd700; }
+    .rag-channels { padding-top: 0.9rem; border-top: 1px solid rgba(255,255,255,0.05); }
+    .rag-channels-title {
+      font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #777; margin-bottom: 0.7rem;
+    }
+    .channel-bar { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.45rem; }
+    .channel-name { font-size: 0.73rem; font-weight: 500; color: #aaa; min-width: 115px; text-align: right; }
+    .channel-track { flex: 1; height: 5px; background: rgba(255,255,255,0.06); border-radius: 100px; overflow: hidden; }
+    .channel-fill { height: 100%; border-radius: 100px; width: 0%; transition: width 0.7s cubic-bezier(.4,0,.2,1); }
+    .channel-fill.google   { background: linear-gradient(90deg,#4285f4,#34a853); }
+    .channel-fill.meta     { background: linear-gradient(90deg,#1877f2,#e4405f); }
+    .channel-fill.whatsapp { background: linear-gradient(90deg,#25d366,#128c7e); }
+    .channel-fill.seo      { background: linear-gradient(90deg,#fbbc05,#ea4335); }
+    .channel-percent { font-size: 0.72rem; font-weight: 600; color: #ddd; min-width: 34px; }
+
+    .input-area {
+      border-top: 1px solid var(--border);
+      padding: 1.2rem 2rem;
+      background: rgba(8,8,8,0.95);
+      flex-shrink: 0;
+    }
+    .input-wrap {
+      display: flex; gap: 0.8rem; align-items: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 4px; padding: 0.6rem 0.6rem 0.6rem 1.2rem;
+      transition: border-color 0.2s; max-width: 720px; margin: 0 auto;
+    }
+    .input-wrap:focus-within { border-color: rgba(255,75,43,0.4); }
+    #msgInput {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: var(--text); font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem; font-weight: 300;
+      resize: none; height: 24px; max-height: 120px; overflow-y: auto; line-height: 1.5;
+    }
+    #msgInput::placeholder { color: var(--muted); }
+    #sendBtn {
+      background: var(--accent); border: none; border-radius: 2px;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: opacity 0.2s; flex-shrink: 0;
+    }
+    #sendBtn:hover { opacity: 0.85; }
+    #sendBtn:disabled { opacity: 0.4; cursor: not-allowed; }
+    #sendBtn svg { width: 16px; height: 16px; fill: white; }
+    .input-hint { text-align: center; font-size: 0.7rem; color: var(--muted); margin-top: 0.6rem; }
+
+    @media (max-width: 600px) {
+      .messages { padding: 1rem; }
+      .rag-insights { padding: 1rem; }
+      .rag-key-metrics { grid-template-columns: repeat(2,1fr); }
+      .channel-name { min-width: 80px; text-align: left; font-size: 0.68rem; }
+      .input-area { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="choose.html" class="back-btn">← Back</a>
+    <div class="agent-info">
+      <div class="agent-avatar">A</div>
+      <div class="agent-details">
+        <div class="agent-name">AMAI Receptionist</div>
+        <div class="agent-status"><span class="status-dot"></span> Online</div>
+      </div>
+    </div>
+    <div class="logo">AMAI</div>
+  </header>
+
+  <div class="scroll-area" id="scrollArea">
+    <div class="messages" id="messages"></div>
+  </div>
+
+  <div class="input-area">
+    <div class="input-wrap">
+      <textarea id="msgInput" placeholder="Type your message..." rows="1"></textarea>
+      <button id="sendBtn" type="button">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+    <div class="input-hint">Press Enter to send · Shift+Enter for new line</div>
+  </div>
+
+<script>
+  const API_URL = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname.endsWith('.vercel.app'))
+    ? `${location.origin}/api/chat`
+    : 'https://3lzc3vjbxi.execute-api.us-east-1.amazonaws.com/prod/chat';
+
+  function getOrCreateSessionId() {
+    let id = localStorage.getItem('amai_session_id');
+    if (!id) {
+      id = 'web_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem('amai_session_id', id);
+    }
+    return id;
+  }
+
+  const sessionId    = getOrCreateSessionId();
+  const messagesEl   = document.getElementById('messages');
+  const scrollAreaEl = document.getElementById('scrollArea');
+  const sendBtn      = document.getElementById('sendBtn');
+  const msgInput     = document.getElementById('msgInput');
+
+  let phoneNumber = localStorage.getItem('amai_phone') || '';
+  let isWaiting   = false;
+  let ragShown    = false;
+  let pdfShown    = false;
+
+  function scrollToBottom() {
+    scrollAreaEl.scrollTop = scrollAreaEl.scrollHeight;
+  }
+
+  function setWaiting(val) {
+    isWaiting = val;
+    sendBtn.disabled = val;
+  }
+
+  function safeHTML(text) {
+    return String(text)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/(https?:\/\/[^\s<&]+)/g,
+        '<a href="$1" target="_blank" rel="noopener" style="color:#ff8c00;text-decoration:underline;">$1</a>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+  }
+
+  function initChat() {
+    addMessage(
+      "Hi! I'm your AMAI marketing assistant. I'm here to help grow your business with a complete personalised marketing strategy. To get started — what's your business name?",
+      'ai'
+    );
+  }
+
+  function addMessage(text, role) {
+    const wrap = document.createElement('div');
+    wrap.className = 'message' + (role === 'user' ? ' user' : '');
+
+    const av = document.createElement('div');
+    av.className = role === 'user' ? 'msg-avatar user-av' : 'msg-avatar';
+    av.textContent = role === 'user' ? '👤' : 'A';
+
+    const bub = document.createElement('div');
+    bub.className = 'bubble';
+    bub.innerHTML = safeHTML(text);
+
+    if (role === 'user') { wrap.appendChild(bub); wrap.appendChild(av); }
+    else                 { wrap.appendChild(av);  wrap.appendChild(bub); }
+
+    messagesEl.appendChild(wrap);
+    scrollToBottom();
+    return bub;
+  }
+
+  function showTyping() {
+    if (document.getElementById('typing')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'message';
+    wrap.id = 'typing';
+    const av = document.createElement('div');
+    av.className = 'msg-avatar';
+    av.textContent = 'A';
+    const bub = document.createElement('div');
+    bub.className = 'typing-bubble';
+    bub.innerHTML = '<div class="td"></div><div class="td"></div><div class="td"></div>';
+    wrap.appendChild(av);
+    wrap.appendChild(bub);
+    messagesEl.appendChild(wrap);
+    scrollToBottom();
+  }
+
+  function hideTyping() {
+    const t = document.getElementById('typing');
+    if (t) t.remove();
+  }
+
+  function showRAGInsights(ragResponse, metrics) {
+    if (ragShown) return;
+    ragShown = true;
+
+    const row = document.createElement('div');
+    row.className = 'rag-row';
+    row.id = 'rag-insights';
+
+    const av = document.createElement('div');
+    av.className = 'msg-avatar';
+    av.textContent = 'A';
+
+    const card = document.createElement('div');
+    card.className = 'rag-insights';
+    card.innerHTML = `
+      <div class="rag-header">
+        <div class="rag-header-left">
+          <span style="font-size:1.4rem;">📊</span>
+          <span class="rag-title">Marketing Strategy</span>
+          <span class="rag-badge">AI-Generated</span>
+        </div>
+        <div style="font-size:0.65rem;color:#555;">Based on market data</div>
+      </div>
+      <div class="rag-response" id="rag-response"></div>
+      <div class="rag-key-metrics">
+        <div class="key-metric"><div class="km-label">Customers</div><div class="km-value" id="metric-customers">—</div></div>
+        <div class="key-metric"><div class="km-label">Revenue</div><div class="km-value" id="metric-revenue">—</div></div>
+        <div class="key-metric"><div class="km-label">ROI</div><div class="km-value gold" id="metric-roi">—</div></div>
+        <div class="key-metric"><div class="km-label">LTV : CAC</div><div class="km-value green" id="metric-ltv">—</div></div>
+      </div>
+      <div class="rag-channels">
+        <div class="rag-channels-title">Channel Allocation</div>
+        <div class="channel-bar"><span class="channel-name">Google Ads</span><div class="channel-track"><div class="channel-fill google" id="ch-google"></div></div><span class="channel-percent" id="pct-google">0%</span></div>
+        <div class="channel-bar"><span class="channel-name">Meta (IG/FB)</span><div class="channel-track"><div class="channel-fill meta" id="ch-meta"></div></div><span class="channel-percent" id="pct-meta">0%</span></div>
+        <div class="channel-bar"><span class="channel-name">WhatsApp / Email</span><div class="channel-track"><div class="channel-fill whatsapp" id="ch-whatsapp"></div></div><span class="channel-percent" id="pct-whatsapp">0%</span></div>
+        <div class="channel-bar"><span class="channel-name">SEO / Organic</span><div class="channel-track"><div class="channel-fill seo" id="ch-seo"></div></div><span class="channel-percent" id="pct-seo">0%</span></div>
+      </div>
+    `;
+
+    row.appendChild(av);
+    row.appendChild(card);
+    messagesEl.appendChild(row);
+
+    if (ragResponse) {
+      document.getElementById('rag-response').innerHTML = safeHTML(ragResponse);
+    }
+
+    const summary = metrics?.paid_channels_summary || {};
+    document.getElementById('metric-customers').textContent =
+      summary.customers != null ? summary.customers : '—';
+    document.getElementById('metric-revenue').textContent =
+      summary.revenue != null ? '₹' + Number(summary.revenue).toLocaleString('en-IN') : '—';
+    document.getElementById('metric-roi').textContent =
+      summary.roi_pct != null ? summary.roi_pct.toFixed(1) + '%' : '—';
+    document.getElementById('metric-ltv').textContent =
+      summary.ltv_cac_ratio != null ? summary.ltv_cac_ratio.toFixed(2) + ':1' : '—';
+
+    const channels = metrics?.channels || {};
+    const budget = metrics?.budget_requested || 1;
+    const chMap = {
+      google: channels.google_ads,
+      meta: channels.meta_ads,
+      whatsapp: channels.whatsapp_email,
+      seo: channels.seo_organic
+    };
+
+    setTimeout(() => {
+      for (const [key, ch] of Object.entries(chMap)) {
+        const pct = ch?.budget ? Math.round((ch.budget / budget) * 100) : 0;
+        const fill = document.getElementById('ch-' + key);
+        const label = document.getElementById('pct-' + key);
+        if (fill) fill.style.width = pct + '%';
+        if (label) label.textContent = pct + '%';
+      }
+    }, 300);
+
+    scrollToBottom();
+  }
+
+  function showPDFReady(pdfUrl) {
+    if (pdfShown) return;
+    pdfShown = true;
+
+    addMessage('✅ Your personalised marketing strategy is ready!', 'ai');
+
+    const linkWrap = document.createElement('div');
+    linkWrap.className = 'message';
+    const av = document.createElement('div');
+    av.className = 'msg-avatar';
+    av.textContent = 'A';
+    const bub = document.createElement('div');
+    bub.className = 'bubble';
+    bub.innerHTML = '📄 <a href="' + pdfUrl + '" target="_blank" rel="noopener" '
+      + 'style="color:#ff8c00;font-weight:bold;text-decoration:underline;">'
+      + 'Click here to view your strategy</a>';
+    linkWrap.appendChild(av);
+    linkWrap.appendChild(bub);
+    messagesEl.appendChild(linkWrap);
+
+    const countWrap = document.createElement('div');
+    countWrap.className = 'message';
+    const av2 = document.createElement('div');
+    av2.className = 'msg-avatar';
+    av2.textContent = 'A';
+    const bub2 = document.createElement('div');
+    bub2.className = 'bubble';
+    bub2.style.color = '#777';
+    bub2.textContent = 'Opening strategy page in 3 seconds...';
+    countWrap.appendChild(av2);
+    countWrap.appendChild(bub2);
+    messagesEl.appendChild(countWrap);
+    scrollToBottom();
+
+    let secs = 3;
+    const interval = setInterval(() => {
+      secs--;
+      if (secs > 0) {
+        bub2.textContent = 'Opening strategy page in ' + secs + ' second' + (secs > 1 ? 's' : '') + '...';
+      } else {
+        clearInterval(interval);
+        bub2.textContent = 'Strategy page opened! Feel free to ask me anything else.';
+        bub2.style.color = '#22c55e';
+        window.open(pdfUrl, '_blank');
+        showConnectInstagramPrompt();
+      }
+    }, 1000);
+  }
+
+  // Shown once onboarding + strategy generation is complete — the point where
+  // the phone number is confirmed and it makes sense to invite the separate
+  // "activate posting" step, rather than showing it earlier as a distraction
+  // during the informational chat flow.
+  function showConnectInstagramPrompt() {
+    const wrap = document.createElement('div');
+    wrap.className = 'message';
+    const av = document.createElement('div');
+    av.className = 'msg-avatar';
+    av.textContent = 'A';
+    const bub = document.createElement('div');
+    bub.className = 'bubble';
+    bub.innerHTML = 'Ready to have AMAI start posting for you? '
+      + '<a href="connect.html" style="color:#ff8c00;font-weight:bold;text-decoration:underline;">Connect your Instagram →</a>';
+    wrap.appendChild(av);
+    wrap.appendChild(bub);
+    messagesEl.appendChild(wrap);
+    scrollToBottom();
+  }
+
+  function parseApiResponse(raw) {
+    if (typeof raw === 'string') {
+      try { raw = JSON.parse(raw); } catch (_) { return { response: raw }; }
+    }
+    if (raw?.body && typeof raw.body === 'string') {
+      try { return JSON.parse(raw.body); } catch (_) { return raw; }
+    }
+    return raw || {};
+  }
+
+  async function sendMessage() {
+    if (isWaiting) return;
+    const text = msgInput.value.trim();
+    if (!text) return;
+
+    addMessage(text, 'user');
+    msgInput.value = '';
+    msgInput.style.height = '24px';
+    setWaiting(true);
+    showTyping();
+
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: text,
+          session_id: sessionId,
+          phone: phoneNumber
+        })
+      });
+
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = parseApiResponse(await res.json());
+      hideTyping();
+
+      const hasRag = !!(data.rag_response || data.rag_insights);
+      const hasPdf = !!data.pdf_url;
+
+      if (hasRag) {
+        showRAGInsights(data.rag_response || '', data.rag_insights || {});
+      }
+
+      if (hasPdf && !pdfShown) {
+        showPDFReady(data.pdf_url);
+      } 
+      if (data.response) {
+        addMessage(data.response, 'ai');
+      } 
+      else if (data.pdf_url && !data.response) {
+        addMessage('Your strategy has been generated ', 'ai');
+      }
+
+      const confirmedPhone = data.business_info?.phone || data.phone || '';
+      if (confirmedPhone && !confirmedPhone.startsWith('session_') && !confirmedPhone.startsWith('web_')) {
+        phoneNumber = confirmedPhone;
+        localStorage.setItem('amai_phone', phoneNumber);
+      }
+    } catch (err) {
+      console.error('API Error:', err);
+      hideTyping();
+      addMessage("Sorry, I'm having trouble connecting. Please try again.", 'ai');
+    } finally {
+      setWaiting(false);
+    }
+  }
+
+  sendBtn.addEventListener('click', sendMessage);
+  msgInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+  msgInput.addEventListener('input', function () {
+    this.style.height = '24px';
+    this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+  });
+
+  window.addEventListener('load', initChat);
+</script>
+</body>
+</html>

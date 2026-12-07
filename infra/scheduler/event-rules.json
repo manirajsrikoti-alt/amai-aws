@@ -1,0 +1,153 @@
+{
+  "Rules": [
+    {
+      "Name": "DevOpsGuruManagedRuleForCodeGuruProfiler-DO_NOT_DELETE",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/DevOpsGuruManagedRuleForCodeGuruProfiler-DO_NOT_DELETE",
+      "EventPattern": "{\"detail-type\":[\"CodeGuru Profiler Recommendations State Change\"],\"source\":[\"aws.codeguru-profiler\"],\"region\":[\"us-east-1\"],\"account\":[\"095192198510\"]}",
+      "State": "ENABLED",
+      "Description": "This rule is used to route aws.codeguru-profiler Events to DevOps-Guru",
+      "ManagedBy": "devops-guru.amazonaws.com",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-agent-alarm-trigger",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-agent-alarm-trigger",
+      "EventPattern": "{\n        \"source\": [\"aws.cloudwatch\"],\n        \"detail-type\": [\"CloudWatch Alarm State Change\"],\n        \"detail\": {\n            \"alarmName\": [\"amai-mcp-tools-errors\"],\n            \"state\": {\n                \"value\": [\"ALARM\"]\n            }\n        }\n    }",
+      "State": "ENABLED",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-agent-amai-call-agent-trigger",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-agent-amai-call-agent-trigger",
+      "EventPattern": "{\n            \"source\": [\"aws.cloudwatch\"],\n            \"detail-type\": [\"CloudWatch Alarm State Change\"],\n            \"detail\": {\n                \"alarmName\": [\"amai-amai-call-agent-errors\"],\n                \"state\": {\n                    \"value\": [\"ALARM\"]\n                }\n            }\n        }",
+      "State": "ENABLED",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-agent-amai-chat-v2-trigger",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-agent-amai-chat-v2-trigger",
+      "EventPattern": "{\n            \"source\": [\"aws.cloudwatch\"],\n            \"detail-type\": [\"CloudWatch Alarm State Change\"],\n            \"detail\": {\n                \"alarmName\": [\"amai-amai-chat-v2-errors\"],\n                \"state\": {\n                    \"value\": [\"ALARM\"]\n                }\n            }\n        }",
+      "State": "ENABLED",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-agent-amai-chime-call-trigger",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-agent-amai-chime-call-trigger",
+      "EventPattern": "{\n            \"source\": [\"aws.cloudwatch\"],\n            \"detail-type\": [\"CloudWatch Alarm State Change\"],\n            \"detail\": {\n                \"alarmName\": [\"amai-amai-chime-call-errors\"],\n                \"state\": {\n                    \"value\": [\"ALARM\"]\n                }\n            }\n        }",
+      "State": "ENABLED",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-agent-amai-chime-control-trigger",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-agent-amai-chime-control-trigger",
+      "EventPattern": "{\n            \"source\": [\"aws.cloudwatch\"],\n            \"detail-type\": [\"CloudWatch Alarm State Change\"],\n            \"detail\": {\n                \"alarmName\": [\"amai-amai-chime-control-errors\"],\n                \"state\": {\n                    \"value\": [\"ALARM\"]\n                }\n            }\n        }",
+      "State": "ENABLED",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-agent-amai-mcp-tools-trigger",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-agent-amai-mcp-tools-trigger",
+      "EventPattern": "{\n            \"source\": [\"aws.cloudwatch\"],\n            \"detail-type\": [\"CloudWatch Alarm State Change\"],\n            \"detail\": {\n                \"alarmName\": [\"amai-amai-mcp-tools-errors\"],\n                \"state\": {\n                    \"value\": [\"ALARM\"]\n                }\n            }\n        }",
+      "State": "ENABLED",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-agent-amai-orchestrator-agent-trigger",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-agent-amai-orchestrator-agent-trigger",
+      "EventPattern": "{\n            \"source\": [\"aws.cloudwatch\"],\n            \"detail-type\": [\"CloudWatch Alarm State Change\"],\n            \"detail\": {\n                \"alarmName\": [\"amai-amai-orchestrator-agent-errors\"],\n                \"state\": {\n                    \"value\": [\"ALARM\"]\n                }\n            }\n        }",
+      "State": "ENABLED",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-agent-amai-pdf-agent-trigger",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-agent-amai-pdf-agent-trigger",
+      "EventPattern": "{\n            \"source\": [\"aws.cloudwatch\"],\n            \"detail-type\": [\"CloudWatch Alarm State Change\"],\n            \"detail\": {\n                \"alarmName\": [\"amai-amai-pdf-agent-errors\"],\n                \"state\": {\n                    \"value\": [\"ALARM\"]\n                }\n            }\n        }",
+      "State": "ENABLED",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-agent-amai-rag-agent-trigger",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-agent-amai-rag-agent-trigger",
+      "EventPattern": "{\n            \"source\": [\"aws.cloudwatch\"],\n            \"detail-type\": [\"CloudWatch Alarm State Change\"],\n            \"detail\": {\n                \"alarmName\": [\"amai-amai-rag-agent-errors\"],\n                \"state\": {\n                    \"value\": [\"ALARM\"]\n                }\n            }\n        }",
+      "State": "ENABLED",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-agent-amai-rag-trigger",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-agent-amai-rag-trigger",
+      "EventPattern": "{\n            \"source\": [\"aws.cloudwatch\"],\n            \"detail-type\": [\"CloudWatch Alarm State Change\"],\n            \"detail\": {\n                \"alarmName\": [\"amai-amai-rag-errors\"],\n                \"state\": {\n                    \"value\": [\"ALARM\"]\n                }\n            }\n        }",
+      "State": "ENABLED",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-agent-amai-sales-agent-trigger",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-agent-amai-sales-agent-trigger",
+      "EventPattern": "{\n            \"source\": [\"aws.cloudwatch\"],\n            \"detail-type\": [\"CloudWatch Alarm State Change\"],\n            \"detail\": {\n                \"alarmName\": [\"amai-amai-sales-agent-errors\"],\n                \"state\": {\n                    \"value\": [\"ALARM\"]\n                }\n            }\n        }",
+      "State": "ENABLED",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-agent-amai-self-healing-agent-trigger",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-agent-amai-self-healing-agent-trigger",
+      "EventPattern": "{\n            \"source\": [\"aws.cloudwatch\"],\n            \"detail-type\": [\"CloudWatch Alarm State Change\"],\n            \"detail\": {\n                \"alarmName\": [\"amai-amai-self-healing-agent-errors\"],\n                \"state\": {\n                    \"value\": [\"ALARM\"]\n                }\n            }\n        }",
+      "State": "ENABLED",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-agent-amai-test-function-trigger",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-agent-amai-test-function-trigger",
+      "EventPattern": "{\n            \"source\": [\"aws.cloudwatch\"],\n            \"detail-type\": [\"CloudWatch Alarm State Change\"],\n            \"detail\": {\n                \"alarmName\": [\"amai-amai-test-function-errors\"],\n                \"state\": {\n                    \"value\": [\"ALARM\"]\n                }\n            }\n        }",
+      "State": "ENABLED",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-agent-amai-test-simple-trigger",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-agent-amai-test-simple-trigger",
+      "EventPattern": "{\n            \"source\": [\"aws.cloudwatch\"],\n            \"detail-type\": [\"CloudWatch Alarm State Change\"],\n            \"detail\": {\n                \"alarmName\": [\"amai-amai-test-simple-errors\"],\n                \"state\": {\n                    \"value\": [\"ALARM\"]\n                }\n            }\n        }",
+      "State": "ENABLED",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-agent-amai-whatsapp-agent-trigger",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-agent-amai-whatsapp-agent-trigger",
+      "EventPattern": "{\n            \"source\": [\"aws.cloudwatch\"],\n            \"detail-type\": [\"CloudWatch Alarm State Change\"],\n            \"detail\": {\n                \"alarmName\": [\"amai-amai-whatsapp-agent-errors\"],\n                \"state\": {\n                    \"value\": [\"ALARM\"]\n                }\n            }\n        }",
+      "State": "ENABLED",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-agent-auto-fix",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-agent-auto-fix",
+      "EventPattern": "{\n        \"source\": [\"aws.lambda\"],\n        \"detail-type\": [\"Lambda Function Invocation Result - Failure\"]\n    }",
+      "State": "ENABLED",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-daily-batch-1pm",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-daily-batch-1pm",
+      "State": "ENABLED",
+      "ScheduleExpression": "cron(0 13 * * ? *)",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-daily-batch-6pm",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-daily-batch-6pm",
+      "State": "ENABLED",
+      "ScheduleExpression": "cron(0 18 * * ? *)",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-daily-batch-9am",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-daily-batch-9am",
+      "State": "ENABLED",
+      "ScheduleExpression": "cron(0 9 * * ? *)",
+      "EventBusName": "default"
+    },
+    {
+      "Name": "amai-insights-puller",
+      "Arn": "arn:aws:events:us-east-1:095192198510:rule/amai-insights-puller",
+      "State": "ENABLED",
+      "ScheduleExpression": "rate(6 hours)",
+      "EventBusName": "default"
+    }
+  ]
+}

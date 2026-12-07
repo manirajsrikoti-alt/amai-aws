@@ -1,0 +1,53 @@
+{
+  "Configuration": {
+    "FunctionName": "amai-creator-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-creator-agent",
+    "Runtime": "nodejs20.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 6805927,
+    "Description": "",
+    "Timeout": 300,
+    "MemorySize": 512,
+    "LastModified": "2026-07-30T03:44:27.000+0000",
+    "CodeSha256": "E2tHqV3AaZ2irLQSiaGMEhnL7lAVwmxRAXW+QpwCaF8=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "API_GATEWAY_ID": "3lzc3vjbxi",
+        "AWS_ACCOUNT_ID": "095192198510",
+        "S3_BUCKET_PDFS": "amai-pdfs-maniraj",
+        "BEDROCK_MODEL": "amazon.nova-pro-v1:0",
+        "S3_BUCKET_FRONTEND": "amai-frontend-maniraj"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "3a362988-1d12-4ccf-9b1f-b7665af1ccd2",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:18671876e7cc385452255180c58ca50cf8763398a4248ae92ed14410d196b942"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-creator-agent"
+    }
+  },
+  "Code": {
+    "RepositoryType": "S3",
+    "Location": "<REDACTED_PRESIGNED_URL>"
+  }
+}

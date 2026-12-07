@@ -1,0 +1,46 @@
+{
+  "Table": {
+    "AttributeDefinitions": [
+      {
+        "AttributeName": "customerId",
+        "AttributeType": "S"
+      },
+      {
+        "AttributeName": "timestamp",
+        "AttributeType": "S"
+      }
+    ],
+    "TableName": "amai-critic",
+    "KeySchema": [
+      {
+        "AttributeName": "customerId",
+        "KeyType": "HASH"
+      },
+      {
+        "AttributeName": "timestamp",
+        "KeyType": "RANGE"
+      }
+    ],
+    "TableStatus": "ACTIVE",
+    "CreationDateTime": "2026-07-25T13:03:34.513000+05:30",
+    "ProvisionedThroughput": {
+      "NumberOfDecreasesToday": 0,
+      "ReadCapacityUnits": 0,
+      "WriteCapacityUnits": 0
+    },
+    "TableSizeBytes": 12051,
+    "ItemCount": 4,
+    "TableArn": "arn:aws:dynamodb:us-east-1:095192198510:table/amai-critic",
+    "TableId": "51dbab93-0d8b-44b5-872e-8767c11b5a42",
+    "BillingModeSummary": {
+      "BillingMode": "PAY_PER_REQUEST",
+      "LastUpdateToPayPerRequestDateTime": "2026-07-25T13:03:34.513000+05:30"
+    },
+    "DeletionProtectionEnabled": false,
+    "WarmThroughput": {
+      "ReadUnitsPerSecond": 12000,
+      "WriteUnitsPerSecond": 4000,
+      "Status": "ACTIVE"
+    }
+  }
+}

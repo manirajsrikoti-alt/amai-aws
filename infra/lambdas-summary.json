@@ -1,0 +1,1104 @@
+[
+  {
+    "FunctionName": "amai-novasearch",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-novasearch",
+    "Runtime": "nodejs24.x",
+    "Role": "arn:aws:iam::095192198510:role/service-role/amai-novasearch-role-r9ozyu4c",
+    "Handler": "index.handler",
+    "CodeSize": 3859,
+    "Description": "",
+    "Timeout": 3,
+    "MemorySize": 128,
+    "LastModified": "2026-07-16T23:47:10.000+0000",
+    "CodeSha256": "Aqf1Kk8kJUYbur/tYk4AkenT4hD+H2XrXTj8qNDf3aY=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "5ef1aa6e-01bb-43f5-9d22-21415123b069",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-novasearch"
+    }
+  },
+  {
+    "FunctionName": "amai-chat-v2",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-chat-v2",
+    "Runtime": "python3.14",
+    "Role": "arn:aws:iam::095192198510:role/amai-lambda-role",
+    "Handler": "lambda_function.lambda_handler",
+    "CodeSize": 16310,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 512,
+    "LastModified": "2026-07-19T16:04:47.000+0000",
+    "CodeSha256": "c1D+7ixwWm0kFMDvAUmud0O3G08yywc4qFeL03iImjI=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "4f2210ea-3cb9-410e-a1db-81a804dee3c6",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-chat-v2"
+    }
+  },
+  {
+    "FunctionName": "amai-memory-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-memory-agent",
+    "Runtime": "nodejs20.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 8750,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-07-25T06:36:28.000+0000",
+    "CodeSha256": "61Kru/VkfFe9HQzQB/f1gLpHKHJavYX99GcxLaD9XEo=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "INSIGHTS_TABLE": "amai-insights",
+        "PERFORMANCE_TABLE": "amai-performance",
+        "BEDROCK_MODEL": "amazon.nova-micro-v1:0",
+        "MEMORY_TABLE": "amai-memory"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "540bef87-c754-4b2f-a1d4-2b970451678b",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-memory-agent"
+    }
+  },
+  {
+    "FunctionName": "amai-chime-call",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-chime-call",
+    "Runtime": "nodejs18.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 2537,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-07-10T20:57:49.000+0000",
+    "CodeSha256": "1DK/assR9xaC19shmYNYY7m5qoax3xbUR9fhik/Sn1I=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "1882a105-03f9-41b4-8059-4f2598b3aea2",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-chime-call"
+    }
+  },
+  {
+    "FunctionName": "amai-analytics-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-analytics-agent",
+    "Runtime": "nodejs20.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 23071,
+    "Description": "",
+    "Timeout": 120,
+    "MemorySize": 512,
+    "LastModified": "2026-07-29T23:37:26.000+0000",
+    "CodeSha256": "hV+Vz8XJCOZmz/+SsYWqtQZloTNmKREQxOcIrU5mWJU=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "STRATEGY_TABLE": "amai-strategy",
+        "STRATEGIST_AGENT": "amai-strategist-agent",
+        "MEMORY_AGENT": "amai-memory-agent",
+        "RESEARCHER_AGENT": "amai-researcher-agent",
+        "BEDROCK_MODEL_FALLBACK": "amazon.nova-lite-v1:0",
+        "MAX_LOOKBACK_DAYS": "365",
+        "PREDICTION_CONFIDENCE_DAYS": "14",
+        "DEFAULT_LOOKBACK_DAYS": "30",
+        "ANALYTICS_TABLE": "amai-analytics",
+        "CONTENT_TABLE": "amai-social-content",
+        "ANOMALY_THRESHOLD": "2.0",
+        "CRITIC_AGENT": "amai-critic-agent",
+        "CRITIC_TABLE": "amai-critic",
+        "CACHE_TTL_MS": "1800000",
+        "PERFORMANCE_TABLE": "amai-performance",
+        "MIN_POSTS_FOR_ANALYSIS": "3",
+        "RESEARCH_TABLE": "amai-research",
+        "MEMORY_TABLE": "amai-memory",
+        "BEDROCK_MODEL_ANALYTICS": "nvidia.nemotron-nano-3-30b"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "abb63d41-a7f1-42fd-9009-22ee61c7bf5a",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-analytics-agent"
+    }
+  },
+  {
+    "FunctionName": "amai-social-writer",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-social-writer",
+    "Runtime": "nodejs24.x",
+    "Role": "arn:aws:iam::095192198510:role/service-role/amai-social-writer-role-ah7fw0db",
+    "Handler": "index.handler",
+    "CodeSize": 10390,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-07-30T10:38:23.000+0000",
+    "CodeSha256": "/dqkFRA2K+g/KGhyUIHe5qw4U9PYv1OCUV/RRMRVImY=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "8cf290ac-d074-4e22-ab8f-cbaa68f865af",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-social-writer"
+    }
+  },
+  {
+    "FunctionName": "amai-rag-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-rag-agent",
+    "Runtime": "python3.14",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "rag_lambda.lambda_handler",
+    "CodeSize": 1027,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-07-12T14:31:49.000+0000",
+    "CodeSha256": "K/M74N05CRQ+fioXoLjJZr5DG5mgMRGOd1uTsB+q7YU=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "8221fee5-cfe5-4fba-80ee-d1405f5ec746",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-rag-agent"
+    }
+  },
+  {
+    "FunctionName": "amai-social-planner",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-social-planner",
+    "Runtime": "nodejs24.x",
+    "Role": "arn:aws:iam::095192198510:role/service-role/amai-social-planner-role-m3zzxa87",
+    "Handler": "index.handler",
+    "CodeSize": 3070,
+    "Description": "",
+    "Timeout": 3,
+    "MemorySize": 128,
+    "LastModified": "2026-07-25T03:09:45.000+0000",
+    "CodeSha256": "5IN3v2BldfTI1jQdX+FdlQkiLcL/2IDP7B5vkyUfUnk=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "9c0066ae-28ef-4647-9065-5cc383493b28",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-social-planner"
+    }
+  },
+  {
+    "FunctionName": "amai-strategist-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-strategist-agent",
+    "Runtime": "nodejs20.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 11492,
+    "Description": "",
+    "Timeout": 120,
+    "MemorySize": 512,
+    "LastModified": "2026-07-25T07:16:58.000+0000",
+    "CodeSha256": "z0UXUu4FxjqWZh0RbeCba3gB28TEyYmTE4eOQqAgKcc=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "CONTENT_TABLE": "amai-social-content",
+        "STRATEGY_TABLE": "amai-strategy",
+        "TIMEZONE_OFFSET_HOURS": "5.5",
+        "MEMORY_AGENT": "amai-memory-agent",
+        "RESEARCHER_AGENT": "amai-researcher",
+        "PERFORMANCE_TABLE": "amai-performance",
+        "MIN_POSTS_FOR_STRATEGY": "5",
+        "RESEARCH_TABLE": "amai-research",
+        "STRATEGY_REFRESH_DAYS": "7",
+        "BEDROCK_MODEL": "amazon.nova-micro-v1:0",
+        "DEFAULT_POSTS_PER_WEEK": "7",
+        "MEMORY_TABLE": "amai-memory"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "ac16e0da-2c55-4303-8b75-ca719f2d5da9",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-strategist-agent"
+    }
+  },
+  {
+    "FunctionName": "amai-whatsapp-approval",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-whatsapp-approval",
+    "Runtime": "nodejs20.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 4453346,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 256,
+    "LastModified": "2026-07-24T23:38:50.000+0000",
+    "CodeSha256": "JPqPKGG0G+BZ4Tii9/CuGIKXjWw+RQfWRG0OGfaFmlA=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "CONTENT_TABLE": "amai-social-content",
+        "WRITER_FUNCTION": "amai-social-writer",
+        "POSTER_FUNCTION": "amai-social-poster",
+        "WHATSAPP_VERIFY_TOKEN": "<REDACTED_IN_GIT>",
+        "WHATSAPP_PHONE_NUMBER_ID": "1196669890202084",
+        "MEMORY_TABLE": "amai-memory",
+        "WHATSAPP_ACCESS_TOKEN": "<REDACTED_IN_GIT>"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "0a1d956d-01b2-4461-bce0-2bcc039c1e4c",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-whatsapp-approval"
+    }
+  },
+  {
+    "FunctionName": "amai-auth-handler",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-auth-handler",
+    "Runtime": "nodejs20.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 3594,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 256,
+    "LastModified": "2026-07-22T08:16:26.000+0000",
+    "CodeSha256": "t27ndNEu6aW68zSVIPBFLAu+TojCKNBodF0w68QTlmc=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "APP_ID": "886379964066320",
+        "USER_TOKEN_TABLE": "amai-user-tokens",
+        "REDIRECT_URI": "https://bftinpj2m55kdlxexopw73uswe0kgolx.lambda-url.us-east-1.on.aws/",
+        "APP_SECRET": "<REDACTED_IN_GIT>",
+        "FRONTEND_URL": "http://amai-frontend-maniraj.s3-website-us-east-1.amazonaws.com"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "26da30e0-4dbe-4182-b700-c0a928dba65d",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-auth-handler"
+    }
+  },
+  {
+    "FunctionName": "amai-call-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-call-agent",
+    "Runtime": "python3.14",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "call_lambda.lambda_handler",
+    "CodeSize": 1341,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-07-10T21:01:10.000+0000",
+    "CodeSha256": "7kyoIPzkHhGUrsXRBK77pLe6gEhCptKe65yHPrw3i7k=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "d674afe8-d3d8-41f0-b3c4-ee7c5107f2dc",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-call-agent"
+    }
+  },
+  {
+    "FunctionName": "amai-chime-control",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-chime-control",
+    "Runtime": "nodejs18.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 2334917,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-06-24T21:20:52.484+0000",
+    "CodeSha256": "E7K5efJmxUsgP514QSM6p333JirxvXDSXHZ2jHcBrW0=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "e26e3ea8-3006-4dee-a924-63cb511a7e99",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-chime-control"
+    }
+  },
+  {
+    "FunctionName": "amai-competitor-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-competitor-agent",
+    "Runtime": "nodejs24.x",
+    "Role": "arn:aws:iam::095192198510:role/service-role/amai-competitor-agent-role-sj1nrbm4",
+    "Handler": "index.handler",
+    "CodeSize": 15799,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 256,
+    "LastModified": "2026-07-20T01:39:45.000+0000",
+    "CodeSha256": "k/AVOaw+GLY+GXEdj5kcLGvu+/spTV2Xvt1xA45ZMsw=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "SERPER_API_KEY": "<REDACTED_IN_GIT>"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "3a62e37b-2cf3-46d4-930c-e00e93a9a6f4",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-competitor-agent"
+    }
+  },
+  {
+    "FunctionName": "amai-researcher-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-researcher-agent",
+    "Runtime": "nodejs20.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 10139,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-07-25T06:59:47.000+0000",
+    "CodeSha256": "658tCXhti+JmOvpXVklQREPEFrr1UsIBVlQxordEg64=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "SERPER_API_KEY": "<REDACTED_IN_GIT>",
+        "CACHE_TTL_MS": "86400000",
+        "MAX_CONCURRENT_SEARCHES": "3",
+        "PERFORMANCE_TABLE": "amai-performance",
+        "RESEARCH_TABLE": "amai-research",
+        "BEDROCK_MODEL": "amazon.nova-micro-v1:0",
+        "MEMORY_TABLE": "amai-memory"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "80b48407-d03b-4148-afa7-a55a4d2dfcd1",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-researcher-agent"
+    }
+  },
+  {
+    "FunctionName": "amai-social-poster",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-social-poster",
+    "Runtime": "nodejs24.x",
+    "Role": "arn:aws:iam::095192198510:role/service-role/amai-social-poster-role-qn8c7s00",
+    "Handler": "index.handler",
+    "CodeSize": 4354,
+    "Description": "",
+    "Timeout": 120,
+    "MemorySize": 512,
+    "LastModified": "2026-07-26T22:20:44.000+0000",
+    "CodeSha256": "rr4XYJMeHwrGttMQ172NOWrJVHTquzJ++Z9JhUEumlU=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "USER_TOKEN_TABLE": "amai-user-tokens"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "9d62174a-9445-4125-adba-a9c032b91533",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-social-poster"
+    }
+  },
+  {
+    "FunctionName": "amai-orchestrator-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-orchestrator-agent",
+    "Runtime": "nodejs24.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "orchestrator_lambda.handler",
+    "CodeSize": 25997,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-07-30T10:36:10.000+0000",
+    "CodeSha256": "kMIS2ulBkzyGW8qGR2GvCjPkfcUceBkdUqOk9dAG8jo=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "PDF_AGENT": "amai-pdf-agent",
+        "SALES_AGENT": "amai-sales-agent",
+        "CALL_AGENT": "amai-call-agent",
+        "RAG_AGENT": "amai-rag-agent"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "3f12fbaa-3c13-4be2-8718-34981e81d8c5",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-orchestrator-agent"
+    }
+  },
+  {
+    "FunctionName": "amai-critic-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-critic-agent",
+    "Runtime": "nodejs20.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 13695,
+    "Description": "",
+    "Timeout": 120,
+    "MemorySize": 512,
+    "LastModified": "2026-07-25T08:03:40.000+0000",
+    "CodeSha256": "0gKsVVz7b14DOosHgsuLtYBRdqit0gzX8rDvRP6nkz4=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "STRATEGY_TABLE": "amai-strategy",
+        "STRATEGIST_AGENT": "amai-strategist",
+        "MEMORY_AGENT": "amai-memory-agent",
+        "RESEARCHER_AGENT": "amai-researcher",
+        "PERFORMANCE_WEIGHT": "0.4",
+        "BRAND_VOICE_WEIGHT": "0.3",
+        "MIN_SCORE_TO_AUTO_APPROVE": "85",
+        "CONTENT_TABLE": "amai-social-content",
+        "CRITIC_TABLE": "amai-critic",
+        "ENABLE_AUTO_IMPROVE": "true",
+        "PERFORMANCE_TABLE": "amai-performance",
+        "BEST_PRACTICE_WEIGHT": "0.3",
+        "BEDROCK_MODEL": "amazon.nova-micro-v1:0",
+        "MEMORY_TABLE": "amai-memory",
+        "MIN_SCORE_TO_PASS": "70"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "12085709-3952-4b56-895e-c8d89c8c3bb6",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-critic-agent"
+    }
+  },
+  {
+    "FunctionName": "amai-rag",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-rag",
+    "Runtime": "nodejs18.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 3812465,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-06-17T19:44:39.853+0000",
+    "CodeSha256": "rjfJD/Y375YijDX5NNdqmH1lLzkEmIy2dH7VsyWFp9w=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "KNOWLEDGE_BUCKET": "amai-pdfs-maniraj",
+        "KNOWLEDGE_KEY": "knowledge/knowledge.json"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "13190f8a-ff80-4c82-800e-25eca15356ca",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-rag"
+    }
+  },
+  {
+    "FunctionName": "amai-pdf-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-pdf-agent",
+    "Runtime": "python3.14",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "pdf_lambda.lambda_handler",
+    "CodeSize": 1545,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-06-27T05:21:10.000+0000",
+    "CodeSha256": "vaENLSXv7HOMcYDA/U64VhHOW/wpH2KyYJjTNe7Taxg=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "0cea2fd2-1eed-478c-87ec-54db9d0658e2",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-pdf-agent"
+    }
+  },
+  {
+    "FunctionName": "amai-whatsapp-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-whatsapp-agent",
+    "Runtime": "python3.14",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "whatsapp_lambda.lambda_handler",
+    "CodeSize": 1508,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-06-27T05:22:25.000+0000",
+    "CodeSha256": "DQVwowCoCdPgmHIFB6dkw3TwR3j1CuHThZ0Q9Ut10yU=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "b5ff0c7b-c325-4d65-86df-d0d1c0b632b5",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-whatsapp-agent"
+    }
+  },
+  {
+    "FunctionName": "amai-sales-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-sales-agent",
+    "Runtime": "python3.14",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "sales_lambda.lambda_handler",
+    "CodeSize": 7123,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-07-12T14:00:27.000+0000",
+    "CodeSha256": "lYctx1UlgIMHKl7I1ks2zmydzKu81wSUTnJkTzgm2LY=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "42517902-ab74-4e1c-9419-f1336672c0ec",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-sales-agent"
+    }
+  },
+  {
+    "FunctionName": "amai-websearch",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-websearch",
+    "Runtime": "nodejs24.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 898,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 256,
+    "LastModified": "2026-07-18T00:15:38.000+0000",
+    "CodeSha256": "HcugcdFzwbDU5moFNQCBDEpFvq7/l6BAZE1aO0zxXKY=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "GATEWAY_URL": "https://amai-websearch-gateway-8a5dvw4qnd.gateway.bedrock-agentcore.us-east-1.amazonaws.com"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "0f3a532c-9971-447c-ab32-6bd348245d33",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-websearch"
+    }
+  },
+  {
+    "FunctionName": "amai-creator-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-creator-agent",
+    "Runtime": "nodejs20.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 6805927,
+    "Description": "",
+    "Timeout": 300,
+    "MemorySize": 512,
+    "LastModified": "2026-07-30T03:44:27.000+0000",
+    "CodeSha256": "E2tHqV3AaZ2irLQSiaGMEhnL7lAVwmxRAXW+QpwCaF8=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "API_GATEWAY_ID": "3lzc3vjbxi",
+        "AWS_ACCOUNT_ID": "095192198510",
+        "S3_BUCKET_PDFS": "amai-pdfs-maniraj",
+        "BEDROCK_MODEL": "amazon.nova-pro-v1:0",
+        "S3_BUCKET_FRONTEND": "amai-frontend-maniraj"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "3a362988-1d12-4ccf-9b1f-b7665af1ccd2",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-creator-agent"
+    }
+  },
+  {
+    "FunctionName": "amai-insights-puller",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-insights-puller",
+    "Runtime": "nodejs20.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 3755,
+    "Description": "",
+    "Timeout": 120,
+    "MemorySize": 256,
+    "LastModified": "2026-07-30T09:44:11.000+0000",
+    "CodeSha256": "AVmcPzbHRdUHaUe1otDL5UrJIM499KXiCVzGC0+uwTA=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "CONTENT_TABLE": "amai-social-content",
+        "MEMORY_AGENT": "amai-memory-agent",
+        "USER_TOKEN_TABLE": "amai-user-tokens",
+        "TRACKING_WINDOW_DAYS": "14"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "cddbad23-8e0b-42f5-a7b9-c3c9fb92ad34",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-insights-puller"
+    }
+  },
+  {
+    "FunctionName": "amai-self-healing-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-self-healing-agent",
+    "Runtime": "nodejs20.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 3937792,
+    "Description": "",
+    "Timeout": 300,
+    "MemorySize": 512,
+    "LastModified": "2026-06-27T19:07:36.000+0000",
+    "CodeSha256": "LXXiaOq/Fl/u62fZL0r40AAX6xXt3ipm6Nt5Zkgz4mM=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "LOCK_TABLE": "amai-agent-locks",
+        "SNS_TOPIC_ARN": "arn:aws:sns:us-east-1:095192198510:amai-agent-notifications",
+        "TABLE_NAME": "amai-agent-history",
+        "BEDROCK_MODEL": "amazon.nova-pro-v1:0",
+        "SLACK_WEBHOOK_URL": "https://hooks.slack.com/services/YOUR/REAL/WEBHOOK"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "abe99fd3-de96-42a8-952a-98490c24d343",
+    "Layers": [
+      {
+        "Arn": "arn:aws:lambda:us-east-1:095192198510:layer:boto3-compatible:1",
+        "CodeSize": 14854163
+      }
+    ],
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-self-healing-agent"
+    }
+  },
+  {
+    "FunctionName": "amai-daily-batch",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-daily-batch",
+    "Runtime": "nodejs20.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 4452585,
+    "Description": "",
+    "Timeout": 300,
+    "MemorySize": 256,
+    "LastModified": "2026-07-29T23:51:12.000+0000",
+    "CodeSha256": "eEprWGaDPt6hWrfmgMnMZZOLmLrFocf8SthfxGFVnKU=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "CONTENT_TABLE": "amai-social-content",
+        "TIMEZONE_OFFSET_HOURS": "5.5",
+        "ANALYTICS_AGENT": "amai-analytics-agent",
+        "WRITER_FUNCTION": "amai-social-writer",
+        "USER_TOKEN_TABLE": "amai-user-tokens",
+        "POSTER_FUNCTION": "amai-social-poster",
+        "ENABLE_SMART_SCHEDULING": "true",
+        "MEMORY_TABLE": "amai-memory",
+        "PLANNER_FUNCTION": "amai-social-planner"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "ec6c354d-d82f-446c-bcc1-0bcf28b35281",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-daily-batch"
+    }
+  },
+  {
+    "FunctionName": "amai-mcp-tools",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-mcp-tools",
+    "Runtime": "nodejs24.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 5843,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-07-25T06:51:38.000+0000",
+    "CodeSha256": "3BWkEiuYb2Vdqq63FZytEDbU7U8KPL17BorZSL/Aw+A=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "SERPER_API_KEY": "<REDACTED_IN_GIT>",
+        "AWS_LOCATION_API_KEY": "<REDACTED_IN_GIT>",
+        "AWS_LOCATION_INDEX_NAME": "AMAI-PlaceIndex"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "8d6dc4c4-2f38-4116-9872-0da410a0a421",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-mcp-tools"
+    }
+  }
+]

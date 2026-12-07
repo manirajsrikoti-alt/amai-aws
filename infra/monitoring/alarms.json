@@ -1,0 +1,451 @@
+{
+  "MetricAlarms": [
+    {
+      "AlarmName": "amai-amai-call-agent-errors",
+      "AlarmArn": "arn:aws:cloudwatch:us-east-1:095192198510:alarm:amai-amai-call-agent-errors",
+      "AlarmDescription": "Trigger self-healing agent on errors for amai-call-agent",
+      "AlarmConfigurationUpdatedTimestamp": "2026-06-28T00:33:10.274000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:095192198510:amai-agent-notifications"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "INSUFFICIENT_DATA",
+      "StateReason": "Insufficient Data: 1 datapoint was unknown.",
+      "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-08-13T16:52:24.887+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-08-13T16:51:00.000+0000\"}]}",
+      "StateUpdatedTimestamp": "2026-08-13T22:22:24.890000+05:30",
+      "MetricName": "Errors",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "amai-call-agent"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "StateTransitionedTimestamp": "2026-08-13T22:22:24.890000+05:30"
+    },
+    {
+      "AlarmName": "amai-amai-chat-v2-errors",
+      "AlarmArn": "arn:aws:cloudwatch:us-east-1:095192198510:alarm:amai-amai-chat-v2-errors",
+      "AlarmDescription": "Trigger self-healing agent on errors for amai-chat-v2",
+      "AlarmConfigurationUpdatedTimestamp": "2026-06-28T00:32:54.109000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:095192198510:amai-agent-notifications"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "INSUFFICIENT_DATA",
+      "StateReason": "Insufficient Data: 1 datapoint was unknown.",
+      "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-08-13T16:52:46.527+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-08-13T16:51:00.000+0000\"}]}",
+      "StateUpdatedTimestamp": "2026-08-13T22:22:46.530000+05:30",
+      "MetricName": "Errors",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "amai-chat-v2"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "StateTransitionedTimestamp": "2026-08-13T22:22:46.530000+05:30"
+    },
+    {
+      "AlarmName": "amai-amai-chime-call-errors",
+      "AlarmArn": "arn:aws:cloudwatch:us-east-1:095192198510:alarm:amai-amai-chime-call-errors",
+      "AlarmDescription": "Trigger self-healing agent on errors for amai-chime-call",
+      "AlarmConfigurationUpdatedTimestamp": "2026-06-28T00:32:59.610000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:095192198510:amai-agent-notifications"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "INSUFFICIENT_DATA",
+      "StateReason": "Unchecked: Initial alarm creation",
+      "StateUpdatedTimestamp": "2026-06-28T00:32:59.610000+05:30",
+      "MetricName": "Errors",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "amai-chime-call"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "StateTransitionedTimestamp": "2026-06-28T00:32:59.610000+05:30"
+    },
+    {
+      "AlarmName": "amai-amai-chime-control-errors",
+      "AlarmArn": "arn:aws:cloudwatch:us-east-1:095192198510:alarm:amai-amai-chime-control-errors",
+      "AlarmDescription": "Trigger self-healing agent on errors for amai-chime-control",
+      "AlarmConfigurationUpdatedTimestamp": "2026-06-28T00:33:15.550000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:095192198510:amai-agent-notifications"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "INSUFFICIENT_DATA",
+      "StateReason": "Unchecked: Initial alarm creation",
+      "StateUpdatedTimestamp": "2026-06-28T00:33:15.550000+05:30",
+      "MetricName": "Errors",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "amai-chime-control"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "StateTransitionedTimestamp": "2026-06-28T00:33:15.550000+05:30"
+    },
+    {
+      "AlarmName": "amai-amai-mcp-tools-errors",
+      "AlarmArn": "arn:aws:cloudwatch:us-east-1:095192198510:alarm:amai-amai-mcp-tools-errors",
+      "AlarmDescription": "Trigger self-healing agent on errors for amai-mcp-tools",
+      "AlarmConfigurationUpdatedTimestamp": "2026-06-28T00:33:59.473000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:095192198510:amai-agent-notifications"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "INSUFFICIENT_DATA",
+      "StateReason": "Insufficient Data: 1 datapoint was unknown.",
+      "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-07-17T05:21:04.430+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-07-17T05:20:00.000+0000\"}]}",
+      "StateUpdatedTimestamp": "2026-07-17T10:51:04.431000+05:30",
+      "MetricName": "Errors",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "amai-mcp-tools"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "StateTransitionedTimestamp": "2026-07-17T10:51:04.431000+05:30"
+    },
+    {
+      "AlarmName": "amai-amai-orchestrator-agent-errors",
+      "AlarmArn": "arn:aws:cloudwatch:us-east-1:095192198510:alarm:amai-amai-orchestrator-agent-errors",
+      "AlarmDescription": "Trigger self-healing agent on errors for amai-orchestrator-agent",
+      "AlarmConfigurationUpdatedTimestamp": "2026-06-28T00:33:21.120000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:095192198510:amai-agent-notifications"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "INSUFFICIENT_DATA",
+      "StateReason": "Insufficient Data: 1 datapoint was unknown.",
+      "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-11-15T14:42:11.678+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-11-15T14:41:00.000+0000\"}]}",
+      "StateUpdatedTimestamp": "2026-11-15T20:12:11.679000+05:30",
+      "MetricName": "Errors",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "amai-orchestrator-agent"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "StateTransitionedTimestamp": "2026-11-15T20:12:11.679000+05:30"
+    },
+    {
+      "AlarmName": "amai-amai-pdf-agent-errors",
+      "AlarmArn": "arn:aws:cloudwatch:us-east-1:095192198510:alarm:amai-amai-pdf-agent-errors",
+      "AlarmDescription": "Trigger self-healing agent on errors for amai-pdf-agent",
+      "AlarmConfigurationUpdatedTimestamp": "2026-06-28T00:33:32.862000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:095192198510:amai-agent-notifications"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "INSUFFICIENT_DATA",
+      "StateReason": "Insufficient Data: 1 datapoint was unknown.",
+      "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-08-13T16:52:47.553+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-08-13T16:51:00.000+0000\"}]}",
+      "StateUpdatedTimestamp": "2026-08-13T22:22:47.556000+05:30",
+      "MetricName": "Errors",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "amai-pdf-agent"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "StateTransitionedTimestamp": "2026-08-13T22:22:47.556000+05:30"
+    },
+    {
+      "AlarmName": "amai-amai-rag-agent-errors",
+      "AlarmArn": "arn:aws:cloudwatch:us-east-1:095192198510:alarm:amai-amai-rag-agent-errors",
+      "AlarmDescription": "Trigger self-healing agent on errors for amai-rag-agent",
+      "AlarmConfigurationUpdatedTimestamp": "2026-06-28T00:33:04.897000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:095192198510:amai-agent-notifications"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "INSUFFICIENT_DATA",
+      "StateReason": "Insufficient Data: 1 datapoint was unknown.",
+      "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-08-13T16:51:14.781+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-08-13T16:50:00.000+0000\"}]}",
+      "StateUpdatedTimestamp": "2026-08-13T22:21:14.782000+05:30",
+      "MetricName": "Errors",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "amai-rag-agent"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "StateTransitionedTimestamp": "2026-08-13T22:21:14.782000+05:30"
+    },
+    {
+      "AlarmName": "amai-amai-rag-errors",
+      "AlarmArn": "arn:aws:cloudwatch:us-east-1:095192198510:alarm:amai-amai-rag-errors",
+      "AlarmDescription": "Trigger self-healing agent on errors for amai-rag",
+      "AlarmConfigurationUpdatedTimestamp": "2026-06-28T00:33:27.503000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:095192198510:amai-agent-notifications"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "INSUFFICIENT_DATA",
+      "StateReason": "Insufficient Data: 1 datapoint was unknown.",
+      "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-08-13T16:51:26.154+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-08-13T16:50:00.000+0000\"}]}",
+      "StateUpdatedTimestamp": "2026-08-13T22:21:26.155000+05:30",
+      "MetricName": "Errors",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "amai-rag"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "StateTransitionedTimestamp": "2026-08-13T22:21:26.155000+05:30"
+    },
+    {
+      "AlarmName": "amai-amai-sales-agent-errors",
+      "AlarmArn": "arn:aws:cloudwatch:us-east-1:095192198510:alarm:amai-amai-sales-agent-errors",
+      "AlarmDescription": "Trigger self-healing agent on errors for amai-sales-agent",
+      "AlarmConfigurationUpdatedTimestamp": "2026-06-28T00:33:48.959000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:095192198510:amai-agent-notifications"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "INSUFFICIENT_DATA",
+      "StateReason": "Insufficient Data: 1 datapoint was unknown.",
+      "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-11-15T14:42:40.057+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-11-15T14:41:00.000+0000\"}]}",
+      "StateUpdatedTimestamp": "2026-11-15T20:12:40.059000+05:30",
+      "MetricName": "Errors",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "amai-sales-agent"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "StateTransitionedTimestamp": "2026-11-15T20:12:40.059000+05:30"
+    },
+    {
+      "AlarmName": "amai-amai-self-healing-agent-errors",
+      "AlarmArn": "arn:aws:cloudwatch:us-east-1:095192198510:alarm:amai-amai-self-healing-agent-errors",
+      "AlarmDescription": "Trigger self-healing agent on errors for amai-self-healing-agent",
+      "AlarmConfigurationUpdatedTimestamp": "2026-06-28T00:33:54.314000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:095192198510:amai-agent-notifications"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "INSUFFICIENT_DATA",
+      "StateReason": "Insufficient Data: 1 datapoint was unknown.",
+      "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-07-12T14:19:33.162+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-07-12T14:18:00.000+0000\"}]}",
+      "StateUpdatedTimestamp": "2026-07-12T19:49:33.163000+05:30",
+      "MetricName": "Errors",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "amai-self-healing-agent"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "StateTransitionedTimestamp": "2026-07-12T19:49:33.163000+05:30"
+    },
+    {
+      "AlarmName": "amai-amai-test-function-errors",
+      "AlarmArn": "arn:aws:cloudwatch:us-east-1:095192198510:alarm:amai-amai-test-function-errors",
+      "AlarmDescription": "Trigger self-healing agent on errors for amai-test-function",
+      "AlarmConfigurationUpdatedTimestamp": "2026-06-28T00:33:38.335000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:095192198510:amai-agent-notifications"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "INSUFFICIENT_DATA",
+      "StateReason": "Unchecked: Initial alarm creation",
+      "StateUpdatedTimestamp": "2026-06-28T00:33:38.335000+05:30",
+      "MetricName": "Errors",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "amai-test-function"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "StateTransitionedTimestamp": "2026-06-28T00:33:38.335000+05:30"
+    },
+    {
+      "AlarmName": "amai-amai-test-simple-errors",
+      "AlarmArn": "arn:aws:cloudwatch:us-east-1:095192198510:alarm:amai-amai-test-simple-errors",
+      "AlarmDescription": "Trigger self-healing agent on errors for amai-test-simple",
+      "AlarmConfigurationUpdatedTimestamp": "2026-06-28T00:34:04.666000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:095192198510:amai-agent-notifications"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "INSUFFICIENT_DATA",
+      "StateReason": "Insufficient Data: 1 datapoint was unknown.",
+      "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-06-28T05:49:50.758+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-06-28T05:48:00.000+0000\"}]}",
+      "StateUpdatedTimestamp": "2026-06-28T11:19:50.760000+05:30",
+      "MetricName": "Errors",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "amai-test-simple"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "StateTransitionedTimestamp": "2026-06-28T11:19:50.760000+05:30"
+    },
+    {
+      "AlarmName": "amai-amai-whatsapp-agent-errors",
+      "AlarmArn": "arn:aws:cloudwatch:us-east-1:095192198510:alarm:amai-amai-whatsapp-agent-errors",
+      "AlarmDescription": "Trigger self-healing agent on errors for amai-whatsapp-agent",
+      "AlarmConfigurationUpdatedTimestamp": "2026-06-28T00:33:43.632000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:095192198510:amai-agent-notifications"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "INSUFFICIENT_DATA",
+      "StateReason": "Unchecked: Initial alarm creation",
+      "StateUpdatedTimestamp": "2026-06-28T00:33:43.632000+05:30",
+      "MetricName": "Errors",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "amai-whatsapp-agent"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "StateTransitionedTimestamp": "2026-06-28T00:33:43.632000+05:30"
+    },
+    {
+      "AlarmName": "amai-mcp-tools-errors",
+      "AlarmArn": "arn:aws:cloudwatch:us-east-1:095192198510:alarm:amai-mcp-tools-errors",
+      "AlarmDescription": "Trigger self-healing agent on errors",
+      "AlarmConfigurationUpdatedTimestamp": "2026-06-28T00:32:09.277000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:095192198510:amai-agent-notifications"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "INSUFFICIENT_DATA",
+      "StateReason": "Insufficient Data: 1 datapoint was unknown.",
+      "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-07-17T05:21:43.868+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-07-17T05:20:00.000+0000\"}]}",
+      "StateUpdatedTimestamp": "2026-07-17T10:51:43.870000+05:30",
+      "MetricName": "Errors",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "amai-mcp-tools"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "StateTransitionedTimestamp": "2026-07-17T10:51:43.870000+05:30"
+    }
+  ],
+  "CompositeAlarms": []
+}

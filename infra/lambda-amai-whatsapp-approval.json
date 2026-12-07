@@ -1,0 +1,55 @@
+{
+  "Configuration": {
+    "FunctionName": "amai-whatsapp-approval",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-whatsapp-approval",
+    "Runtime": "nodejs20.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 4453346,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 256,
+    "LastModified": "2026-07-24T23:38:50.000+0000",
+    "CodeSha256": "JPqPKGG0G+BZ4Tii9/CuGIKXjWw+RQfWRG0OGfaFmlA=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "CONTENT_TABLE": "amai-social-content",
+        "WRITER_FUNCTION": "amai-social-writer",
+        "POSTER_FUNCTION": "amai-social-poster",
+        "WHATSAPP_VERIFY_TOKEN": "<REDACTED_IN_GIT>",
+        "WHATSAPP_PHONE_NUMBER_ID": "1196669890202084",
+        "MEMORY_TABLE": "amai-memory",
+        "WHATSAPP_ACCESS_TOKEN": "<REDACTED_IN_GIT>"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "0a1d956d-01b2-4461-bce0-2bcc039c1e4c",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:18671876e7cc385452255180c58ca50cf8763398a4248ae92ed14410d196b942"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-whatsapp-approval"
+    }
+  },
+  "Code": {
+    "RepositoryType": "S3",
+    "Location": "<REDACTED_PRESIGNED_URL>"
+  }
+}

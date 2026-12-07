@@ -1,0 +1,49 @@
+{
+  "Configuration": {
+    "FunctionName": "amai-competitor-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-competitor-agent",
+    "Runtime": "nodejs24.x",
+    "Role": "arn:aws:iam::095192198510:role/service-role/amai-competitor-agent-role-sj1nrbm4",
+    "Handler": "index.handler",
+    "CodeSize": 15799,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 256,
+    "LastModified": "2026-07-20T01:39:45.000+0000",
+    "CodeSha256": "k/AVOaw+GLY+GXEdj5kcLGvu+/spTV2Xvt1xA45ZMsw=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "SERPER_API_KEY": "<REDACTED_IN_GIT>"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "3a62e37b-2cf3-46d4-930c-e00e93a9a6f4",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:e2a10cf4a19b479b41df57bd581034ae0e89a78d399639a11cf95e6e63c9b669"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-competitor-agent"
+    }
+  },
+  "Code": {
+    "RepositoryType": "S3",
+    "Location": "<REDACTED_PRESIGNED_URL>"
+  }
+}

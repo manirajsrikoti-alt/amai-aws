@@ -1,0 +1,46 @@
+{
+  "Table": {
+    "AttributeDefinitions": [
+      {
+        "AttributeName": "function_name",
+        "AttributeType": "S"
+      },
+      {
+        "AttributeName": "timestamp",
+        "AttributeType": "S"
+      }
+    ],
+    "TableName": "amai-agent-history",
+    "KeySchema": [
+      {
+        "AttributeName": "function_name",
+        "KeyType": "HASH"
+      },
+      {
+        "AttributeName": "timestamp",
+        "KeyType": "RANGE"
+      }
+    ],
+    "TableStatus": "ACTIVE",
+    "CreationDateTime": "2026-06-27T11:28:16.487000+05:30",
+    "ProvisionedThroughput": {
+      "NumberOfDecreasesToday": 0,
+      "ReadCapacityUnits": 0,
+      "WriteCapacityUnits": 0
+    },
+    "TableSizeBytes": 30904,
+    "ItemCount": 28,
+    "TableArn": "arn:aws:dynamodb:us-east-1:095192198510:table/amai-agent-history",
+    "TableId": "30b27287-949d-4970-aca6-2811e188f7ab",
+    "BillingModeSummary": {
+      "BillingMode": "PAY_PER_REQUEST",
+      "LastUpdateToPayPerRequestDateTime": "2026-06-27T11:28:16.487000+05:30"
+    },
+    "DeletionProtectionEnabled": false,
+    "WarmThroughput": {
+      "ReadUnitsPerSecond": 12000,
+      "WriteUnitsPerSecond": 4000,
+      "Status": "ACTIVE"
+    }
+  }
+}

@@ -1,0 +1,1110 @@
+{
+  "Items": [
+    {
+      "business_name": {
+        "S": "Test"
+      },
+      "updated_at": {
+        "S": "2026-06-10T18:28:01.226942"
+      },
+      "step": {
+        "N": "1"
+      },
+      "phone": {
+        "S": "session_6ecc6973"
+      }
+    },
+    {
+      "business_name": {
+        "S": "world tour"
+      },
+      "updated_at": {
+        "S": "2026-06-12T05:27:55.970818"
+      },
+      "step": {
+        "N": "11"
+      },
+      "phone": {
+        "S": "session_3891ff79"
+      },
+      "products": {
+        "S": "hook up"
+      },
+      "city": {
+        "S": "Warangal;"
+      },
+      "instagram": {
+        "S": "no"
+      },
+      "website": {
+        "S": "no"
+      },
+      "facebook": {
+        "S": "no"
+      },
+      "customers_find": {
+        "S": "offline"
+      },
+      "competitors": {
+        "S": "no"
+      },
+      "usp": {
+        "S": "we run in a house"
+      },
+      "budget": {
+        "S": "70k"
+      },
+      "goal": {
+        "S": "profit"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/world_tour_20260612_052755.html"
+      },
+      "pdf_generated": {
+        "BOOL": true
+      }
+    },
+    {
+      "updated_at": {
+        "S": "2026-06-13T22:05:20.435445"
+      },
+      "phone": {
+        "S": "session_eab48e8a"
+      },
+      "created_at": {
+        "S": "2026-06-13T22:04:08.811763"
+      },
+      "business_name": {
+        "S": "organicchilli powder"
+      },
+      "products": {
+        "S": "organicchilli powder"
+      },
+      "city": {
+        "S": "warangal"
+      },
+      "budget": {
+        "S": "50k"
+      },
+      "goal": {
+        "S": "increase customer base"
+      },
+      "pdf_generated_at": {
+        "S": "2026-06-13T22:06:02.344943"
+      },
+      "pdf_url": {
+        "NULL": true
+      }
+    },
+    {
+      "business_name": {
+        "S": "hakka"
+      },
+      "updated_at": {
+        "S": "2026-06-16T13:53:18.166319"
+      },
+      "step": {
+        "N": "1"
+      },
+      "created_at": {
+        "S": "2026-06-16T13:51:14.565081"
+      },
+      "phone": {
+        "S": "session_1c52f6e7"
+      },
+      "city": {
+        "S": "Warangal"
+      },
+      "products": {
+        "S": "chineese noodles"
+      },
+      "budget": {
+        "S": "50k"
+      },
+      "goal": {
+        "S": "progit"
+      },
+      "pdf_generated_at": {
+        "S": "2026-06-16T13:53:30.487349"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/hakka_20260616_135330.html"
+      }
+    },
+    {
+      "business_name": {
+        "S": "My business is Moon Light Restaurant"
+      },
+      "updated_at": {
+        "S": "2026-06-13T17:34:38.494053"
+      },
+      "step": {
+        "N": "3"
+      },
+      "phone": {
+        "S": "919876543210"
+      },
+      "products": {
+        "S": "Pizzas, burgers, Indian food"
+      },
+      "city": {
+        "S": "My business is Moon Light Restaurant"
+      }
+    },
+    {
+      "business_name": {
+        "S": "hook up"
+      },
+      "updated_at": {
+        "S": "2026-06-11T16:55:43.249308"
+      },
+      "step": {
+        "N": "1"
+      },
+      "phone": {
+        "S": "session_b82e353d"
+      }
+    },
+    {
+      "business_name": {
+        "S": "Mouni Crochet"
+      },
+      "updated_at": {
+        "S": "2026-06-16T18:27:15.361973"
+      },
+      "step": {
+        "N": "1"
+      },
+      "created_at": {
+        "S": "2026-06-16T18:27:15.361953"
+      },
+      "phone": {
+        "S": "session_1a240cec"
+      }
+    },
+    {
+      "business_name": {
+        "S": "my business name is drizzlecafe"
+      },
+      "updated_at": {
+        "S": "2026-06-15T08:01:27.342609"
+      },
+      "step": {
+        "N": "1"
+      },
+      "created_at": {
+        "S": "2026-06-15T07:59:52.450867"
+      },
+      "phone": {
+        "S": "session_76c44828"
+      },
+      "products": {
+        "S": "coffee, various french pastries"
+      },
+      "city": {
+        "S": "Hyderabad"
+      },
+      "budget": {
+        "S": "2000000"
+      },
+      "goal": {
+        "S": "increase customer base"
+      },
+      "pdf_generated_at": {
+        "S": "2026-06-15T08:01:38.390226"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/my_business_name_is_drizzlecafe_20260615_080138.html"
+      }
+    },
+    {
+      "business_name": {
+        "S": "coastal corn"
+      },
+      "updated_at": {
+        "S": "2026-06-13T20:21:35.558345"
+      },
+      "step": {
+        "N": "11"
+      },
+      "phone": {
+        "S": "session_63854d96"
+      },
+      "products": {
+        "S": "we offer corn we sell corns"
+      },
+      "city": {
+        "S": "warangal"
+      },
+      "instagram": {
+        "S": "no"
+      },
+      "website": {
+        "S": "no"
+      },
+      "facebook": {
+        "S": "no"
+      },
+      "customers_find": {
+        "S": "offline"
+      },
+      "competitors": {
+        "S": "no"
+      },
+      "usp": {
+        "S": "we make fresh and hot corn"
+      },
+      "budget": {
+        "S": "50k"
+      },
+      "goal": {
+        "S": "konative"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/coastal_corn_20260613_202135.html"
+      },
+      "pdf_generated": {
+        "BOOL": true
+      }
+    },
+    {
+      "business_name": {
+        "S": "Mouni Crochet"
+      },
+      "updated_at": {
+        "S": "2026-06-13T16:56:39.811680"
+      },
+      "step": {
+        "N": "1"
+      },
+      "phone": {
+        "S": "session_fcda2fdf"
+      }
+    },
+    {
+      "business_name": {
+        "S": "cold drink"
+      },
+      "updated_at": {
+        "S": "2026-06-13T20:59:36.498072"
+      },
+      "step": {
+        "N": "1"
+      },
+      "phone": {
+        "S": "session_65ba60e6"
+      },
+      "products": {
+        "S": "we sell cool drinks"
+      }
+    },
+    {
+      "business_name": {
+        "S": "Light house"
+      },
+      "updated_at": {
+        "S": "2026-06-13T20:56:34.305581"
+      },
+      "step": {
+        "N": "11"
+      },
+      "phone": {
+        "S": "session_2f38e177"
+      },
+      "products": {
+        "S": "We offer electronic gadgets we sell them"
+      },
+      "city": {
+        "S": "Warangal"
+      },
+      "instagram": {
+        "S": "yes"
+      },
+      "website": {
+        "S": "no"
+      },
+      "facebook": {
+        "S": "no"
+      },
+      "customers_find": {
+        "S": "though offline"
+      },
+      "competitors": {
+        "S": "no"
+      },
+      "usp": {
+        "S": "we have our own factory"
+      },
+      "budget": {
+        "S": "50000"
+      },
+      "goal": {
+        "S": "kill candy"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/Light_house_20260613_205634.html"
+      },
+      "pdf_generated": {
+        "BOOL": true
+      }
+    },
+    {
+      "business_name": {
+        "S": "Mouni Crochet"
+      },
+      "updated_at": {
+        "S": "2026-06-13T22:03:50.445174"
+      },
+      "created_at": {
+        "S": "2026-06-13T22:03:50.445193"
+      },
+      "phone": {
+        "S": "session_76d20bf8"
+      },
+      "products": {
+        "S": "crochet"
+      }
+    },
+    {
+      "business_name": {
+        "S": "flower rise"
+      },
+      "updated_at": {
+        "S": "2026-06-16T20:29:30.366014"
+      },
+      "step": {
+        "N": "1"
+      },
+      "created_at": {
+        "S": "2026-06-16T20:28:34.563773"
+      },
+      "phone": {
+        "S": "session_1bf8d4ba"
+      },
+      "products": {
+        "L": [
+          {
+            "S": "bouquets"
+          }
+        ]
+      }
+    },
+    {
+      "business_name": {
+        "S": "Mango"
+      },
+      "updated_at": {
+        "S": "2026-06-15T18:52:05.889847"
+      },
+      "step": {
+        "N": "1"
+      },
+      "created_at": {
+        "S": "2026-06-15T18:51:03.430276"
+      },
+      "phone": {
+        "S": "session_7767cbfe"
+      },
+      "products": {
+        "S": "mango desserts"
+      },
+      "city": {
+        "S": "Warangal"
+      },
+      "budget": {
+        "S": "50k"
+      },
+      "goal": {
+        "S": "profit"
+      },
+      "pdf_generated_at": {
+        "S": "2026-06-15T18:53:21.367672"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/Mango_20260615_185321.html"
+      }
+    },
+    {
+      "updated_at": {
+        "S": "2026-06-11T16:53:59.579258"
+      },
+      "phone": {
+        "S": "session_13f1be13"
+      },
+      "created_at": {
+        "S": "2026-06-11T16:53:18.878660"
+      }
+    },
+    {
+      "business_name": {
+        "S": "kaboom"
+      },
+      "updated_at": {
+        "S": "2026-06-16T18:28:31.194304"
+      },
+      "step": {
+        "N": "1"
+      },
+      "created_at": {
+        "S": "2026-06-16T18:27:50.840443"
+      },
+      "phone": {
+        "S": "session_ac73b7b5"
+      },
+      "products": {
+        "S": "beers"
+      },
+      "city": {
+        "S": "Warangal"
+      },
+      "budget": {
+        "S": "50k"
+      },
+      "goal": {
+        "S": "increase sales"
+      },
+      "pdf_generated_at": {
+        "S": "2026-06-16T18:28:51.592091"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/kaboom_20260616_182851.html"
+      }
+    },
+    {
+      "business_name": {
+        "S": "Mouni Crochet"
+      },
+      "updated_at": {
+        "S": "2026-06-11T16:54:40.138894"
+      },
+      "step": {
+        "N": "1"
+      },
+      "phone": {
+        "S": "session_b132b5e5"
+      }
+    },
+    {
+      "business_name": {
+        "S": "jelabi"
+      },
+      "updated_at": {
+        "S": "2026-06-16T18:36:52.023418"
+      },
+      "step": {
+        "N": "1"
+      },
+      "created_at": {
+        "S": "2026-06-16T18:35:50.563616"
+      },
+      "phone": {
+        "S": "session_82acb43e"
+      },
+      "products": {
+        "S": "all indian types of sweets"
+      },
+      "city": {
+        "S": "Warangal"
+      },
+      "budget": {
+        "S": "50k"
+      },
+      "goal": {
+        "S": "profit"
+      },
+      "pdf_generated_at": {
+        "S": "2026-06-16T18:37:04.209164"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/jelabi_20260616_183704.html"
+      }
+    },
+    {
+      "business_name": {
+        "S": "manimango"
+      },
+      "updated_at": {
+        "S": "2026-06-15T18:44:10.188961"
+      },
+      "step": {
+        "N": "1"
+      },
+      "created_at": {
+        "S": "2026-06-15T18:42:59.628732"
+      },
+      "phone": {
+        "S": "session_415e4eca"
+      },
+      "products": {
+        "S": "mangos"
+      },
+      "city": {
+        "S": "Warangal"
+      },
+      "budget": {
+        "S": "50k"
+      },
+      "goal": {
+        "S": "profit"
+      },
+      "pdf_generated_at": {
+        "S": "2026-06-15T18:44:23.721147"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/manimango_20260615_184423.html"
+      }
+    },
+    {
+      "updated_at": {
+        "S": "2026-06-16T20:30:52.464049"
+      },
+      "phone": {
+        "S": "9182399929"
+      },
+      "city": {
+        "S": "Warangal"
+      },
+      "business_name": {
+        "S": "flower rise"
+      },
+      "products": {
+        "L": [
+          {
+            "S": "bouquets"
+          }
+        ]
+      },
+      "step": {
+        "N": "1"
+      },
+      "created_at": {
+        "S": "2026-06-16T20:28:34.563773"
+      },
+      "budget": {
+        "S": "50k"
+      },
+      "goal": {
+        "S": "profit"
+      },
+      "pdf_generated_at": {
+        "S": "2026-06-16T20:31:00.498611"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/flower_rise_20260616_203100.html"
+      }
+    },
+    {
+      "business_name": {
+        "S": "Mouni Crochet"
+      },
+      "updated_at": {
+        "S": "2026-06-16T18:35:07.341455"
+      },
+      "step": {
+        "N": "1"
+      },
+      "created_at": {
+        "S": "2026-06-16T18:35:07.341436"
+      },
+      "phone": {
+        "S": "session_1ae94cc0"
+      }
+    },
+    {
+      "business_name": {
+        "S": "kounten"
+      },
+      "updated_at": {
+        "S": "2026-06-13T20:02:07.263341"
+      },
+      "step": {
+        "N": "11"
+      },
+      "phone": {
+        "S": "+919182399929"
+      },
+      "products": {
+        "S": "its a resturant"
+      },
+      "city": {
+        "S": "warangal"
+      },
+      "instagram": {
+        "S": "no"
+      },
+      "website": {
+        "S": "no"
+      },
+      "facebook": {
+        "S": "no"
+      },
+      "customers_find": {
+        "S": "oflline stores"
+      },
+      "competitors": {
+        "S": "no"
+      },
+      "usp": {
+        "S": "we make all kind of cuisine"
+      },
+      "budget": {
+        "S": "50000"
+      },
+      "goal": {
+        "S": "."
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/kounten_20260613_200207.html"
+      },
+      "pdf_generated": {
+        "BOOL": true
+      }
+    },
+    {
+      "updated_at": {
+        "S": "2026-06-14T07:09:03.799007"
+      },
+      "phone": {
+        "S": "session_de153716"
+      },
+      "created_at": {
+        "S": "2026-06-14T07:06:55.123859"
+      },
+      "business_name": {
+        "S": "reasturant"
+      },
+      "city": {
+        "S": "Warangal"
+      },
+      "products": {
+        "S": "multiple cuisines"
+      },
+      "budget": {
+        "S": "50k"
+      },
+      "goal": {
+        "S": "increase profit, popularity, and fame"
+      },
+      "pdf_generated_at": {
+        "S": "2026-06-14T07:09:14.888077"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/reasturant_20260614_070914.html"
+      }
+    },
+    {
+      "business_name": {
+        "S": "marma soda"
+      },
+      "updated_at": {
+        "S": "2026-06-14T07:05:42.321519"
+      },
+      "created_at": {
+        "S": "2026-06-14T07:04:08.935680"
+      },
+      "phone": {
+        "S": "session_c027b298"
+      },
+      "products": {
+        "S": "soda"
+      },
+      "city": {
+        "S": "Warangal"
+      },
+      "budget": {
+        "S": "50k"
+      },
+      "goal": {
+        "S": "increase customer base"
+      },
+      "pdf_generated_at": {
+        "S": "2026-06-14T07:06:02.817295"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/marma_soda_20260614_070602.html"
+      }
+    },
+    {
+      "business_name": {
+        "S": "komative"
+      },
+      "updated_at": {
+        "S": "2026-06-13T20:57:13.723228"
+      },
+      "step": {
+        "N": "11"
+      },
+      "phone": {
+        "S": "session_535f181d"
+      },
+      "products": {
+        "S": "we offer food we run restuarant"
+      },
+      "city": {
+        "S": "warangal"
+      },
+      "instagram": {
+        "S": "no"
+      },
+      "website": {
+        "S": "no"
+      },
+      "facebook": {
+        "S": "no"
+      },
+      "customers_find": {
+        "S": "offline"
+      },
+      "competitors": {
+        "S": "no"
+      },
+      "usp": {
+        "S": "we make fresh food and hot"
+      },
+      "budget": {
+        "S": "50000"
+      },
+      "goal": {
+        "S": "kill candy"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/komative_20260613_205713.html"
+      },
+      "pdf_generated": {
+        "BOOL": true
+      }
+    },
+    {
+      "business_name": {
+        "S": "Mouni Crochet"
+      },
+      "updated_at": {
+        "S": "2026-06-13T20:41:34.927946"
+      },
+      "step": {
+        "N": "1"
+      },
+      "phone": {
+        "S": "session_3fced3f7"
+      }
+    },
+    {
+      "business_name": {
+        "S": "Mindspice"
+      },
+      "updated_at": {
+        "S": "2026-06-10T18:36:46.985673"
+      },
+      "step": {
+        "N": "11"
+      },
+      "phone": {
+        "S": "session_442a0bb4"
+      },
+      "products": {
+        "S": "Spa services and massages"
+      },
+      "city": {
+        "S": "Hyderabad"
+      },
+      "instagram": {
+        "S": "No"
+      },
+      "website": {
+        "S": "No"
+      },
+      "facebook": {
+        "S": "No"
+      },
+      "customers_find": {
+        "S": "Walkin customers"
+      },
+      "competitors": {
+        "S": "Spaville, and spa centers"
+      },
+      "usp": {
+        "S": "Wide range of techniques and peaceful experience"
+      },
+      "budget": {
+        "S": "20000"
+      },
+      "goal": {
+        "S": "Grow more audience"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/Mindspice_20260610_183646.html"
+      },
+      "pdf_generated": {
+        "BOOL": true
+      }
+    },
+    {
+      "business_name": {
+        "S": "Hello"
+      },
+      "updated_at": {
+        "S": "2026-06-14T10:43:36.750782"
+      },
+      "step": {
+        "N": "1"
+      },
+      "created_at": {
+        "S": "2026-06-14T10:43:36.750765"
+      },
+      "phone": {
+        "S": "test123"
+      }
+    },
+    {
+      "business_name": {
+        "S": "kill candy"
+      },
+      "updated_at": {
+        "S": "2026-06-13T20:58:59.735254"
+      },
+      "step": {
+        "N": "1"
+      },
+      "phone": {
+        "S": "session_cba2c3f1"
+      },
+      "products": {
+        "S": "kill dog"
+      }
+    },
+    {
+      "updated_at": {
+        "S": "2026-06-13T21:10:42.678838"
+      },
+      "created_at": {
+        "S": "2026-06-13T21:08:43.311478"
+      },
+      "phone": {
+        "S": "session_b8170a04"
+      },
+      "products": {
+        "S": "egg bajji"
+      },
+      "business_name": {
+        "S": "stall"
+      },
+      "goal": {
+        "S": "sell only egg bajji"
+      },
+      "city": {
+        "S": "Warangal"
+      },
+      "budget": {
+        "S": "50k"
+      },
+      "pdf_generated_at": {
+        "S": "2026-06-13T21:11:58.858062"
+      },
+      "pdf_url": {
+        "NULL": true
+      }
+    },
+    {
+      "business_name": {
+        "S": "Boombum"
+      },
+      "updated_at": {
+        "S": "2026-06-16T20:48:44.113569"
+      },
+      "step": {
+        "N": "1"
+      },
+      "created_at": {
+        "S": "2026-06-16T20:47:40.098155"
+      },
+      "phone": {
+        "S": "session_14dcc247"
+      },
+      "products": {
+        "L": [
+          {
+            "S": "bum creams"
+          }
+        ]
+      },
+      "budget": {
+        "S": "50k"
+      },
+      "city": {
+        "S": "Warangal"
+      },
+      "goal": {
+        "S": "Profit"
+      },
+      "pdf_generated_at": {
+        "S": "2026-06-16T20:49:01.945983"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/Boombum_20260616_204901.html"
+      }
+    },
+    {
+      "business_name": {
+        "S": "Hi"
+      },
+      "updated_at": {
+        "S": "2026-06-11T03:17:30.635102"
+      },
+      "step": {
+        "N": "11"
+      },
+      "phone": {
+        "S": "session_04c80ee7"
+      },
+      "products": {
+        "S": "Moun2uzhgsgsuhsj"
+      },
+      "city": {
+        "S": "Nsisvhdidodkdm"
+      },
+      "instagram": {
+        "S": "Yes"
+      },
+      "website": {
+        "S": "No"
+      },
+      "facebook": {
+        "S": "No"
+      },
+      "customers_find": {
+        "S": "Online"
+      },
+      "competitors": {
+        "S": "Small Business"
+      },
+      "usp": {
+        "S": "Mounika crochet"
+      },
+      "budget": {
+        "S": "50k"
+      },
+      "goal": {
+        "S": "Expand business"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/Hi_20260611_031730.html"
+      },
+      "pdf_generated": {
+        "BOOL": true
+      }
+    },
+    {
+      "updated_at": {
+        "S": "2026-06-11T16:46:41.884741"
+      },
+      "phone": {
+        "S": "session_118bbea1"
+      },
+      "created_at": {
+        "S": "2026-06-11T16:46:41.884760"
+      }
+    },
+    {
+      "business_name": {
+        "S": "Hi"
+      },
+      "updated_at": {
+        "S": "2026-06-10T18:35:44.390256"
+      },
+      "step": {
+        "N": "11"
+      },
+      "phone": {
+        "S": "session_5cd73e04"
+      },
+      "products": {
+        "S": "Bakery"
+      },
+      "city": {
+        "S": "Hyderabad"
+      },
+      "instagram": {
+        "S": "No"
+      },
+      "website": {
+        "S": "No"
+      },
+      "facebook": {
+        "S": "No"
+      },
+      "customers_find": {
+        "S": "Physical location peopy"
+      },
+      "competitors": {
+        "S": "No"
+      },
+      "usp": {
+        "S": "We make fresh and hot bakery items"
+      },
+      "budget": {
+        "S": "10000"
+      },
+      "goal": {
+        "S": "Profit,fame"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/Hi_20260610_183544.html"
+      },
+      "pdf_generated": {
+        "BOOL": true
+      }
+    },
+    {
+      "business_name": {
+        "S": "Mouni Crochet"
+      },
+      "updated_at": {
+        "S": "2026-06-16T20:28:02.663762"
+      },
+      "step": {
+        "N": "1"
+      },
+      "created_at": {
+        "S": "2026-06-16T20:28:02.663743"
+      },
+      "phone": {
+        "S": "session_62d3e7f3"
+      }
+    },
+    {
+      "updated_at": {
+        "S": "2026-06-14T06:39:31.585648"
+      },
+      "phone": {
+        "S": "session_52482646"
+      },
+      "created_at": {
+        "S": "2026-06-14T06:36:59.552684"
+      },
+      "business_name": {
+        "S": "buffet restuarant"
+      },
+      "products": {
+        "S": "buffet"
+      },
+      "budget": {
+        "S": "700"
+      },
+      "goal": {
+        "S": "unlimited"
+      },
+      "city": {
+        "S": "Warangal"
+      },
+      "pdf_generated_at": {
+        "S": "2026-06-14T06:39:55.014275"
+      },
+      "pdf_url": {
+        "S": "https://amai-pdfs-maniraj.s3.amazonaws.com/strategies/buffet_restuarant_20260614_063954.html"
+      }
+    }
+  ],
+  "Count": 37,
+  "ScannedCount": 37,
+  "ConsumedCapacity": null
+}

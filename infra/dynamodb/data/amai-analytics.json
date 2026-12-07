@@ -1,0 +1,147 @@
+{
+  "Items": [
+    {
+      "ttl": {
+        "N": "1792805840"
+      },
+      "report_type": {
+        "S": "comprehensive"
+      },
+      "period_days": {
+        "N": "30"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "report": {
+        "S": "{\"executive_summary\":\"Ice Magic has not yet generated any engagement or reach over the 30-day period analyzed. This report highlights the need for strategic adjustments to improve content quality, posting times, and overall visibility to achieve the business goals of increased customers and brand visibility.\",\"key_metrics\":{\"total_posts\":5,\"total_engagement\":0,\"avg_engagement_per_post\":0,\"engagement_rate\":0,\"total_reach\":0,\"avg_reach_per_post\":0,\"follower_growth_estimate\":0,\"content_velocity\":\"posts per week\"},\"performance_analysis\":{\"top_performing_content\":[{\"theme\":\"\",\"format\":\"\",\"engagement\":0,\"reach\":0,\"why_it_worked\":\"\"}],\"underperforming_content\":[{\"theme\":\"General\",\"format\":\"static\",\"engagement\":0,\"reach\":0,\"likely_cause\":\"Lack of engagement metrics\"}],\"best_posting_times\":[{\"day\":\"\",\"hour\":\"\",\"avg_engagement\":0}],\"optimal_content_mix\":{\"reels\":0,\"carousel\":0,\"static\":0,\"stories\":0},\"hashtag_effectiveness\":[{\"hashtag\":\"\",\"avg_engagement\":0,\"posts_used\":0}]},\"audience_insights\":{\"most_active_times\":[],\"preferred_content_types\":[],\"engagement_patterns\":\"\",\"growth_indicators\":[]},\"competitive_position\":{\"market_position\":\"niche\",\"gaps_vs_competitors\":[],\"opportunities\":[]},\"content_quality\":{\"avg_critic_score\":0,\"pass_rate\":0,\"common_issues\":[],\"improvement_potential\":\"Needs more engaging content and interactive elements\"},\"trends\":{\"engagement_trend\":\"stable\",\"reach_trend\":\"stable\",\"posting_consistency\":\"high\",\"emerging_patterns\":[]},\"recommendations\":[{\"priority\":\"high\",\"category\":\"content\",\"action\":\"Create more engaging and interactive posts to boost engagement.\",\"expected_impact\":\"Increase engagement by 20% in the next month\",\"effort\":\"medium\",\"timeline\":\"this_month\"},{\"priority\":\"medium\",\"category\":\"timing\",\"action\":\"Analyze audience activity patterns to determine optimal posting times.\",\"expected_impact\":\"Improve reach by identifying peak engagement times\",\"effort\":\"medium\",\"timeline\":\"this_month\"},{\"priority\":\"low\",\"category\":\"hashtags\",\"action\":\"Research and implement relevant trending hashtags.\",\"expected_impact\":\"Increase reach by 10% in the next month\",\"effort\":\"low\",\"timeline\":\"this_week\"}],\"kpis_to_track\":[\"engagement rate\",\"reach\",\"follower growth\"],\"next_review_date\":\"2026-08-26\",\"report_type\":\"comprehensive\",\"lookback_days\":30}"
+      },
+      "timestamp": {
+        "S": "2026-07-26T01:37:20.845Z"
+      }
+    },
+    {
+      "ttl": {
+        "N": "1792817003"
+      },
+      "report_type": {
+        "S": "comprehensive"
+      },
+      "period_days": {
+        "N": "30"
+      },
+      "report": {
+        "S": "{\"executive_summary\":\"Ice Magic has posted 5 pieces of content over the last 30 days, achieving moderate engagement and reach. The primary focus should be on optimizing content types and posting times to enhance engagement and reach.\",\"key_metrics\":{\"total_posts\":5,\"total_engagement\":235,\"avg_engagement_per_post\":47,\"engagement_rate\":0.095,\"total_reach\":6400,\"avg_reach_per_post\":1280,\"follower_growth_estimate\":0,\"content_velocity\":\"1 post per day\"},\"performance_analysis\":{\"top_performing_content\":[{\"theme\":\"Customer Story\",\"format\":\"reels\",\"engagement\":60,\"reach\":1800,\"why_it_worked\":\"Positive customer testimonials tend to resonate well with audiences.\"}],\"underperforming_content\":[{\"theme\":\"Behind the Scenes\",\"format\":\"reels\",\"engagement\":35,\"reach\":900,\"likely_cause\":\"Behind-the-scenes content may not be as engaging as product highlights or customer stories.\"}],\"best_posting_times\":[{\"day\":\"any\",\"hour\":\"13:00\",\"avg_engagement\":50}],\"optimal_content_mix\":{\"reels\":2,\"carousel\":1,\"static\":2,\"stories\":0},\"hashtag_effectiveness\":[{\"hashtag\":\"#icecream\",\"avg_engagement\":45,\"posts_used\":5}]},\"audience_insights\":{\"most_active_times\":[\"13:00\",\"18:00\"],\"preferred_content_types\":[\"Customer Stories\",\"Product Spotlights\"],\"engagement_patterns\":\"Engagement peaks during the afternoon.\",\"growth_indicators\":[]},\"competitive_position\":{\"market_position\":\"niche\",\"gaps_vs_competitors\":[\"Lack of competitor data\"],\"opportunities\":[\"Increase brand visibility through targeted campaigns\"]},\"content_quality\":{\"avg_critic_score\":0,\"pass_rate\":0,\"common_issues\":[],\"improvement_potential\":\"Focus on enhancing the storytelling aspect of customer stories.\"},\"trends\":{\"engagement_trend\":\"stable\",\"reach_trend\":\"stable\",\"posting_consistency\":\"high\",\"emerging_patterns\":[\"Customer stories and product highlights are effective\"]},\"recommendations\":[{\"priority\":\"high\",\"category\":\"content\",\"action\":\"Increase the frequency of customer stories and product highlights.\",\"expected_impact\":\"Increase engagement by 15% in the next month\",\"effort\":\"medium\",\"timeline\":\"this month\"},{\"priority\":\"medium\",\"category\":\"timing\",\"action\":\"Experiment with posting times during peak engagement hours.\",\"expected_impact\":\"Improve reach by 10% in the next month\",\"effort\":\"medium\",\"timeline\":\"this month\"}],\"kpis_to_track\":[\"engagement rate\",\"reach\",\"follower growth\"],\"next_review_date\":\"2026-08-26\",\"report_type\":\"comprehensive\",\"lookback_days\":30}"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "timestamp": {
+        "S": "2026-07-26T04:43:23.357Z"
+      }
+    },
+    {
+      "ttl": {
+        "N": "1792817807"
+      },
+      "report_type": {
+        "S": "comprehensive"
+      },
+      "period_days": {
+        "N": "30"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "report": {
+        "S": "{\"executive_summary\":\"Ice Magic has posted 5 content pieces over the past 30 days, showing moderate engagement and reach. The primary focus has been on customer stories, product spotlights, and educational tips, with a notable engagement rate. The business has opportunities to optimize posting times and content mix for better performance.\",\"key_metrics\":{\"total_posts\":5,\"total_engagement\":230,\"avg_engagement_per_post\":46,\"engagement_rate\":0.092,\"total_reach\":6400,\"avg_reach_per_post\":1280,\"follower_growth_estimate\":0,\"content_velocity\":\"1 post per day\"},\"performance_analysis\":{\"top_performing_content\":[{\"theme\":\"Customer Story\",\"format\":\"reels\",\"engagement\":60,\"reach\":1800,\"why_it_worked\":\"Highly engaging and relatable content\"}],\"underperforming_content\":[{\"theme\":\"Behind the Scenes\",\"format\":\"reels\",\"engagement\":35,\"reach\":900,\"likely_cause\":\"Less engaging behind-the-scenes content\"}],\"best_posting_times\":[{\"day\":\"Any day\",\"hour\":\"13:00\",\"avg_engagement\":45}],\"optimal_content_mix\":{\"reels\":2,\"carousel\":1,\"static\":2,\"stories\":0},\"hashtag_effectiveness\":[{\"hashtag\":\"#customer\",\"avg_engagement\":52.5,\"posts_used\":2}]},\"audience_insights\":{\"most_active_times\":[\"13:00\",\"18:00\"],\"preferred_content_types\":[\"Customer Stories\",\"Product Spotlights\"],\"engagement_patterns\":\"Higher engagement during afternoon hours\",\"growth_indicators\":[]},\"competitive_position\":{\"market_position\":\"niche\",\"gaps_vs_competitors\":[],\"opportunities\":[\"Increase brand visibility through targeted campaigns\"]},\"content_quality\":{\"avg_critic_score\":0,\"pass_rate\":100,\"common_issues\":[],\"improvement_potential\":\"Explore more interactive content formats\"},\"trends\":{\"engagement_trend\":\"stable\",\"reach_trend\":\"stable\",\"posting_consistency\":\"high\",\"emerging_patterns\":[\"Customer stories are highly engaging\"]},\"recommendations\":[{\"priority\":\"high\",\"category\":\"timing\",\"action\":\"Optimize posting times to peak engagement hours (13:00 and 18:00)\",\"expected_impact\":\"Increase engagement by 15%\",\"effort\":\"medium\",\"timeline\":\"this_week\"},{\"priority\":\"medium\",\"category\":\"content\",\"action\":\"Increase reels content to 3 per day\",\"expected_impact\":\"Boost reach by 20%\",\"effort\":\"medium\",\"timeline\":\"this_month\"},{\"priority\":\"low\",\"category\":\"hashtags\",\"action\":\"Test additional hashtags for better reach\",\"expected_impact\":\"Improve reach by 10%\",\"effort\":\"low\",\"timeline\":\"immediate\"}],\"kpis_to_track\":[\"engagement rate\",\"reach\",\"follower growth\"],\"next_review_date\":\"2026-08-26\",\"report_type\":\"comprehensive\",\"lookback_days\":30}"
+      },
+      "timestamp": {
+        "S": "2026-07-26T04:56:47.704Z"
+      }
+    },
+    {
+      "ttl": {
+        "N": "1792880852"
+      },
+      "report_type": {
+        "S": "comprehensive"
+      },
+      "period_days": {
+        "N": "30"
+      },
+      "report": {
+        "S": "{\"executive_summary\":\"Ice Magic has posted 5 pieces of content over the last 30 days, achieving a total engagement of 230 and a reach of 6400. The brand is focusing on increasing customer base and visibility, with the goal of leveraging social media to achieve these objectives.\",\"key_metrics\":{\"total_posts\":5,\"total_engagement\":230,\"avg_engagement_per_post\":46,\"engagement_rate\":3.67,\"total_reach\":6400,\"avg_reach_per_post\":1280,\"follower_growth_estimate\":0,\"content_velocity\":\"1 post per week\"},\"performance_analysis\":{\"top_performing_content\":[{\"theme\":\"Customer Story\",\"format\":\"reels\",\"engagement\":60,\"reach\":1800,\"why_it_worked\":\"Positive customer testimonials tend to resonate well with audiences.\"}],\"underperforming_content\":[{\"theme\":\"Behind the Scenes\",\"format\":\"reels\",\"engagement\":35,\"reach\":900,\"likely_cause\":\"Behind the scenes content may not be as engaging as customer stories or product highlights.\"}],\"best_posting_times\":[{\"day\":\"Saturday\",\"hour\":\"15:00\",\"avg_engagement\":50}],\"optimal_content_mix\":{\"reels\":2,\"carousel\":1,\"static\":2,\"stories\":0},\"hashtag_effectiveness\":[{\"hashtag\":\"#icecream\",\"avg_engagement\":46,\"posts_used\":5}]},\"audience_insights\":{\"most_active_times\":[\"15:00 on Saturdays\"],\"preferred_content_types\":[\"Customer Stories\",\"Product Spotlights\"],\"engagement_patterns\":\"Engagement peaks during the afternoon on weekends.\",\"growth_indicators\":[]},\"competitive_position\":{\"market_position\":\"niche\",\"gaps_vs_competitors\":[],\"opportunities\":[]},\"content_quality\":{\"avg_critic_score\":0,\"pass_rate\":0,\"common_issues\":[],\"improvement_potential\":\"\"},\"trends\":{\"engagement_trend\":\"stable\",\"reach_trend\":\"improving\",\"posting_consistency\":\"high\",\"emerging_patterns\":[\"Higher engagement on reels\"]},\"recommendations\":[{\"priority\":\"high\",\"category\":\"content\",\"action\":\"Increase the frequency of customer story posts and explore more interactive content types.\",\"expected_impact\":\"Increase engagement by 15% in the next month\",\"effort\":\"medium\",\"timeline\":\"this_month\"},{\"priority\":\"medium\",\"category\":\"timing\",\"action\":\"Experiment with posting at different times to further optimize engagement.\",\"expected_impact\":\"Identify optimal posting times for higher engagement\",\"effort\":\"medium\",\"timeline\":\"this_quarter\"}],\"kpis_to_track\":[\"engagement rate\",\"reach\",\"follower growth\"],\"next_review_date\":\"2026-08-26\",\"report_type\":\"comprehensive\",\"lookback_days\":30}"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "timestamp": {
+        "S": "2026-07-26T22:27:32.618Z"
+      }
+    },
+    {
+      "ttl": {
+        "N": "1792901530"
+      },
+      "report_type": {
+        "S": "comprehensive"
+      },
+      "period_days": {
+        "N": "30"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "report": {
+        "S": "{\"executive_summary\":\"Over the past 30 days, Ice Magic's social media presence has shown promising engagement, particularly with educational tips and customer stories. However, there is room for improvement in overall reach and engagement consistency.\",\"key_metrics\":{\"total_posts\":9,\"total_engagement\":230,\"avg_engagement_per_post\":25.56,\"engagement_rate\":2.3,\"total_reach\":6400,\"avg_reach_per_post\":711.11,\"follower_growth_estimate\":0,\"content_velocity\":\"0.3 posts per week\"},\"performance_analysis\":{\"top_performing_content\":[{\"theme\":\"Customer Story\",\"format\":\"reels\",\"engagement\":60,\"reach\":1800,\"why_it_worked\":\"Reels tend to have higher engagement rates due to their dynamic nature.\"}],\"underperforming_content\":[{\"theme\":\"General\",\"format\":\"static\",\"engagement\":0,\"reach\":0,\"likely_cause\":\"Lack of engaging content or hashtags.\"}],\"best_posting_times\":[{\"day\":\"Sunday\",\"hour\":\"18:00\",\"avg_engagement\":40}],\"optimal_content_mix\":{\"reels\":2,\"carousel\":1,\"static\":5,\"stories\":1},\"hashtag_effectiveness\":[{\"hashtag\":\"#icecream\",\"avg_engagement\":40,\"posts_used\":7}]},\"audience_insights\":{\"most_active_times\":[\"18:00-20:00\"],\"preferred_content_types\":[\"reels\",\"carousel\"],\"engagement_patterns\":\"Higher engagement during evenings and weekends.\",\"growth_indicators\":[]},\"competitive_position\":{\"market_position\":\"challenger\",\"gaps_vs_competitors\":[\"Lack of competitor data prevents direct comparison.\"],\"opportunities\":[\"Explore influencer collaborations to boost visibility.\"]},\"content_quality\":{\"avg_critic_score\":0,\"pass_rate\":0,\"common_issues\":[\"Inconsistent posting schedule.\"],\"improvement_potential\":\"Focus on creating more engaging and varied content.\"},\"trends\":{\"engagement_trend\":\"improving\",\"reach_trend\":\"stable\",\"posting_consistency\":\"low\",\"emerging_patterns\":[\"Increased engagement with educational content.\"]},\"recommendations\":[{\"priority\":\"high\",\"category\":\"content\",\"action\":\"Increase the frequency of educational tips and customer stories.\",\"expected_impact\":\"20% increase in engagement.\",\"effort\":\"medium\",\"timeline\":\"this_month\"},{\"priority\":\"medium\",\"category\":\"timing\",\"action\":\"Post more content during peak engagement times (18:00-20:00).\",\"expected_impact\":\"15% increase in reach.\",\"effort\":\"medium\",\"timeline\":\"this_week\"},{\"priority\":\"low\",\"category\":\"hashtags\",\"action\":\"Use relevant hashtags consistently (#tips, #education, #icecream).\",\"expected_impact\":\"10% increase in reach.\",\"effort\":\"low\",\"timeline\":\"immediate\"}],\"kpis_to_track\":[\"total_engagement\",\"avg_reach_per_post\",\"engagement_rate\"],\"next_review_date\":\"2026-08-27\",\"report_type\":\"comprehensive\",\"lookback_days\":30}"
+      },
+      "timestamp": {
+        "S": "2026-07-27T04:12:10.204Z"
+      }
+    },
+    {
+      "ttl": {
+        "N": "1793387392"
+      },
+      "report_type": {
+        "S": "comprehensive"
+      },
+      "period_days": {
+        "N": "30"
+      },
+      "report": {
+        "S": "{\"executive_summary\":\"Over the past 30 days, Amazon's website posts have shown minimal engagement and reach, indicating a need for strategic improvements. Despite the lack of performance data, the analysis highlights areas for enhancement to boost brand visibility.\",\"key_metrics\":{\"total_posts\":17,\"total_engagement\":0,\"avg_engagement_per_post\":0,\"engagement_rate\":0,\"total_reach\":0,\"avg_reach_per_post\":0,\"follower_growth_estimate\":0,\"content_velocity\":\"0.57 posts per week\"},\"performance_analysis\":{\"top_performing_content\":[{\"theme\":\"General\",\"format\":\"static\",\"engagement\":0,\"reach\":0,\"why_it_worked\":\"\"}],\"underperforming_content\":[{\"theme\":\"General\",\"format\":\"static\",\"engagement\":0,\"reach\":0,\"likely_cause\":\"Lack of engaging content or ineffective posting strategy\"}],\"best_posting_times\":[{\"day\":\"\",\"hour\":\"\",\"avg_engagement\":0}],\"optimal_content_mix\":{\"reels\":0,\"carousel\":0,\"static\":17,\"stories\":0},\"hashtag_effectiveness\":[{\"hashtag\":\"\",\"avg_engagement\":0,\"posts_used\":0}]},\"audience_insights\":{\"most_active_times\":[],\"preferred_content_types\":[],\"engagement_patterns\":\"\",\"growth_indicators\":[]},\"competitive_position\":{\"market_position\":\"challenger\",\"gaps_vs_competitors\":[\"Lack of engagement\",\"Minimal reach\"],\"opportunities\":[\"Improve content quality\",\"Optimize posting strategy\"]},\"content_quality\":{\"avg_critic_score\":0,\"pass_rate\":0,\"common_issues\":[\"Low engagement\",\"Minimal reach\"],\"improvement_potential\":\"High\"},\"trends\":{\"engagement_trend\":\"declining\",\"reach_trend\":\"declining\",\"posting_consistency\":\"medium\",\"emerging_patterns\":[]},\"recommendations\":[{\"priority\":\"high\",\"category\":\"content\",\"action\":\"Develop more engaging and interactive content to increase user interaction.\",\"expected_impact\":\"Increase engagement by 50%\",\"effort\":\"medium\",\"timeline\":\"this_month\"},{\"priority\":\"medium\",\"category\":\"timing\",\"action\":\"Analyze and optimize posting times to align with audience activity.\",\"expected_impact\":\"Increase reach by 30%\",\"effort\":\"medium\",\"timeline\":\"this_quarter\"},{\"priority\":\"low\",\"category\":\"hashtags\",\"action\":\"Incorporate relevant and trending hashtags to enhance visibility.\",\"expected_impact\":\"Increase reach by 20%\",\"effort\":\"low\",\"timeline\":\"immediate\"}],\"kpis_to_track\":[\"engagement\",\"reach\",\"follower growth\"],\"next_review_date\":\"2026-08-31\",\"report_type\":\"comprehensive\",\"lookback_days\":30}"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "timestamp": {
+        "S": "2026-08-01T19:09:52.465Z"
+      }
+    },
+    {
+      "ttl": {
+        "N": "1793512171"
+      },
+      "report_type": {
+        "S": "comprehensive"
+      },
+      "period_days": {
+        "N": "30"
+      },
+      "report": {
+        "S": "{\"executive_summary\":\"Over the past 30 days, Amazon's social media posts have shown zero engagement and reach, indicating a need for strategic adjustments. Despite the lack of performance data, the analysis highlights areas for improvement to enhance brand visibility.\",\"key_metrics\":{\"total_posts\":19,\"total_engagement\":0,\"avg_engagement_per_post\":0,\"engagement_rate\":0,\"total_reach\":0,\"avg_reach_per_post\":0,\"follower_growth_estimate\":0,\"content_velocity\":\"0.63 posts per week\"},\"performance_analysis\":{\"top_performing_content\":[],\"underperforming_content\":[{\"theme\":\"General\",\"format\":\"static\",\"engagement\":0,\"reach\":0,\"likely_cause\":\"Lack of engaging content or ineffective posting strategy\"}],\"best_posting_times\":[],\"optimal_content_mix\":{\"reels\":0,\"carousel\":0,\"static\":19,\"stories\":0},\"hashtag_effectiveness\":[]},\"audience_insights\":{\"most_active_times\":[],\"preferred_content_types\":[],\"engagement_patterns\":\"No engagement data available\",\"growth_indicators\":[]},\"competitive_position\":{\"market_position\":\"challenger\",\"gaps_vs_competitors\":[\"Lack of engagement and reach\",\"Absence of performance insights\"],\"opportunities\":[\"Improve content strategy\",\"Increase engagement through interactive posts\"]},\"content_quality\":{\"avg_critic_score\":0,\"pass_rate\":0,\"common_issues\":[\"Zero engagement and reach\",\"Lack of performance insights\"],\"improvement_potential\":\"High, with strategic adjustments\"},\"trends\":{\"engagement_trend\":\"declining\",\"reach_trend\":\"declining\",\"posting_consistency\":\"medium\",\"emerging_patterns\":[]},\"recommendations\":[{\"priority\":\"high\",\"category\":\"content\",\"action\":\"Develop engaging and interactive content to boost interaction\",\"expected_impact\":\"Increased engagement and reach by 50%\",\"effort\":\"medium\",\"timeline\":\"this_week\"},{\"priority\":\"medium\",\"category\":\"timing\",\"action\":\"Analyze and optimize posting times for higher engagement\",\"expected_impact\":\"Improved engagement by 20%\",\"effort\":\"medium\",\"timeline\":\"this_month\"},{\"priority\":\"low\",\"category\":\"quality\",\"action\":\"Review and improve content quality based on audience feedback\",\"expected_impact\":\"Enhanced content quality and engagement by 30%\",\"effort\":\"high\",\"timeline\":\"this_quarter\"}],\"kpis_to_track\":[\"engagement\",\"reach\",\"follower growth\"],\"next_review_date\":\"2026-09-03\",\"report_type\":\"comprehensive\",\"lookback_days\":30}"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "timestamp": {
+        "S": "2026-08-03T05:49:31.111Z"
+      }
+    }
+  ],
+  "Count": 7,
+  "ScannedCount": 7,
+  "ConsumedCapacity": null
+}

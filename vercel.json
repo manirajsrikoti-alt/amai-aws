@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "buildCommand": "mkdir -p public/s3/amai-pdfs-maniraj && cp -r frontend/* public/ && cp -r s3-assets/amai-pdfs-maniraj/* public/s3/amai-pdfs-maniraj/ 2>/dev/null || true",
+  "outputDirectory": "public",
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 60,
+      "includeFiles": "{lambdas/**,shared/**,infra/lambda-*.json,s3-assets/amai-pdfs-maniraj/knowledge/**}"
+    }
+  }
+}

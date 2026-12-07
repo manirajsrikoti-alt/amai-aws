@@ -1,0 +1,49 @@
+{
+  "Configuration": {
+    "FunctionName": "amai-social-poster",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-social-poster",
+    "Runtime": "nodejs24.x",
+    "Role": "arn:aws:iam::095192198510:role/service-role/amai-social-poster-role-qn8c7s00",
+    "Handler": "index.handler",
+    "CodeSize": 4354,
+    "Description": "",
+    "Timeout": 120,
+    "MemorySize": 512,
+    "LastModified": "2026-07-26T22:20:44.000+0000",
+    "CodeSha256": "rr4XYJMeHwrGttMQ172NOWrJVHTquzJ++Z9JhUEumlU=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "USER_TOKEN_TABLE": "amai-user-tokens"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "9d62174a-9445-4125-adba-a9c032b91533",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:e2a10cf4a19b479b41df57bd581034ae0e89a78d399639a11cf95e6e63c9b669"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-social-poster"
+    }
+  },
+  "Code": {
+    "RepositoryType": "S3",
+    "Location": "<REDACTED_PRESIGNED_URL>"
+  }
+}

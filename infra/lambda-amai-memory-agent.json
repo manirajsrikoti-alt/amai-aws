@@ -1,0 +1,52 @@
+{
+  "Configuration": {
+    "FunctionName": "amai-memory-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-memory-agent",
+    "Runtime": "nodejs20.x",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "index.handler",
+    "CodeSize": 8750,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-07-25T06:36:28.000+0000",
+    "CodeSha256": "61Kru/VkfFe9HQzQB/f1gLpHKHJavYX99GcxLaD9XEo=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "INSIGHTS_TABLE": "amai-insights",
+        "PERFORMANCE_TABLE": "amai-performance",
+        "BEDROCK_MODEL": "amazon.nova-micro-v1:0",
+        "MEMORY_TABLE": "amai-memory"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "540bef87-c754-4b2f-a1d4-2b970451678b",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:18671876e7cc385452255180c58ca50cf8763398a4248ae92ed14410d196b942"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-memory-agent"
+    }
+  },
+  "Code": {
+    "RepositoryType": "S3",
+    "Location": "<REDACTED_PRESIGNED_URL>"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "Content": {
+    "Location": "https://prod-04-2014-layers.s3.us-east-1.amazonaws.com/snapshots/095192198510/boto3-compatible-ec25cddc-af60-4c21-8061-17e4f3ee7564?versionId=PPR.X_ujPyPYLBUoZauhXYR90FgoYM1m&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEPj%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLWVhc3QtMSJHMEUCIQCcbT5Scdv3LDzRbF9UiRecJrnhJfZun7eGoXe%2BGris3wIgOYBgf20mu2X8meDMbMbNQJhZdU11d0QJf8Decn%2B0%2FHMquQUIwP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw3NDk2Nzg5MDI4MzkiDA4IuRXiUsApW%2BI8ASqNBfZZ62Sa7M2h0w2D67l0AnDJsXpxxsc4U7W6j%2BQwzXrS0WXfXyQMYiQ9LQaKulY5XtQU%2BlkOEi4kcbY1YrACgzAIukBEbQbmyHV%2Fq%2FWwIzdx7L91ppN8WJDpNcl3HGpLqnSnGpudc4sNzEAANOJS9AgVyMkXeQg3ummiTDA9XyD9WxeEISHBvCcgB4h1S%2Fv93jfaVj1kMoszfFY3%2FEQjWi8%2Fs5Auk3wv9J7j9BQS2s7Yya%2BDTM%2BieuNK%2BhSR4Uk6dq8ph9q8dTFEDkSCMmTqHVNLqO6ARu5VqvKf8yJ1%2B%2FrInZqpLwgJzNCbPcE1gx9pCvVokW3%2BTmNLFGQr9pN43V6Y7KzAemF1jiOCo%2FuoBDyRv5dp5BqUr4jdDZWWgNtVGGmX4XKc4gn%2FWhJHi0hXK4WY8oJmBG5NTBuyyTo4gESwJsdWzP2Ns9E98xr5CJ9w7XCFODZkwi4z%2Fe41iDO1F3MB2rAtojt6h7vI9jeUuL1KJAhX6AlIaYegdcjRqlShuGac5QrUmZnwHyE4Vygd%2Fy8hbTgguL5wOnL78W9ikAKj1%2Ff93gGJzckwu6z%2BvkOFIg%2Bi5QN%2BqNHHHobddqV4hYjJi3GhwErSWGFFhIcGKvs3BXps9iEKr5EK12kwl2ywEFJbKfmtrfAHzybiXF6etxnbAYdVgQSS14ninp6%2FINxxn9lF2lDmpfUllxJxFFyyjmpaLflFZ1u2kL2A6A%2FTmT%2BNPagjNR6ZqXpQ%2BtvrRhLg5FTgJbnAN6IDQijuOCOh1XH8cBgC72qIcrkW1NvvhmzaMLSLtbJO1JRAJWkmzGOuMyacriP%2BEwoDHTdu7MprHK2JMIg2MVL%2BFiE2paxLVLA96kupzESmihb2qFPKMLrQ2dgGOrEBWXcYJKqQZrlarbxp2gwN4w6PrqqTtPszmJn5rAmeXQOTxHiqi4hafuuPpodJKNxWe%2BsZdjAERcKGQVePxUjrYf0Sfchvkm05Lcoz4VFvheK7nLetf4YprbzWRXjgpWHpQFZKzPYsHrGMIwHpzmUO%2FkMTC6aZYOEneMwtKX9Bh2QqXnuHLwidc4fY4kAEx2YGKSfjLHVe8Z%2Bz3IwknNzt2ZwaGRg%2FrYt3f5LWvceAmUnt&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261207T084223Z&X-Amz-SignedHeaders=host&X-Amz-Expires=600&X-Amz-Credential=ASIA25DCYHY3ZXHTIYHX%2F20261207%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=39334e2296895b4c6eaa7c73af34a9e32d391f4918a5249c2e5bbf17bc7d16c9",
+    "CodeSha256": "ju2W2ILgLlg0TI2fw2lBM4lSRKJDRmPAAilogdM9u2s=",
+    "CodeSize": 14854163
+  },
+  "LayerArn": "arn:aws:lambda:us-east-1:095192198510:layer:boto3-compatible",
+  "LayerVersionArn": "arn:aws:lambda:us-east-1:095192198510:layer:boto3-compatible:1",
+  "Description": "",
+  "CreatedDate": "2026-06-27T05:53:14.701+0000",
+  "Version": 1,
+  "CompatibleRuntimes": [
+    "python3.12"
+  ]
+}

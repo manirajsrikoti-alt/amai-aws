@@ -1,0 +1,18 @@
+{
+  "amai-whatsapp-approval": {
+    "FunctionUrl": "https://ktklxd7ammq7sadkl6ciszox7e0qdijt.lambda-url.us-east-1.on.aws/",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-whatsapp-approval",
+    "AuthType": "NONE",
+    "CreationTime": "2026-07-24T20:44:25.063388799Z",
+    "LastModifiedTime": "2026-07-24T20:44:25.063388799Z",
+    "InvokeMode": "BUFFERED"
+  },
+  "amai-auth-handler": {
+    "FunctionUrl": "https://bftinpj2m55kdlxexopw73uswe0kgolx.lambda-url.us-east-1.on.aws/",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-auth-handler",
+    "AuthType": "NONE",
+    "CreationTime": "2026-07-21T22:42:28.063696076Z",
+    "LastModifiedTime": "2026-07-21T22:42:28.063696076Z",
+    "InvokeMode": "BUFFERED"
+  }
+}

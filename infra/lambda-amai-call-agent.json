@@ -1,0 +1,44 @@
+{
+  "Configuration": {
+    "FunctionName": "amai-call-agent",
+    "FunctionArn": "arn:aws:lambda:us-east-1:095192198510:function:amai-call-agent",
+    "Runtime": "python3.14",
+    "Role": "arn:aws:iam::095192198510:role/amai-voice-role",
+    "Handler": "call_lambda.lambda_handler",
+    "CodeSize": 1341,
+    "Description": "",
+    "Timeout": 60,
+    "MemorySize": 512,
+    "LastModified": "2026-07-10T21:01:10.000+0000",
+    "CodeSha256": "7kyoIPzkHhGUrsXRBK77pLe6gEhCptKe65yHPrw3i7k=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "d674afe8-d3d8-41f0-b3c4-ee7c5107f2dc",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:eaebdc1115476ede1dce9876df554dcaaae527c20c43bd19bfeaa754e9eafb4d"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/amai-call-agent"
+    }
+  },
+  "Code": {
+    "RepositoryType": "S3",
+    "Location": "<REDACTED_PRESIGNED_URL>"
+  }
+}

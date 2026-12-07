@@ -1,0 +1,18 @@
+{
+  "Items": [
+    {
+      "voiceProfile": {
+        "S": "{\"tone\":\"friendly, enthusiastic, premium\",\"values\":[\"quality\",\"community\",\"delight\"],\"usp\":\"100% natural ingredients, handmade daily\",\"target_audience\":\"Families, young adults, dessert lovers\",\"forbidden_words\":[\"cheap\",\"discount\"],\"required_elements\":[\"location mention\"],\"sample_phrases\":[\"Sweeten your day!\",\"Made with love\",\"Taste the magic!\"],\"personality\":[\"warm\",\"knowledgeable\",\"approachable\"]}"
+      },
+      "customerId": {
+        "S": "+919182399929"
+      },
+      "createdAt": {
+        "S": "2026-07-30T10:14:58.000Z"
+      }
+    }
+  ],
+  "Count": 1,
+  "ScannedCount": 1,
+  "ConsumedCapacity": null
+}

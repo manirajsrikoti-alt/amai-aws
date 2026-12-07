@@ -1,0 +1,1779 @@
+{
+ "Description": "Voicebot with speech to speech as well as STT-LLM-TTS pipelines (uksb-qon0ui1aa6).",
+ "Resources": {
+  "VoicebotVPC819DA9D6": {
+   "Type": "AWS::EC2::VPC",
+   "Properties": {
+    "CidrBlock": "10.0.0.0/16",
+    "EnableDnsHostnames": true,
+    "EnableDnsSupport": true,
+    "InstanceTenancy": "default",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "VoicebotStack/VoicebotVPC"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotVPC/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "VPC Flow Logs not required for sample/demo code.",
+       "id": "AwsSolutions-VPC7"
+      }
+     ]
+    }
+   }
+  },
+  "VoicebotVPCPublicSubnet1Subnet24296197": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.0.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "VoicebotStack/VoicebotVPC/PublicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "VoicebotVPC819DA9D6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotVPC/PublicSubnet1/Subnet"
+   }
+  },
+  "VoicebotVPCPublicSubnet1RouteTableED9E9E7F": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "VoicebotStack/VoicebotVPC/PublicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "VoicebotVPC819DA9D6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotVPC/PublicSubnet1/RouteTable"
+   }
+  },
+  "VoicebotVPCPublicSubnet1RouteTableAssociationE932145C": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "VoicebotVPCPublicSubnet1RouteTableED9E9E7F"
+    },
+    "SubnetId": {
+     "Ref": "VoicebotVPCPublicSubnet1Subnet24296197"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotVPC/PublicSubnet1/RouteTableAssociation"
+   }
+  },
+  "VoicebotVPCPublicSubnet1DefaultRouteB25A259C": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "VoicebotVPCIGWDBB0D062"
+    },
+    "RouteTableId": {
+     "Ref": "VoicebotVPCPublicSubnet1RouteTableED9E9E7F"
+    }
+   },
+   "DependsOn": [
+    "VoicebotVPCVPCGW6B2950F1"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotVPC/PublicSubnet1/DefaultRoute"
+   }
+  },
+  "VoicebotVPCPublicSubnet1EIP68A06A92": {
+   "Type": "AWS::EC2::EIP",
+   "Properties": {
+    "Domain": "vpc",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "VoicebotStack/VoicebotVPC/PublicSubnet1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotVPC/PublicSubnet1/EIP"
+   }
+  },
+  "VoicebotVPCPublicSubnet1NATGateway01CC9646": {
+   "Type": "AWS::EC2::NatGateway",
+   "Properties": {
+    "AllocationId": {
+     "Fn::GetAtt": [
+      "VoicebotVPCPublicSubnet1EIP68A06A92",
+      "AllocationId"
+     ]
+    },
+    "SubnetId": {
+     "Ref": "VoicebotVPCPublicSubnet1Subnet24296197"
+    },
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "VoicebotStack/VoicebotVPC/PublicSubnet1"
+     }
+    ]
+   },
+   "DependsOn": [
+    "VoicebotVPCPublicSubnet1DefaultRouteB25A259C",
+    "VoicebotVPCPublicSubnet1RouteTableAssociationE932145C"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotVPC/PublicSubnet1/NATGateway"
+   }
+  },
+  "VoicebotVPCPrivateSubnet1SubnetF8676D5D": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.1.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "VoicebotStack/VoicebotVPC/PrivateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "VoicebotVPC819DA9D6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotVPC/PrivateSubnet1/Subnet"
+   }
+  },
+  "VoicebotVPCPrivateSubnet1RouteTable911AE83F": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "VoicebotStack/VoicebotVPC/PrivateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "VoicebotVPC819DA9D6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotVPC/PrivateSubnet1/RouteTable"
+   }
+  },
+  "VoicebotVPCPrivateSubnet1RouteTableAssociationA7EDDFBB": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "VoicebotVPCPrivateSubnet1RouteTable911AE83F"
+    },
+    "SubnetId": {
+     "Ref": "VoicebotVPCPrivateSubnet1SubnetF8676D5D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotVPC/PrivateSubnet1/RouteTableAssociation"
+   }
+  },
+  "VoicebotVPCPrivateSubnet1DefaultRoute640B7532": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "VoicebotVPCPublicSubnet1NATGateway01CC9646"
+    },
+    "RouteTableId": {
+     "Ref": "VoicebotVPCPrivateSubnet1RouteTable911AE83F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotVPC/PrivateSubnet1/DefaultRoute"
+   }
+  },
+  "VoicebotVPCIGWDBB0D062": {
+   "Type": "AWS::EC2::InternetGateway",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "VoicebotStack/VoicebotVPC"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotVPC/IGW"
+   }
+  },
+  "VoicebotVPCVPCGW6B2950F1": {
+   "Type": "AWS::EC2::VPCGatewayAttachment",
+   "Properties": {
+    "InternetGatewayId": {
+     "Ref": "VoicebotVPCIGWDBB0D062"
+    },
+    "VpcId": {
+     "Ref": "VoicebotVPC819DA9D6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotVPC/VPCGW"
+   }
+  },
+  "VoicebotVPCRestrictDefaultSecurityGroupCustomResourceA3131DDB": {
+   "Type": "Custom::VpcRestrictDefaultSG",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E",
+      "Arn"
+     ]
+    },
+    "DefaultSecurityGroupId": {
+     "Fn::GetAtt": [
+      "VoicebotVPC819DA9D6",
+      "DefaultSecurityGroup"
+     ]
+    },
+    "Account": "095192198510"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotVPC/RestrictDefaultSecurityGroupCustomResource/Default"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ],
+    "Policies": [
+     {
+      "PolicyName": "Inline",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Effect": "Allow",
+         "Action": [
+          "ec2:AuthorizeSecurityGroupIngress",
+          "ec2:AuthorizeSecurityGroupEgress",
+          "ec2:RevokeSecurityGroupIngress",
+          "ec2:RevokeSecurityGroupEgress"
+         ],
+         "Resource": [
+          {
+           "Fn::Join": [
+            "",
+            [
+             "arn:aws:ec2:us-east-1:095192198510:security-group/",
+             {
+              "Fn::GetAtt": [
+               "VoicebotVPC819DA9D6",
+               "DefaultSecurityGroup"
+              ]
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-095192198510-us-east-1",
+     "S3Key": "7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "__entrypoint__.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x",
+    "Description": "Lambda function for removing all inbound/outbound rules from the VPC default security group"
+   },
+   "DependsOn": [
+    "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200",
+    "aws:asset:property": "Code"
+   }
+  },
+  "VoicebotUserPool243F70CD": {
+   "Type": "AWS::Cognito::UserPool",
+   "Properties": {
+    "AccountRecoverySetting": {
+     "RecoveryMechanisms": [
+      {
+       "Name": "verified_email",
+       "Priority": 1
+      }
+     ]
+    },
+    "AdminCreateUserConfig": {
+     "AllowAdminCreateUserOnly": true
+    },
+    "AutoVerifiedAttributes": [
+     "email"
+    ],
+    "EmailVerificationMessage": "The verification code to your new account is {####}",
+    "EmailVerificationSubject": "Verify your new account",
+    "MfaConfiguration": "OFF",
+    "Policies": {
+     "PasswordPolicy": {
+      "MinimumLength": 8,
+      "RequireLowercase": true,
+      "RequireNumbers": true,
+      "RequireSymbols": true,
+      "RequireUppercase": true
+     }
+    },
+    "Schema": [
+     {
+      "Mutable": false,
+      "Name": "email",
+      "Required": true
+     }
+    ],
+    "SmsVerificationMessage": "The verification code to your new account is {####}",
+    "VerificationMessageTemplate": {
+     "DefaultEmailOption": "CONFIRM_WITH_CODE",
+     "EmailMessage": "The verification code to your new account is {####}",
+     "EmailSubject": "Verify your new account",
+     "SmsMessage": "The verification code to your new account is {####}"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotUserPool/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "MFA not required for sample/demo code. Users are admin-created only.",
+       "id": "AwsSolutions-COG2"
+      },
+      {
+       "reason": "Advanced security mode not required for sample code.",
+       "id": "AwsSolutions-COG3"
+      }
+     ]
+    }
+   }
+  },
+  "VoicebotUserPoolVoicebotUserPoolClient94E279BC": {
+   "Type": "AWS::Cognito::UserPoolClient",
+   "Properties": {
+    "AllowedOAuthFlowsUserPoolClient": false,
+    "ExplicitAuthFlows": [
+     "ALLOW_USER_SRP_AUTH",
+     "ALLOW_REFRESH_TOKEN_AUTH"
+    ],
+    "PreventUserExistenceErrors": "ENABLED",
+    "UserPoolId": {
+     "Ref": "VoicebotUserPool243F70CD"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotUserPool/VoicebotUserPoolClient/Resource"
+   }
+  },
+  "VoicebotIdentityPool": {
+   "Type": "AWS::Cognito::IdentityPool",
+   "Properties": {
+    "AllowClassicFlow": false,
+    "AllowUnauthenticatedIdentities": false,
+    "CognitoIdentityProviders": [
+     {
+      "ClientId": {
+       "Ref": "VoicebotUserPoolVoicebotUserPoolClient94E279BC"
+      },
+      "ProviderName": {
+       "Fn::GetAtt": [
+        "VoicebotUserPool243F70CD",
+        "ProviderName"
+       ]
+      }
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotIdentityPool"
+   }
+  },
+  "VoicebotAuthenticatedRoleE225DD6E": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRoleWithWebIdentity",
+       "Condition": {
+        "StringEquals": {
+         "cognito-identity.amazonaws.com:aud": {
+          "Ref": "VoicebotIdentityPool"
+         }
+        },
+        "ForAnyValue:StringLike": {
+         "cognito-identity.amazonaws.com:amr": "authenticated"
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Federated": "cognito-identity.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotAuthenticatedRole/Resource"
+   }
+  },
+  "VoicebotRoleAttachment": {
+   "Type": "AWS::Cognito::IdentityPoolRoleAttachment",
+   "Properties": {
+    "IdentityPoolId": {
+     "Ref": "VoicebotIdentityPool"
+    },
+    "Roles": {
+     "authenticated": {
+      "Fn::GetAtt": [
+       "VoicebotAuthenticatedRoleE225DD6E",
+       "Arn"
+      ]
+     }
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotRoleAttachment"
+   }
+  },
+  "VoicebotClusterFE99302D": {
+   "Type": "AWS::ECS::Cluster",
+   "Properties": {
+    "ClusterName": "voicebot-cluster"
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotCluster/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "Container insights not required for sample code.",
+       "id": "AwsSolutions-ECS4"
+      }
+     ]
+    }
+   }
+  },
+  "VoicebotTaskDefTaskRole297D2DF9": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ecs-tasks.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotTaskDef/TaskRole/Resource"
+   }
+  },
+  "VoicebotTaskDefTaskRoleDefaultPolicy0EEA97A4": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "polly:SynthesizeSpeech",
+        "transcribe:StartStreamTranscription",
+        "transcribe:StartStreamTranscriptionWebSocket"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        "arn:aws:bedrock:*:095192198510:inference-profile/*",
+        "arn:aws:bedrock:*::foundation-model/*"
+       ]
+      },
+      {
+       "Action": "bedrock:Retrieve",
+       "Effect": "Allow",
+       "Resource": "arn:aws:bedrock:us-east-1:095192198510:knowledge-base/XLCBKXUAGX"
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": "arn:aws:secretsmanager:us-east-1:095192198510:secret:smallest_key-??????"
+      },
+      {
+       "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "VoicebotLogGroup833936CF",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "VoicebotLogGroup833936CF",
+             "Arn"
+            ]
+           },
+           ":*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "VoicebotTaskDefTaskRoleDefaultPolicy0EEA97A4",
+    "Roles": [
+     {
+      "Ref": "VoicebotTaskDefTaskRole297D2DF9"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotTaskDef/TaskRole/DefaultPolicy/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "Transcribe and Polly do not support resource-level permissions (resources:* required). Bedrock foundation-model/* wildcards needed for model flexibility within scoped regions. CloudWatch Logs scoped to specific log group. Secrets Manager grant generated by CDK.",
+       "id": "AwsSolutions-IAM5"
+      }
+     ]
+    }
+   }
+  },
+  "VoicebotTaskDefB81D5EA0": {
+   "Type": "AWS::ECS::TaskDefinition",
+   "Properties": {
+    "ContainerDefinitions": [
+     {
+      "Cpu": 2048,
+      "Environment": [
+       {
+        "Name": "USER_POOL_ID",
+        "Value": {
+         "Ref": "VoicebotUserPool243F70CD"
+        }
+       },
+       {
+        "Name": "APP_CLIENT_ID",
+        "Value": {
+         "Ref": "VoicebotUserPoolVoicebotUserPoolClient94E279BC"
+        }
+       },
+       {
+        "Name": "KNOWLEDGE_BASE_ID",
+        "Value": "XLCBKXUAGX"
+       },
+       {
+        "Name": "AWS_DEFAULT_REGION",
+        "Value": "us-east-1"
+       },
+       {
+        "Name": "LLM_MODEL",
+        "Value": "apac.amazon.nova-lite-v1:0"
+       },
+       {
+        "Name": "SMALLEST_API_KEY",
+        "Value": "arn:aws:secretsmanager:us-east-1:095192198510:secret:smallest_key"
+       }
+      ],
+      "Essential": true,
+      "Image": {
+       "Fn::Sub": "095192198510.dkr.ecr.us-east-1.${AWS::URLSuffix}/cdk-hnb659fds-container-assets-095192198510-us-east-1:999b603ace28e64398f5bb122e456f73df898f2f8641042daa48bbb8ad5a16c4"
+      },
+      "LogConfiguration": {
+       "LogDriver": "awslogs",
+       "Options": {
+        "awslogs-group": {
+         "Ref": "VoicebotLogGroup833936CF"
+        },
+        "awslogs-stream-prefix": "voicebot",
+        "awslogs-region": "us-east-1"
+       }
+      },
+      "Memory": 8192,
+      "Name": "VoicebotContainer",
+      "PortMappings": [
+       {
+        "ContainerPort": 8080,
+        "Protocol": "tcp"
+       }
+      ]
+     }
+    ],
+    "Cpu": "2048",
+    "ExecutionRoleArn": {
+     "Fn::GetAtt": [
+      "VoicebotTaskDefExecutionRole410C4889",
+      "Arn"
+     ]
+    },
+    "Family": "VoicebotStackVoicebotTaskDefB06419BE",
+    "Memory": "8192",
+    "NetworkMode": "awsvpc",
+    "RequiresCompatibilities": [
+     "FARGATE"
+    ],
+    "TaskRoleArn": {
+     "Fn::GetAtt": [
+      "VoicebotTaskDefTaskRole297D2DF9",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotTaskDef/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "Only safe environment variables are listed; no secrets in plain text.",
+       "id": "AwsSolutions-ECS2"
+      }
+     ]
+    }
+   }
+  },
+  "VoicebotTaskDefExecutionRole410C4889": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ecs-tasks.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotTaskDef/ExecutionRole/Resource"
+   }
+  },
+  "VoicebotTaskDefExecutionRoleDefaultPolicy7D3EC786": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "ecr:BatchCheckLayerAvailability",
+        "ecr:BatchGetImage",
+        "ecr:GetDownloadUrlForLayer"
+       ],
+       "Effect": "Allow",
+       "Resource": "arn:aws:ecr:us-east-1:095192198510:repository/cdk-hnb659fds-container-assets-095192198510-us-east-1"
+      },
+      {
+       "Action": "ecr:GetAuthorizationToken",
+       "Effect": "Allow",
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "VoicebotLogGroup833936CF",
+         "Arn"
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "VoicebotTaskDefExecutionRoleDefaultPolicy7D3EC786",
+    "Roles": [
+     {
+      "Ref": "VoicebotTaskDefExecutionRole410C4889"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotTaskDef/ExecutionRole/DefaultPolicy/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "Wildcard postfixes generated by CDK for ECR image pull and log operations.",
+       "id": "AwsSolutions-IAM5"
+      }
+     ]
+    }
+   }
+  },
+  "VoicebotLogGroup833936CF": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "RetentionInDays": 30
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotLogGroup/Resource"
+   }
+  },
+  "VoicebotServiceSG6543F361": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for Voicebot Fargate service",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "VoicebotVPC819DA9D6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotServiceSG/Resource"
+   }
+  },
+  "VoicebotServiceSGfromVoicebotStackVoicebotNLBSG97460FF08080587B36E1": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "Allow traffic only from NLB",
+    "FromPort": 8080,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "VoicebotServiceSG6543F361",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "VoicebotNLBSGD015169C",
+      "GroupId"
+     ]
+    },
+    "ToPort": 8080
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotServiceSG/from VoicebotStackVoicebotNLBSG97460FF0:8080"
+   }
+  },
+  "VoicebotService763DE1BE": {
+   "Type": "AWS::ECS::Service",
+   "Properties": {
+    "Cluster": {
+     "Ref": "VoicebotClusterFE99302D"
+    },
+    "DeploymentConfiguration": {
+     "MaximumPercent": 200,
+     "MinimumHealthyPercent": 100
+    },
+    "DesiredCount": 1,
+    "EnableECSManagedTags": false,
+    "HealthCheckGracePeriodSeconds": 60,
+    "LaunchType": "FARGATE",
+    "LoadBalancers": [
+     {
+      "ContainerName": "VoicebotContainer",
+      "ContainerPort": 8080,
+      "TargetGroupArn": {
+       "Ref": "VoicebotNLBVoicebotListenerHttpVoicebotTargetHttpGroupCAF5037B"
+      }
+     }
+    ],
+    "NetworkConfiguration": {
+     "AwsvpcConfiguration": {
+      "AssignPublicIp": "DISABLED",
+      "SecurityGroups": [
+       {
+        "Fn::GetAtt": [
+         "VoicebotServiceSG6543F361",
+         "GroupId"
+        ]
+       }
+      ],
+      "Subnets": [
+       {
+        "Ref": "VoicebotVPCPrivateSubnet1SubnetF8676D5D"
+       }
+      ]
+     }
+    },
+    "TaskDefinition": {
+     "Ref": "VoicebotTaskDefB81D5EA0"
+    }
+   },
+   "DependsOn": [
+    "VoicebotNLBVoicebotListenerHttpDC017C68",
+    "VoicebotNLBVoicebotListenerHttpVoicebotTargetHttpGroupCAF5037B",
+    "VoicebotTaskDefTaskRoleDefaultPolicy0EEA97A4",
+    "VoicebotTaskDefTaskRole297D2DF9"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotService/Service"
+   }
+  },
+  "VoicebotNLBSGD015169C": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for Voicebot NLB",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "VoicebotVPC819DA9D6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotNLBSG/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "NLB ingress restricted to CloudFront origin-facing IPs via AWS-managed prefix list.",
+       "id": "AwsSolutions-EC23"
+      }
+     ]
+    }
+   }
+  },
+  "VoicebotNLBSGfrompl3b927c5280BB863FC6": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "Allow HTTP/WebSocket traffic only from CloudFront",
+    "FromPort": 80,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "VoicebotNLBSGD015169C",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourcePrefixListId": "pl-3b927c52",
+    "ToPort": 80
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotNLBSG/from pl-3b927c52:80"
+   }
+  },
+  "VoicebotNLB2874189C": {
+   "Type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+   "Properties": {
+    "LoadBalancerAttributes": [
+     {
+      "Key": "deletion_protection.enabled",
+      "Value": "false"
+     }
+    ],
+    "Scheme": "internet-facing",
+    "SecurityGroups": [
+     {
+      "Fn::GetAtt": [
+       "VoicebotNLBSGD015169C",
+       "GroupId"
+      ]
+     }
+    ],
+    "Subnets": [
+     {
+      "Ref": "VoicebotVPCPublicSubnet1Subnet24296197"
+     }
+    ],
+    "Type": "network"
+   },
+   "DependsOn": [
+    "VoicebotVPCPublicSubnet1DefaultRouteB25A259C",
+    "VoicebotVPCPublicSubnet1RouteTableAssociationE932145C"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotNLB/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "Access logging not required for sample code.",
+       "id": "AwsSolutions-ELB2"
+      }
+     ]
+    }
+   }
+  },
+  "VoicebotNLBVoicebotListenerHttpDC017C68": {
+   "Type": "AWS::ElasticLoadBalancingV2::Listener",
+   "Properties": {
+    "DefaultActions": [
+     {
+      "TargetGroupArn": {
+       "Ref": "VoicebotNLBVoicebotListenerHttpVoicebotTargetHttpGroupCAF5037B"
+      },
+      "Type": "forward"
+     }
+    ],
+    "LoadBalancerArn": {
+     "Ref": "VoicebotNLB2874189C"
+    },
+    "Port": 80,
+    "Protocol": "TCP"
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotNLB/VoicebotListenerHttp/Resource"
+   }
+  },
+  "VoicebotNLBVoicebotListenerHttpVoicebotTargetHttpGroupCAF5037B": {
+   "Type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+   "Properties": {
+    "HealthCheckEnabled": true,
+    "HealthCheckPath": "/health",
+    "HealthCheckPort": "8080",
+    "HealthCheckProtocol": "HTTP",
+    "Port": 8080,
+    "Protocol": "TCP",
+    "TargetType": "ip",
+    "VpcId": {
+     "Ref": "VoicebotVPC819DA9D6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotNLB/VoicebotListenerHttp/VoicebotTargetHttpGroup/Resource"
+   }
+  },
+  "VoicebotFrontendBucket009169F8": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "AccessControl": "Private",
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "Tags": [
+     {
+      "Key": "aws-cdk:auto-delete-objects",
+      "Value": "true"
+     },
+     {
+      "Key": "aws-cdk:cr-owned:ba73f9d8",
+      "Value": "true"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotFrontendBucket/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "S3 access logging not required for sample code.",
+       "id": "AwsSolutions-S1"
+      }
+     ]
+    }
+   }
+  },
+  "VoicebotFrontendBucketPolicy55E920C2": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "VoicebotFrontendBucket009169F8"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "s3:*",
+       "Condition": {
+        "Bool": {
+         "aws:SecureTransport": "false"
+        }
+       },
+       "Effect": "Deny",
+       "Principal": {
+        "AWS": "*"
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "VoicebotFrontendBucket009169F8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "VoicebotFrontendBucket009169F8",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:List*",
+        "s3:PutBucketPolicy"
+       ],
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": {
+         "Fn::GetAtt": [
+          "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+          "Arn"
+         ]
+        }
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "VoicebotFrontendBucket009169F8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "VoicebotFrontendBucket009169F8",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": "s3:GetObject",
+       "Condition": {
+        "StringEquals": {
+         "AWS:SourceArn": {
+          "Fn::Join": [
+           "",
+           [
+            "arn:",
+            {
+             "Ref": "AWS::Partition"
+            },
+            ":cloudfront::",
+            {
+             "Ref": "AWS::AccountId"
+            },
+            ":distribution/",
+            {
+             "Ref": "VoicebotDistribution5B4C3957"
+            }
+           ]
+          ]
+         }
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "cloudfront.amazonaws.com"
+       },
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          {
+           "Fn::GetAtt": [
+            "VoicebotFrontendBucket009169F8",
+            "Arn"
+           ]
+          },
+          "/*"
+         ]
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotFrontendBucket/Policy/Resource"
+   }
+  },
+  "VoicebotFrontendBucketAutoDeleteObjectsCustomResourceAC2DAF5F": {
+   "Type": "Custom::S3AutoDeleteObjects",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+      "Arn"
+     ]
+    },
+    "BucketName": {
+     "Ref": "VoicebotFrontendBucket009169F8"
+    }
+   },
+   "DependsOn": [
+    "VoicebotFrontendBucketPolicy55E920C2"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotFrontendBucket/AutoDeleteObjectsCustomResource/Default"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-095192198510-us-east-1",
+     "S3Key": "faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x",
+    "Description": {
+     "Fn::Join": [
+      "",
+      [
+       "Lambda function for auto-deleting objects in ",
+       {
+        "Ref": "VoicebotFrontendBucket009169F8"
+       },
+       " S3 bucket."
+      ]
+     ]
+    }
+   },
+   "DependsOn": [
+    "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6",
+    "aws:asset:property": "Code"
+   }
+  },
+  "WebSocketOriginRequestPolicy5FA3946C": {
+   "Type": "AWS::CloudFront::OriginRequestPolicy",
+   "Properties": {
+    "OriginRequestPolicyConfig": {
+     "Comment": "Origin request policy for WebSocket connections",
+     "CookiesConfig": {
+      "CookieBehavior": "all"
+     },
+     "HeadersConfig": {
+      "HeaderBehavior": "whitelist",
+      "Headers": [
+       "Sec-WebSocket-Key",
+       "Sec-WebSocket-Version",
+       "Sec-WebSocket-Protocol",
+       "Sec-WebSocket-Accept"
+      ]
+     },
+     "Name": "WebSocketPolicy-VoicebotStack",
+     "QueryStringsConfig": {
+      "QueryStringBehavior": "all"
+     }
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/WebSocketOriginRequestPolicy/Resource"
+   }
+  },
+  "VoicebotDistributionOrigin1S3OriginAccessControlD3695DE9": {
+   "Type": "AWS::CloudFront::OriginAccessControl",
+   "Properties": {
+    "OriginAccessControlConfig": {
+     "Name": "VoicebotStackVoicebotDistribOrigin1S3OriginAccessControl2414A8F9",
+     "OriginAccessControlOriginType": "s3",
+     "SigningBehavior": "always",
+     "SigningProtocol": "sigv4"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotDistribution/Origin1/S3OriginAccessControl/Resource"
+   }
+  },
+  "VoicebotDistribution5B4C3957": {
+   "Type": "AWS::CloudFront::Distribution",
+   "Properties": {
+    "DistributionConfig": {
+     "CacheBehaviors": [
+      {
+       "AllowedMethods": [
+        "GET",
+        "HEAD",
+        "OPTIONS",
+        "PUT",
+        "PATCH",
+        "POST",
+        "DELETE"
+       ],
+       "CachePolicyId": "4135ea2d-6df8-44a3-9df3-4b5a84be39ad",
+       "Compress": true,
+       "OriginRequestPolicyId": {
+        "Ref": "WebSocketOriginRequestPolicy5FA3946C"
+       },
+       "PathPattern": "/ws",
+       "TargetOriginId": "VoicebotStackVoicebotDistributionOrigin20417774F",
+       "ViewerProtocolPolicy": "redirect-to-https"
+      }
+     ],
+     "Comment": "Voicebot Frontend Distribution",
+     "CustomErrorResponses": [
+      {
+       "ErrorCode": 403,
+       "ResponseCode": 200,
+       "ResponsePagePath": "/index.html"
+      },
+      {
+       "ErrorCode": 404,
+       "ResponseCode": 200,
+       "ResponsePagePath": "/index.html"
+      }
+     ],
+     "DefaultCacheBehavior": {
+      "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+      "Compress": true,
+      "TargetOriginId": "VoicebotStackVoicebotDistributionOrigin114DC1212",
+      "ViewerProtocolPolicy": "redirect-to-https"
+     },
+     "DefaultRootObject": "index.html",
+     "Enabled": true,
+     "HttpVersion": "http2",
+     "IPV6Enabled": true,
+     "Origins": [
+      {
+       "DomainName": {
+        "Fn::GetAtt": [
+         "VoicebotFrontendBucket009169F8",
+         "RegionalDomainName"
+        ]
+       },
+       "Id": "VoicebotStackVoicebotDistributionOrigin114DC1212",
+       "OriginAccessControlId": {
+        "Fn::GetAtt": [
+         "VoicebotDistributionOrigin1S3OriginAccessControlD3695DE9",
+         "Id"
+        ]
+       },
+       "S3OriginConfig": {
+        "OriginAccessIdentity": ""
+       }
+      },
+      {
+       "CustomOriginConfig": {
+        "OriginProtocolPolicy": "http-only",
+        "OriginSSLProtocols": [
+         "TLSv1.2"
+        ]
+       },
+       "DomainName": {
+        "Fn::GetAtt": [
+         "VoicebotNLB2874189C",
+         "DNSName"
+        ]
+       },
+       "Id": "VoicebotStackVoicebotDistributionOrigin20417774F"
+      }
+     ],
+     "Restrictions": {
+      "GeoRestriction": {
+       "Locations": [
+        "IN"
+       ],
+       "RestrictionType": "whitelist"
+      }
+     }
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotDistribution/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "CloudFront access logging not required for sample code.",
+       "id": "AwsSolutions-CFR3"
+      },
+      {
+       "reason": "Default CloudFront viewer certificate is sufficient for sample code. Already uses TLS 1.2 minimum.",
+       "id": "AwsSolutions-CFR4"
+      },
+      {
+       "reason": "HTTP_ONLY to origin is acceptable for prototypes as NLB is within AWS network. CloudFront terminates TLS at edge for viewer connections.",
+       "id": "AwsSolutions-CFR5"
+      },
+      {
+       "reason": "AWS WAF integration not required for sample/demo code.",
+       "id": "AwsSolutions-CFR2"
+      }
+     ]
+    }
+   }
+  },
+  "VoicebotFrontendDeploymentAwsCliLayerD6C5F244": {
+   "Type": "AWS::Lambda::LayerVersion",
+   "Properties": {
+    "Content": {
+     "S3Bucket": "cdk-hnb659fds-assets-095192198510-us-east-1",
+     "S3Key": "c49d356cac773d491c5f7ac148995a1181498a8e289429f8612a7f7e3814f535.zip"
+    },
+    "Description": "/opt/awscli/aws"
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotFrontendDeployment/AwsCliLayer/Resource",
+    "aws:asset:path": "asset.c49d356cac773d491c5f7ac148995a1181498a8e289429f8612a7f7e3814f535.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Content"
+   }
+  },
+  "VoicebotFrontendDeploymentCustomResource78C59841": {
+   "Type": "Custom::CDKBucketDeployment",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536",
+      "Arn"
+     ]
+    },
+    "SourceBucketNames": [
+     "cdk-hnb659fds-assets-095192198510-us-east-1",
+     "cdk-hnb659fds-assets-095192198510-us-east-1"
+    ],
+    "SourceObjectKeys": [
+     "1fff41b7379c1ab815cdf0cdcc03b52f9a61027d659830efd2024426a6d7446a.zip",
+     "5ee39d54a597246dfe7020cb66d5125f2828282839285720ec2402ab64344020.zip"
+    ],
+    "SourceMarkers": [
+     {},
+     {
+      "<<marker:0xbaba:0>>": {
+       "Ref": "VoicebotUserPoolVoicebotUserPoolClient94E279BC"
+      },
+      "<<marker:0xbaba:1>>": {
+       "Ref": "VoicebotUserPool243F70CD"
+      },
+      "<<marker:0xbaba:2>>": {
+       "Ref": "VoicebotIdentityPool"
+      },
+      "<<marker:0xbaba:3>>": {
+       "Fn::GetAtt": [
+        "VoicebotDistribution5B4C3957",
+        "DomainName"
+       ]
+      }
+     }
+    ],
+    "SourceMarkersConfig": [
+     {},
+     {}
+    ],
+    "DestinationBucketName": {
+     "Ref": "VoicebotFrontendBucket009169F8"
+    },
+    "WaitForDistributionInvalidation": true,
+    "Prune": true,
+    "DistributionId": {
+     "Ref": "VoicebotDistribution5B4C3957"
+    },
+    "DistributionPaths": [
+     "/*"
+    ],
+    "OutputObjectKeys": true
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/VoicebotFrontendDeployment/CustomResource/Default"
+   }
+  },
+  "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "AWS managed policy used by CDK BucketDeployment custom resource.",
+       "id": "AwsSolutions-IAM4",
+       "applies_to": [
+        "Policy::arn:<AWS::Partition>:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        "arn:aws:s3:::cdk-hnb659fds-assets-095192198510-us-east-1",
+        "arn:aws:s3:::cdk-hnb659fds-assets-095192198510-us-east-1/*"
+       ]
+      },
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "VoicebotFrontendBucket009169F8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "VoicebotFrontendBucket009169F8",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "cloudfront:CreateInvalidation",
+        "cloudfront:GetInvalidation"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF",
+    "Roles": [
+     {
+      "Ref": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/DefaultPolicy/Resource",
+    "cdk_nag": {
+     "rules_to_suppress": [
+      {
+       "reason": "Wildcard permissions required by CDK BucketDeployment for S3 operations.",
+       "id": "AwsSolutions-IAM5"
+      }
+     ]
+    }
+   }
+  },
+  "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-095192198510-us-east-1",
+     "S3Key": "3423a042b818e31c1e34a19d6689ab2e5f9b70fcbe9e71df66f241b20a200bd9.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "AWS_CA_BUNDLE": "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem"
+     }
+    },
+    "Handler": "index.handler",
+    "Layers": [
+     {
+      "Ref": "VoicebotFrontendDeploymentAwsCliLayerD6C5F244"
+     }
+    ],
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265",
+      "Arn"
+     ]
+    },
+    "Runtime": "python3.13",
+    "Timeout": 900
+   },
+   "DependsOn": [
+    "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF",
+    "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/Resource",
+    "aws:asset:path": "asset.3423a042b818e31c1e34a19d6689ab2e5f9b70fcbe9e71df66f241b20a200bd9",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CLogGroup817B64E9": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": {
+     "Fn::Join": [
+      "",
+      [
+       "/aws/lambda/",
+       {
+        "Ref": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536"
+       }
+      ]
+     ]
+    },
+    "RetentionInDays": 731
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/LogGroup/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64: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"
+   },
+   "Metadata": {
+    "aws:cdk:path": "VoicebotStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "CloudFrontURL": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Fn::GetAtt": [
+        "VoicebotDistribution5B4C3957",
+        "DomainName"
+       ]
+      }
+     ]
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

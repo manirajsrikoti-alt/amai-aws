@@ -1,0 +1,18 @@
+[
+  {
+    "id": "3lzc3vjbxi",
+    "name": "amai-api",
+    "createdDate": "2026-06-08T23:00:37+05:30",
+    "apiKeySource": "HEADER",
+    "endpointConfiguration": {
+      "types": [
+        "REGIONAL"
+      ],
+      "ipAddressType": "ipv4"
+    },
+    "disableExecuteApiEndpoint": false,
+    "rootResourceId": "7kj0ozt5te",
+    "securityPolicy": "TLS_1_0",
+    "apiStatus": "AVAILABLE"
+  }
+]

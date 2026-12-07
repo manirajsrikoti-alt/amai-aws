@@ -1,0 +1,70 @@
+{
+  "Schedules": [
+    {
+      "Arn": "arn:aws:scheduler:us-east-1:095192198510:schedule/default/amai-call-1781549063721",
+      "CreationDate": "2026-06-16T00:14:23.793000+05:30",
+      "GroupName": "default",
+      "LastModificationDate": "2026-06-16T00:14:23.793000+05:30",
+      "Name": "amai-call-1781549063721",
+      "State": "ENABLED",
+      "Target": {
+        "Arn": "arn:aws:lambda:us-east-1:095192198510:function:amai-phone-call"
+      }
+    },
+    {
+      "Arn": "arn:aws:scheduler:us-east-1:095192198510:schedule/default/amai-call-1781618010487",
+      "CreationDate": "2026-06-16T19:23:30.566000+05:30",
+      "GroupName": "default",
+      "LastModificationDate": "2026-06-16T19:23:30.566000+05:30",
+      "Name": "amai-call-1781618010487",
+      "State": "ENABLED",
+      "Target": {
+        "Arn": "arn:aws:lambda:us-east-1:095192198510:function:amai-phone-call"
+      }
+    },
+    {
+      "Arn": "arn:aws:scheduler:us-east-1:095192198510:schedule/default/amai-call-1781617802032",
+      "CreationDate": "2026-06-16T19:20:02.107000+05:30",
+      "GroupName": "default",
+      "LastModificationDate": "2026-06-16T19:20:02.107000+05:30",
+      "Name": "amai-call-1781617802032",
+      "State": "ENABLED",
+      "Target": {
+        "Arn": "arn:aws:lambda:us-east-1:095192198510:function:amai-phone-call"
+      }
+    },
+    {
+      "Arn": "arn:aws:scheduler:us-east-1:095192198510:schedule/default/amai-call-1781549601367",
+      "CreationDate": "2026-06-16T00:23:21.443000+05:30",
+      "GroupName": "default",
+      "LastModificationDate": "2026-06-16T00:23:21.443000+05:30",
+      "Name": "amai-call-1781549601367",
+      "State": "ENABLED",
+      "Target": {
+        "Arn": "arn:aws:lambda:us-east-1:095192198510:function:amai-phone-call"
+      }
+    },
+    {
+      "Arn": "arn:aws:scheduler:us-east-1:095192198510:schedule/default/amai-call-1781510498390",
+      "CreationDate": "2026-06-15T13:31:38.477000+05:30",
+      "GroupName": "default",
+      "LastModificationDate": "2026-06-15T13:31:38.477000+05:30",
+      "Name": "amai-call-1781510498390",
+      "State": "ENABLED",
+      "Target": {
+        "Arn": "arn:aws:lambda:us-east-1:095192198510:function:amai-phone-call"
+      }
+    },
+    {
+      "Arn": "arn:aws:scheduler:us-east-1:095192198510:schedule/default/amai-call-1781427840170",
+      "CreationDate": "2026-06-14T14:34:00.254000+05:30",
+      "GroupName": "default",
+      "LastModificationDate": "2026-06-14T14:34:00.254000+05:30",
+      "Name": "amai-call-1781427840170",
+      "State": "ENABLED",
+      "Target": {
+        "Arn": "arn:aws:lambda:us-east-1:095192198510:function:amai-phone-call"
+      }
+    }
+  ]
+}
