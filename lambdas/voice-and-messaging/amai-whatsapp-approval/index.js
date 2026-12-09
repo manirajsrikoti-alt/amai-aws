@@ -25,6 +25,7 @@
  */
 
 const https = require('https');
+const crypto = require('crypto');
 const { DynamoDBClient, QueryCommand, UpdateItemCommand, GetItemCommand } = require('@aws-sdk/client-dynamodb');
 const { LambdaClient, InvokeCommand } = require('@aws-sdk/client-lambda');
 
@@ -43,6 +44,22 @@ exports.handler = async (event) => {
     const method = event.requestContext?.http?.method || event.httpMethod;
     if (method === 'GET') {
         return handleVerification(event.queryStringParameters || {});
+    }
+
+    // ── POST: verify Meta X-Hub-Signature-256 before trusting webhook ──
+    const appSecret = process.env.WHATSAPP_APP_SECRET || process.env.APP_SECRET;
+    if (appSecret) {
+        const sigHeader =
+            event.headers?.['x-hub-signature-256'] ||
+            event.headers?.['X-Hub-Signature-256'] ||
+            '';
+        const rawBody = event.isBase64Encoded
+            ? Buffer.from(event.body || '', 'base64')
+            : Buffer.from(typeof event.body === 'string' ? event.body : JSON.stringify(event.body || {}), 'utf8');
+        if (!verifyHubSignature(rawBody, sigHeader, appSecret)) {
+            console.warn('🚫 Rejected WhatsApp webhook: invalid X-Hub-Signature-256');
+            return { statusCode: 401, body: 'Invalid signature' };
+        }
     }
 
     // ── POST: an actual incoming message/status event ──
@@ -83,6 +100,14 @@ exports.handler = async (event) => {
 
     return { statusCode: 200, body: 'EVENT_RECEIVED' };
 };
+
+function verifyHubSignature(rawBody, signatureHeader, secret) {
+    if (!signatureHeader || !String(signatureHeader).startsWith('sha256=')) return false;
+    const expected = 'sha256=' + crypto.createHmac('sha256', secret).update(rawBody).digest('hex');
+    const a = Buffer.from(String(signatureHeader));
+    const b = Buffer.from(expected);
+    return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
 
 function handleVerification(params) {
     const mode = params['hub.mode'];

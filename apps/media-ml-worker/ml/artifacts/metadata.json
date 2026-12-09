@@ -1,0 +1,6 @@
+{
+  "real_performance_rows": 10,
+  "post_training_rows": 310,
+  "lead_training_rows": 400,
+  "churn_training_rows": 300
+}

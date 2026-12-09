@@ -170,10 +170,17 @@
             }
         }
         
+        function safeHTML(text) {
+            return String(text ?? '')
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/(https?:\/\/[^\s<&]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:#ff8c00;text-decoration:underline;">$1</a>')
+                .replace(/\n/g, '<br>');
+        }
+
         function addMessage(text, role) {
             const div = document.createElement('div');
             div.className = `message ${role}`;
-            div.innerHTML = `<div class="avatar">${role === 'assistant' ? '🤖' : '👤'}</div><div class="content">${text}</div>`;
+            div.innerHTML = `<div class="avatar">${role === 'assistant' ? '🤖' : '👤'}</div><div class="content">${safeHTML(text)}</div>`;
             messagesDiv.appendChild(div);
             messagesDiv.scrollTop = messagesDiv.scrollHeight;
         }

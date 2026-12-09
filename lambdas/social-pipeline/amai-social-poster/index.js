@@ -1,4 +1,5 @@
 const https = require("https");
+const crypto = require("crypto");
 const { DynamoDBClient, UpdateItemCommand, GetItemCommand } = require("@aws-sdk/client-dynamodb");
 
 const dynamodb = new DynamoDBClient({ region: "us-east-1" });
@@ -87,6 +88,17 @@ exports.handler = async (event) => {
     }
 };
 
+function decryptToken(stored) {
+    if (!stored || !String(stored).startsWith("enc:v1:")) return stored;
+    const rawKey = process.env.TOKEN_ENCRYPTION_KEY || process.env.APP_SECRET || "";
+    if (!rawKey) throw new Error("TOKEN_ENCRYPTION_KEY is required to decrypt stored token");
+    const key = crypto.createHash("sha256").update(rawKey).digest();
+    const [ivB64, tagB64, encB64] = String(stored).slice(7).split(".");
+    const decipher = crypto.createDecipheriv("aes-256-gcm", key, Buffer.from(ivB64, "base64url"));
+    decipher.setAuthTag(Buffer.from(tagB64, "base64url"));
+    return Buffer.concat([decipher.update(Buffer.from(encB64, "base64url")), decipher.final()]).toString("utf8");
+}
+
 async function getUserToken(customerId) {
     try {
         const response = await dynamodb.send(new GetItemCommand({
@@ -95,7 +107,7 @@ async function getUserToken(customerId) {
         }));
         if (!response.Item) return null;
         return {
-            accessToken: response.Item.accessToken?.S,
+            accessToken: decryptToken(response.Item.accessToken?.S),
             igUserId: response.Item.igUserId?.S,
             expiresAt: response.Item.expiresAt?.N ? Number(response.Item.expiresAt.N) : null
         };

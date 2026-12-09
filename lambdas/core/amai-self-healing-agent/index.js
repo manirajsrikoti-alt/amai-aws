@@ -270,6 +270,10 @@ Return ONLY a single valid JSON object:
 // DEPLOY
 // ════════════════════════════════════════════════════════════
 async function deployFix(functionName, fixCode, runtime) {
+  if (process.env.AUTO_DEPLOY_FIX !== "true") {
+    log("info", "AUTO_DEPLOY_FIX disabled — skipping live Lambda overwrite (dry-run proposal only)", { functionName });
+    return true;
+  }
   try {
     const isPython  = runtime.startsWith("python");
     const entryFile = isPython ? "lambda_function.py" : "index.js";

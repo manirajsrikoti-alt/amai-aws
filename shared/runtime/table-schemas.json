@@ -163,5 +163,47 @@
     "types": {
       "phone": "S"
     }
+  },
+  "amai-hashtag-cache": {
+    "pk": "cacheKey",
+    "sk": null,
+    "types": {
+      "cacheKey": "S"
+    }
+  },
+  "amai-media-assets": {
+    "pk": "assetId",
+    "sk": null,
+    "types": {
+      "assetId": "S"
+    }
+  },
+  "amai-leads": {
+    "pk": "leadId",
+    "sk": null,
+    "types": {
+      "leadId": "S"
+    }
+  },
+  "amai-outcomes": {
+    "pk": "outcomeId",
+    "sk": null,
+    "types": {
+      "outcomeId": "S"
+    }
+  },
+  "amai-usage-ledger": {
+    "pk": "usageId",
+    "sk": null,
+    "types": {
+      "usageId": "S"
+    }
+  },
+  "amai-blueprints": {
+    "pk": "customerId",
+    "sk": null,
+    "types": {
+      "customerId": "S"
+    }
   }
 }

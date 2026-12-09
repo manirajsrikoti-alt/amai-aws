@@ -13,7 +13,7 @@ const chime = new ChimeSDKVoiceClient({ region: "us-east-1" });
 // CONFIG
 // ============================================================
 const REGION = process.env.AWS_REGION || "us-east-1";
-const CALL_TABLE = process.env.CALL_TABLE || "amai-call-logs";
+const CALL_TABLE = process.env.CALL_TABLE || "amai-calls";
 const SMA_ID = process.env.SMA_ID || ""; // Your SIP media application ID
 
 // Polly "Kajal" is Amazon's Indian English neural voice - much more

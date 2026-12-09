@@ -12,6 +12,7 @@ __pycache__/
 
 # Build / packaging artifacts
 *.zip
+*.pkl
 dist/
 public/
 .vercel/

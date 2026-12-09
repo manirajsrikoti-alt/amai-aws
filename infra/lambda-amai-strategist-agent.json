@@ -18,7 +18,7 @@
         "STRATEGY_TABLE": "amai-strategy",
         "TIMEZONE_OFFSET_HOURS": "5.5",
         "MEMORY_AGENT": "amai-memory-agent",
-        "RESEARCHER_AGENT": "amai-researcher",
+        "RESEARCHER_AGENT": "amai-researcher-agent",
         "PERFORMANCE_TABLE": "amai-performance",
         "MIN_POSTS_FOR_STRATEGY": "5",
         "RESEARCH_TABLE": "amai-research",

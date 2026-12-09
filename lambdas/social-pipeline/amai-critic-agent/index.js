@@ -16,8 +16,8 @@ const CONFIG = {
     STRATEGY_TABLE: process.env.STRATEGY_TABLE || "amai-strategy",
     BEDROCK_MODEL: process.env.BEDROCK_MODEL || "amazon.nova-micro-v1:0",
     MEMORY_AGENT: process.env.MEMORY_AGENT || "amai-memory-agent",
-    RESEARCHER_AGENT: process.env.RESEARCHER_AGENT || "amai-researcher",
-    STRATEGIST_AGENT: process.env.STRATEGIST_AGENT || "amai-strategist",
+    RESEARCHER_AGENT: process.env.RESEARCHER_AGENT || "amai-researcher-agent",
+    STRATEGIST_AGENT: process.env.STRATEGIST_AGENT || "amai-strategist-agent",
     MIN_SCORE_TO_PASS: parseInt(process.env.MIN_SCORE_TO_PASS || "70", 10),
     MIN_SCORE_TO_AUTO_APPROVE: parseInt(process.env.MIN_SCORE_TO_AUTO_APPROVE || "85", 10),
     CACHE_TTL_MS: parseInt(process.env.CACHE_TTL_MS || "3600000", 10), // 1 hour

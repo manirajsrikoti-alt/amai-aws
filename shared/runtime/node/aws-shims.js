@@ -378,14 +378,40 @@ async function invokeLocalLambda(functionName, payloadObj) {
       }
     );
     if (proc.error && fnName === "amai-chat-v2") {
-      // Serverless Node fallback (e.g. Vercel) when python3 binary is unavailable
+      // Serverless Node fallback (e.g. Vercel) when python3 binary is unavailable: render template.html directly
       const info = payloadObj?.business_info || {};
       const name = (info.business_name || "Your_Business").replace(/[^a-zA-Z0-9]/g, "_");
       const key = `strategies/${name}_${Date.now()}.html`;
+      const tplPath = path.join(REPO_ROOT, "lambdas", "core", "amai-chat-v2", "template.html");
+      let html = fs.existsSync(tplPath)
+        ? fs.readFileSync(tplPath, "utf8")
+        : `<!DOCTYPE html><html><body><h1>AMAI Strategy — ${info.business_name || "Business"}</h1></body></html>`;
+      const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const reps = {
+        "{{business_name}}": esc(info.business_name || "Your Business"),
+        "{{city}}": esc(info.city || "Your City"),
+        "{{budget}}": esc(info.budget || "15000"),
+        "{{goal}}": esc(info.goal || "Grow business"),
+        "{{products}}": esc(info.products || "Products & Services"),
+        "{{phone}}": esc(info.phone || payloadObj?.phone || ""),
+        "{{competitors}}": esc(info.competitors || "Local competitors"),
+        "{{usp}}": esc(info.usp || "Quality service"),
+        "{{customers_find}}": esc(info.customers_find || "Online & local search"),
+      };
+      for (const [k, v] of Object.entries(reps)) html = html.split(k).join(v);
+      const bucket = process.env.PDF_BUCKET || "amai-pdfs-maniraj";
+      const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
+      const s3 = new S3Client({ region: process.env.AWS_REGION || "us-east-1" });
+      await s3.send(new PutObjectCommand({ Bucket: bucket, Key: key, Body: html, ContentType: "text/html" }));
       return {
         success: true,
-        pdf_url: `/s3/amai-pdfs-maniraj/${key}`,
-        note: "Generated fallback reference (python3 runtime unavailable in serverless Node)",
+        pdf_url: process.env.STORAGE_PROVIDER === "s3"
+          ? await require("@aws-sdk/s3-request-presigner").getSignedUrl(
+              s3,
+              new (require("@aws-sdk/client-s3").GetObjectCommand)({ Bucket: bucket, Key: key }),
+              { expiresIn: 86400 }
+            )
+          : `/s3/${bucket}/${key}`,
       };
     }
     if (proc.status !== 0) {

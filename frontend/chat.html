@@ -421,8 +421,19 @@
     scrollToBottom();
   }
 
+  function sanitizeUrl(raw) {
+    if (!raw || typeof raw !== 'string') return null;
+    if (raw.startsWith('/s3/') || raw.startsWith('/api/')) return raw;
+    try {
+      const u = new URL(raw);
+      return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : null;
+    } catch { return null; }
+  }
+
   function showPDFReady(pdfUrl) {
     if (pdfShown) return;
+    const safeUrl = sanitizeUrl(pdfUrl);
+    if (!safeUrl) return;
     pdfShown = true;
 
     addMessage('✅ Your personalised marketing strategy is ready!', 'ai');
@@ -434,9 +445,13 @@
     av.textContent = 'A';
     const bub = document.createElement('div');
     bub.className = 'bubble';
-    bub.innerHTML = '📄 <a href="' + pdfUrl + '" target="_blank" rel="noopener" '
-      + 'style="color:#ff8c00;font-weight:bold;text-decoration:underline;">'
-      + 'Click here to view your strategy</a>';
+    const anchor = document.createElement('a');
+    anchor.href = safeUrl;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    anchor.style.cssText = 'color:#ff8c00;font-weight:bold;text-decoration:underline;';
+    anchor.textContent = 'Click here to view your strategy';
+    bub.append('📄 ', anchor);
     linkWrap.appendChild(av);
     linkWrap.appendChild(bub);
     messagesEl.appendChild(linkWrap);
@@ -464,7 +479,7 @@
         clearInterval(interval);
         bub2.textContent = 'Strategy page opened! Feel free to ask me anything else.';
         bub2.style.color = '#22c55e';
-        window.open(pdfUrl, '_blank');
+        window.open(safeUrl, '_blank', 'noopener,noreferrer');
         showConnectInstagramPrompt();
       }
     }, 1000);

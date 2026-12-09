@@ -6,7 +6,7 @@
   "functions": {
     "api/**/*.js": {
       "maxDuration": 60,
-      "includeFiles": "{lambdas/**,shared/**,infra/lambda-*.json,s3-assets/amai-pdfs-maniraj/knowledge/**}"
+      "includeFiles": "{apps/**,lambdas/**,shared/**,infra/lambda-*.json,s3-assets/amai-pdfs-maniraj/knowledge/**}"
     }
   }
 }

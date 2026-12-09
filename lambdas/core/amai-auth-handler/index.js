@@ -21,6 +21,7 @@
  */
 
 const https = require('https');
+const crypto = require('crypto');
 const { DynamoDBClient, PutItemCommand } = require('@aws-sdk/client-dynamodb');
 
 const dynamodb = new DynamoDBClient({ region: 'us-east-1' });
@@ -39,18 +40,19 @@ exports.handler = async (event) => {
 
     const queryParams = event.queryStringParameters || {};
     const code = queryParams.code;
-    const state = queryParams.state; // your internal user/customer id, passed through the OAuth flow
+    const rawState = queryParams.state; // signed state or customer_id
     const oauthError = queryParams.error;
 
     if (oauthError) {
         // User cancelled, or denied a permission — fail gracefully, don't treat as a server error
         console.log('User declined or cancelled OAuth:', queryParams.error_description || oauthError);
+        const safeErr = escapeHtml(queryParams.error_description || oauthError);
         return {
             statusCode: 200,
             headers: { 'Content-Type': 'text/html' },
             body: `<!DOCTYPE html><html><body style="font-family:sans-serif;text-align:center;padding:60px;background:#080808;color:#f0ede8;">
                 <h1 style="color:#ff4b2b;">Connection cancelled</h1>
-                <p>${queryParams.error_description || oauthError}</p>
+                <p>${safeErr}</p>
             </body></html>`
         };
     }
@@ -58,8 +60,9 @@ exports.handler = async (event) => {
     if (!code) {
         return { statusCode: 400, body: JSON.stringify({ error: 'Missing authorization code' }) };
     }
+    const state = verifyOAuthState(rawState);
     if (!state) {
-        return { statusCode: 400, body: JSON.stringify({ error: 'Missing state parameter (customer_id)' }) };
+        return { statusCode: 400, body: JSON.stringify({ error: 'Invalid or expired OAuth state parameter' }) };
     }
 
     try {
@@ -88,7 +91,7 @@ exports.handler = async (event) => {
             headers: { 'Content-Type': 'text/html' },
             body: `<!DOCTYPE html><html><body style="font-family:sans-serif;text-align:center;padding:60px;background:#080808;color:#f0ede8;">
                 <h1 style="color:#22c55e;">✅ Instagram Connected!</h1>
-                <p>Your account (ID: ${verifiedId}) is now linked to AMAI.</p>
+                <p>Your account (ID: ${escapeHtml(verifiedId)}) is now linked to AMAI.</p>
                 <p style="color:#888;font-size:0.9rem;">You can close this window and return to the chat.</p>
             </body></html>`
         };
@@ -159,15 +162,58 @@ async function exchangeForLongLivedToken(shortLivedToken) {
     return await makeRequest('GET', url);
 }
 
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function verifyOAuthState(rawState, maxAgeMs = 15 * 60 * 1000) {
+    if (!rawState) return null;
+    const secret = process.env.OAUTH_STATE_SECRET || process.env.APP_SECRET || '';
+    if (!String(rawState).includes('.')) {
+        return process.env.ALLOW_UNSIGNED_OAUTH_STATE === 'true' ? String(rawState) : null;
+    }
+    if (!secret) return null;
+    const [payload, sig] = String(rawState).split('.');
+    if (!payload || !sig) return null;
+    const expected = crypto.createHmac('sha256', secret).update(payload).digest('base64url');
+    const a = Buffer.from(sig);
+    const b = Buffer.from(expected);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+    const decoded = Buffer.from(payload, 'base64url').toString('utf8');
+    const idx = decoded.lastIndexOf('|');
+    if (idx === -1) return null;
+    const customerId = decoded.slice(0, idx);
+    const ts = Number(decoded.slice(idx + 1));
+    if (!Number.isFinite(ts) || Date.now() - ts > maxAgeMs) return null;
+    return customerId;
+}
+
+function encryptToken(plaintext) {
+    const rawKey = process.env.TOKEN_ENCRYPTION_KEY || process.env.APP_SECRET || '';
+    if (!plaintext || !rawKey || String(plaintext).startsWith('enc:v1:')) return plaintext;
+    const key = crypto.createHash('sha256').update(rawKey).digest();
+    const iv = crypto.randomBytes(12);
+    const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
+    const enc = Buffer.concat([cipher.update(String(plaintext), 'utf8'), cipher.final()]);
+    const tag = cipher.getAuthTag();
+    return `enc:v1:${iv.toString('base64url')}.${tag.toString('base64url')}.${enc.toString('base64url')}`;
+}
+
 async function storeToken(customerId, tokenData) {
     const now = Math.floor(Date.now() / 1000);
     const expiresAtSeconds = now + (tokenData.expiresInSeconds || 60 * 24 * 60 * 60);
+    const encryptedAccessToken = encryptToken(tokenData.accessToken);
 
     await dynamodb.send(new PutItemCommand({
         TableName: TABLE_NAME,
         Item: {
             userId: { S: customerId },
-            accessToken: { S: tokenData.accessToken },
+            accessToken: { S: encryptedAccessToken },
             igUserId: { S: tokenData.igUserId },
             expiresAt: { N: String(expiresAtSeconds) }, // unix seconds — check against this before every post
             createdAt: { S: tokenData.createdAt },

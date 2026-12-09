@@ -15,9 +15,9 @@
     "Environment": {
       "Variables": {
         "STRATEGY_TABLE": "amai-strategy",
-        "STRATEGIST_AGENT": "amai-strategist",
+        "STRATEGIST_AGENT": "amai-strategist-agent",
         "MEMORY_AGENT": "amai-memory-agent",
-        "RESEARCHER_AGENT": "amai-researcher",
+        "RESEARCHER_AGENT": "amai-researcher-agent",
         "PERFORMANCE_WEIGHT": "0.4",
         "BRAND_VOICE_WEIGHT": "0.3",
         "MIN_SCORE_TO_AUTO_APPROVE": "85",

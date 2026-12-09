@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+scikit-learn
+xgboost
+lightgbm
+shap
+prophet
+pandas
+numpy
+psycopg2-binary
+python-dotenv

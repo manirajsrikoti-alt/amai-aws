@@ -16,7 +16,7 @@ const CONFIG = {
     CONTENT_TABLE: process.env.CONTENT_TABLE || "amai-social-content",
     BEDROCK_MODEL: process.env.BEDROCK_MODEL || "amazon.nova-micro-v1:0",
     MEMORY_AGENT: process.env.MEMORY_AGENT || "amai-memory-agent",
-    RESEARCHER_AGENT: process.env.RESEARCHER_AGENT || "amai-researcher",
+    RESEARCHER_AGENT: process.env.RESEARCHER_AGENT || "amai-researcher-agent",
     MAX_STRATEGY_HISTORY: parseInt(process.env.MAX_STRATEGY_HISTORY || "30", 10),
     CACHE_TTL_MS: parseInt(process.env.CACHE_TTL_MS || "3600000", 10), // 1 hour
     MIN_POSTS_FOR_STRATEGY: parseInt(process.env.MIN_POSTS_FOR_STRATEGY || "5", 10),

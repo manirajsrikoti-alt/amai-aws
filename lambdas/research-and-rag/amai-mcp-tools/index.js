@@ -43,7 +43,7 @@ function getBedrockClient() {
 
 const REGION               = process.env.AWS_REGION               || "us-east-1";
 const LOCATION_INDEX       = process.env.AWS_LOCATION_INDEX_NAME  || "AMAI-PlaceIndex";
-const CALL_LAMBDA          = process.env.CALL_LAMBDA              || "amai-omni-call";
+const CALL_LAMBDA          = process.env.CALL_LAMBDA              || "amai-chime-call";
 const PDF_BUCKET           = process.env.PDF_BUCKET               || "amai-pdfs-maniraj";
 const IDEMPOTENCY_TABLE    = process.env.IDEMPOTENCY_TABLE        || "amai-tool-idempotency";
 const SES_FROM_EMAIL       = process.env.SES_FROM_EMAIL           || "noreply@amai.in";

@@ -132,7 +132,7 @@
     return `https://www.instagram.com/oauth/authorize?${params.toString()}`;
   }
 
-  function init() {
+  async function init() {
     const phoneNumber = localStorage.getItem('amai_phone');
 
     if (!phoneNumber) {
@@ -144,6 +144,19 @@
     }
 
     document.getElementById('phoneDisplay').textContent = phoneNumber;
+    const isAppOrigin = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname.endsWith('.vercel.app');
+    if (isAppOrigin) {
+      try {
+        const res = await fetch(`${location.origin}/api/auth/instagram/start?phone=${encodeURIComponent(phoneNumber)}`);
+        const data = await res.json();
+        if (data.auth_url) {
+          document.getElementById('connectInstaBtn').href = data.auth_url;
+          return;
+        }
+      } catch (e) {
+        console.warn('Could not fetch signed OAuth URL:', e);
+      }
+    }
     document.getElementById('connectInstaBtn').href = buildInstagramConnectUrl(phoneNumber);
   }
 

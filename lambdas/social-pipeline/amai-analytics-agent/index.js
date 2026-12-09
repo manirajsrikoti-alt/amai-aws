@@ -19,9 +19,9 @@ const CONFIG = {
     BEDROCK_MODEL_ANALYTICS: process.env.BEDROCK_MODEL_ANALYTICS || "nvidia.nemotron-nano-3-30b",
     BEDROCK_MODEL_FALLBACK: process.env.BEDROCK_MODEL_FALLBACK || "amazon.nova-lite-v1:0",
     MEMORY_AGENT: process.env.MEMORY_AGENT || "amai-memory-agent",
-    RESEARCHER_AGENT: process.env.RESEARCHER_AGENT || "amai-researcher",
-    STRATEGIST_AGENT: process.env.STRATEGIST_AGENT || "amai-strategist",
-    CRITIC_AGENT: process.env.CRITIC_AGENT || "amai-critic",
+    RESEARCHER_AGENT: process.env.RESEARCHER_AGENT || "amai-researcher-agent",
+    STRATEGIST_AGENT: process.env.STRATEGIST_AGENT || "amai-strategist-agent",
+    CRITIC_AGENT: process.env.CRITIC_AGENT || "amai-critic-agent",
     CACHE_TTL_MS: parseInt(process.env.CACHE_TTL_MS || "1800000", 10), // 30 minutes
     DEFAULT_LOOKBACK_DAYS: parseInt(process.env.DEFAULT_LOOKBACK_DAYS || "30", 10),
     MAX_LOOKBACK_DAYS: parseInt(process.env.MAX_LOOKBACK_DAYS || "365", 10),

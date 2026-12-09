@@ -33,8 +33,9 @@
 
 "use strict";
 
+const crypto = require("crypto");
 const { BedrockRuntimeClient, InvokeModelCommand } = require("@aws-sdk/client-bedrock-runtime");
-const { DynamoDBClient, PutItemCommand, QueryCommand } = require("@aws-sdk/client-dynamodb");
+const { DynamoDBClient, PutItemCommand, QueryCommand, DeleteItemCommand } = require("@aws-sdk/client-dynamodb");
 const { LambdaClient, InvokeCommand } = require("@aws-sdk/client-lambda");
 
 // ── CONFIG ────────────────────────────────────────────────────
@@ -51,7 +52,7 @@ const CALL_AGENT  = process.env.CALL_AGENT  || "";
 
 // Fallback direct Lambdas (used when sub-agents not configured)
 const PDF_LAMBDA  = process.env.PDF_LAMBDA  || "amai-chat-v2";
-const CALL_LAMBDA = process.env.CALL_LAMBDA || "amai-omni-call";
+const CALL_LAMBDA = process.env.CALL_LAMBDA || "amai-chime-call";
 const RAG_LAMBDA  = process.env.RAG_LAMBDA  || "amai-rag";
 const MCP_TOOLS_LAMBDA = process.env.MCP_TOOLS_LAMBDA || "amai-mcp-tools";
 const WEB_SEARCH_LAMBDA = process.env.WEB_SEARCH_LAMBDA || "amai-websearch";
@@ -92,7 +93,8 @@ clog("info", "Orchestrator cold start", {
 // MAIN HANDLER
 // ════════════════════════════════════════════════════════════
 exports.handler = async (event) => {
-  clog("info", "Invoked", { preview: JSON.stringify(event).slice(0, 300) });
+  const traceId = event.trace_id || crypto.randomUUID();
+  clog("info", "Invoked", { traceId, preview: JSON.stringify(event).slice(0, 300) });
 
   // OPTIONS preflight
   if (event.httpMethod === "OPTIONS" ||
@@ -260,7 +262,7 @@ exports.handler = async (event) => {
   // ════════════════════════════════════════════════════════════
   // BRANCH B: Already complete — follow-up chat
   // ════════════════════════════════════════════════════════════
-  if (isComplete && businessInfo.pdf_generated) {
+  if (isComplete && businessInfo.pdf_generated && businessInfo.pipeline_status !== "failed") {
     const aiResponse = await getFollowUpResponse(userMessage, conversationHistory, businessInfo);
     conversationHistory.push({ role: "user",      content: userMessage  });
     conversationHistory.push({ role: "assistant", content: aiResponse });
@@ -279,21 +281,23 @@ exports.handler = async (event) => {
   // ════════════════════════════════════════════════════════════
   // BRANCH C: Profile just completed — full pipeline
   // ════════════════════════════════════════════════════════════
-  clog("info", "Profile complete — running pipeline", { memoryKey });
+  clog("info", "Profile complete — running pipeline", { traceId, memoryKey });
 
-  // Mark pdf_generated before lock so concurrent losers see it immediately
-  businessInfo.pdf_generated             = true;
+  businessInfo.pipeline_status           = "generating";
   businessInfo.pdf_generation_started_at = new Date().toISOString();
 
   const wonLock = await tryAcquirePdfLock(memoryKey, conversationHistory, businessInfo);
   if (!wonLock) {
-    clog("info", "Lost PDF lock — another invocation handling it", { memoryKey });
+    clog("info", "Lost PDF lock — another invocation handling it", { traceId, memoryKey });
     return respond(200, {
       response:         "Your strategy is being prepared! You'll receive it shortly.",
       profile_complete: true,
       pdf_url:          null,
+      trace_id:         traceId,
     });
   }
+
+  try {
 
   // ── Step 0: whole-conversation synthesis ──────────────────
   // Placed AFTER the lock so only the invocation that actually proceeds
@@ -390,34 +394,31 @@ exports.handler = async (event) => {
     });
   }
 
-  // ── Step 1: RAG insights ──────────────────────────────────
-  let ragData = null;
-  ragData = await (RAG_AGENT
-    ? callRagAgent(businessInfo)
-    : callRagLambda(businessInfo));
+  // ── Steps 1a, 1b, 1c: Run RAG + Web Search + Competitor Analysis in PARALLEL ──
+  const webQuery = [
+    businessInfo.products || businessInfo.business_name,
+    "marketing",
+    "trends",
+    businessInfo.city,
+  ].filter(Boolean).join(" ");
 
-  // ✅ ADD THIS BLOCK HERE — Web Search for current trends
-  let webSearchData = null;
-  try {
-    const webQuery = [
-      businessInfo.products || businessInfo.business_name,
-      "marketing",
-      "trends",
-      businessInfo.city
-    ].filter(Boolean).join(" ");
-    
-    webSearchData = await callWebSearch(webQuery);
-    if (webSearchData) {
-      businessInfo.web_insights = webSearchData;
-      clog("info", "✅ Web search insights added", { 
-        length: typeof webSearchData === 'string' ? webSearchData.length : 0
-      });
-    }
-  } catch (err) {
-    clog("warn", "⚠️ Web search failed (non-fatal)", { err: err.message });
-  }  
-  // Enrich businessInfo with RAG data for PDF generation
-  const competitorData = await callCompetitorTool(businessInfo);
+  const [ragSettled, webSettled, compSettled] = await Promise.allSettled([
+    RAG_AGENT ? callRagAgent(businessInfo) : callRagLambda(businessInfo),
+    callWebSearch(webQuery),
+    callCompetitorTool(businessInfo),
+  ]);
+
+  const ragData = ragSettled.status === "fulfilled" ? ragSettled.value : null;
+  const webSearchData = webSettled.status === "fulfilled" ? webSettled.value : null;
+  const competitorData = compSettled.status === "fulfilled" ? compSettled.value : null;
+
+  if (webSearchData) {
+    businessInfo.web_insights = webSearchData;
+    clog("info", "✅ Web search insights added", {
+      traceId,
+      length: typeof webSearchData === "string" ? webSearchData.length : 0,
+    });
+  }
 
   if (competitorData?.out_of_scope) {
     clog("info", "Business flagged out of scope — skipping PDF/call pipeline", {
@@ -519,11 +520,14 @@ exports.handler = async (event) => {
   businessInfo.call_triggered = callTriggered;
 
   // ── Persist final state ───────────────────────────────────
+  businessInfo.pdf_generated = true;
+  businessInfo.pipeline_status = "completed";
   conversationHistory.push({ role: "user",      content: userMessage });
   conversationHistory.push({ role: "assistant", content: "Strategy ready" });
   await saveMemory(memoryKey, conversationHistory, businessInfo);
 
   return respond(200, {
+    trace_id:         traceId,
     response:         buildCompletionMessage(businessInfo, pdfUrl, callTriggered),
     pdf_url:          pdfUrl,
     call_scheduled:   callTriggered,
@@ -541,6 +545,16 @@ exports.handler = async (event) => {
       source: businessInfo.competitor_source,
     },
   });
+  } catch (pipelineErr) {
+    clog("error", "Pipeline failed — resetting lock for retry", { traceId, memoryKey, err: pipelineErr.message });
+    businessInfo.pipeline_status = "failed";
+    businessInfo.pdf_generated = false;
+    try {
+      await saveMemory(memoryKey, conversationHistory, businessInfo);
+      await dynamo().send(new DeleteItemCommand({ TableName: MEMORY_TABLE, Key: { primaryKey: { S: `lock_${memoryKey}` } } }));
+    } catch {}
+    return respond(500, { error: "Strategy pipeline failed, please retry", trace_id: traceId });
+  }
 };
 
 // ════════════════════════════════════════════════════════════

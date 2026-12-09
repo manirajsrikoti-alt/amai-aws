@@ -23,6 +23,7 @@
  */
 
 const https = require('https');
+const crypto = require('crypto');
 const { DynamoDBClient, ScanCommand, GetItemCommand } = require('@aws-sdk/client-dynamodb');
 const { LambdaClient, InvokeCommand } = require('@aws-sdk/client-lambda');
 
@@ -163,6 +164,17 @@ async function trackOnePost(post) {
     return { success: !!recordResult?.success, engagement, likes, comments, reach };
 }
 
+function decryptToken(stored) {
+    if (!stored || !String(stored).startsWith('enc:v1:')) return stored;
+    const rawKey = process.env.TOKEN_ENCRYPTION_KEY || process.env.APP_SECRET || '';
+    if (!rawKey) throw new Error('TOKEN_ENCRYPTION_KEY is required to decrypt stored token');
+    const key = crypto.createHash('sha256').update(rawKey).digest();
+    const [ivB64, tagB64, encB64] = String(stored).slice(7).split('.');
+    const decipher = crypto.createDecipheriv('aes-256-gcm', key, Buffer.from(ivB64, 'base64url'));
+    decipher.setAuthTag(Buffer.from(tagB64, 'base64url'));
+    return Buffer.concat([decipher.update(Buffer.from(encB64, 'base64url')), decipher.final()]).toString('utf8');
+}
+
 async function getUserToken(customerId) {
     try {
         const response = await dynamodb.send(new GetItemCommand({
@@ -170,7 +182,7 @@ async function getUserToken(customerId) {
             Key: { userId: { S: customerId } }
         }));
         if (!response.Item) return null;
-        return { accessToken: response.Item.accessToken?.S };
+        return { accessToken: decryptToken(response.Item.accessToken?.S) };
     } catch (err) {
         console.error('DynamoDB error (user token table):', err);
         return null;

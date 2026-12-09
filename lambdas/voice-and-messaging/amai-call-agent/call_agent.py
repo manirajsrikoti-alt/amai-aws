@@ -1,9 +1,11 @@
 # call_agent.py
 import json
+import os
 import boto3
 from utils import normalizePhone
 
 lambda_client = boto3.client('lambda')
+CALL_LAMBDA = os.environ.get('CALL_LAMBDA', 'amai-chime-call')
 
 class CallAgent:
     """Makes outbound phone calls"""
@@ -15,12 +17,14 @@ class CallAgent:
             if not phone:
                 return {"success": False, "error": "Invalid phone number"}
             
-            # Call omni-call Lambda
+            # Call chime-call Lambda
             response = lambda_client.invoke(
-                FunctionName='',
+                FunctionName=CALL_LAMBDA,
                 InvocationType='Event',
                 Payload=json.dumps({
                     'primaryKey': user_id,
+                    'phone': phone,
+                    'business': business_info.get('business_name', ''),
                     'userData': business_info
                 })
             )

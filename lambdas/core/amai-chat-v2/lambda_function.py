@@ -276,7 +276,13 @@ def generate_pdf(business_info, primaryKey):
         safe_name = re.sub(r'[^a-zA-Z0-9]', '_', business_name)
         key = f"strategies/{safe_name}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.html"
         s3.put_object(Bucket=PDF_BUCKET, Key=key, Body=html_content.encode('utf-8'), ContentType='text/html')
-        return f"https://{PDF_BUCKET}.s3.amazonaws.com/{key}"
+        if os.environ.get('STORAGE_PROVIDER') == 'local':
+            return f"/s3/{PDF_BUCKET}/{key}"
+        return s3.generate_presigned_url(
+            'get_object',
+            Params={'Bucket': PDF_BUCKET, 'Key': key},
+            ExpiresIn=86400,
+        )
 
     except Exception as exc:
         print(f"PDF generation error: {exc}")
