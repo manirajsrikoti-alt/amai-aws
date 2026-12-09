@@ -106,8 +106,10 @@ class SupabaseDynamoTable:
         if KeyConditionExpression is not None and hasattr(KeyConditionExpression, "get_expression"):
             expr = KeyConditionExpression.get_expression()
             values = expr.get("values", ())
-            if values:
-                pk_val = str(values[0])
+            for v in values:
+                if not hasattr(v, "name"):
+                    pk_val = str(v)
+                    break
         elif isinstance(KeyConditionExpression, str):
             vals = kwargs.get("ExpressionAttributeValues") or {}
             if vals:

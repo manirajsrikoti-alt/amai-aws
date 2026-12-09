@@ -158,12 +158,19 @@ exports.handler = async (event) => {
   // EXTRACTION — agentic mode OR inline
   // ════════════════════════════════════════════════════════════
   let agentQuestion = null;   // response text from sales agent (agentic mode)
+  let agentNextField = null;  // which field agentQuestion asks about
 
   if (SALES_AGENT) {
     // ── AGENTIC: delegate to amai-sales-agent ────────────────
     clog("info", "Calling sales agent", { fn: SALES_AGENT });
     try {
-      const salesRes    = await invokeLambda(SALES_AGENT, { message: userMessage, user_id: memoryKey });
+      const salesRes    = await invokeLambda(SALES_AGENT, {
+        message:              userMessage,
+        user_id:              memoryKey,
+        business_info:        businessInfo,
+        conversation_history: conversationHistory.slice(-6),
+        skip_save:            true,
+      });
       const salesResult = unwrapPayload(salesRes);
       clog("info", "Sales agent response", { action: salesResult.action, missing: salesResult.missing_fields });
 
@@ -171,13 +178,18 @@ exports.handler = async (event) => {
       if (salesResult.business_info) {
         for (const f of REQUIRED_FIELDS) {
           if (hasValue(salesResult.business_info[f]) && !hasValue(businessInfo[f])) {
-            businessInfo[f] = salesResult.business_info[f];
+            businessInfo[f] = f === "phone"
+              ? (normalizePhone(salesResult.business_info[f]) || salesResult.business_info[f])
+              : salesResult.business_info[f];
           }
         }
       }
 
-      // Capture the question the sales agent generated
-      if (salesResult.response) agentQuestion = salesResult.response;
+      // Capture the question & target field from the sales agent
+      if (salesResult.response) {
+        agentQuestion = salesResult.response;
+        agentNextField = salesResult.next_field || null;
+      }
 
     } catch (err) {
       clog("warn", "Sales agent failed — falling back to inline extraction", { err: err.message });
@@ -240,9 +252,11 @@ exports.handler = async (event) => {
   // BRANCH A: Still collecting — ask next question
   // ════════════════════════════════════════════════════════════
   if (!isComplete) {
-    // Prefer the sales agent's question; fall back to inline generation
-    const aiResponse = agentQuestion
-      || await getNextQuestion(userMessage, conversationHistory, businessInfo, missingFields);
+    // Only reuse sales agent's question if it matches the actual next missing field
+    const validAgentQuestion = agentQuestion && (!agentNextField || agentNextField === missingFields[0]);
+    const aiResponse = validAgentQuestion
+      ? agentQuestion
+      : await getNextQuestion(userMessage, conversationHistory, businessInfo, missingFields);
 
     conversationHistory.push({ role: "user",      content: userMessage  });
     conversationHistory.push({ role: "assistant", content: aiResponse });

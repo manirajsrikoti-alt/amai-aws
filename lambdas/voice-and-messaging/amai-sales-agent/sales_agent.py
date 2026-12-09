@@ -63,7 +63,14 @@ class SalesAgent:
         self.name = "sales_agent"
 
     # ── MAIN ENTRY POINT ──────────────────────────────────────
-    def handle(self, user_message: str, user_id: str) -> dict:
+    def handle(
+        self,
+        user_message: str,
+        user_id: str,
+        existing_info: Optional[dict] = None,
+        conversation_history: Optional[list] = None,
+        skip_save: bool = False,
+    ) -> dict:
         """
         Process one user turn and return a response dict.
 
@@ -79,6 +86,10 @@ class SalesAgent:
         print(f"[SalesAgent] user_id={user_id}  message={user_message!r}")
 
         business_info = self._load(user_id)
+        if isinstance(existing_info, dict):
+            for k, v in existing_info.items():
+                if has_value(v) and not has_value(business_info.get(k)):
+                    business_info[k] = v
 
         # ── Correction path ──────────────────────────────────
         if self._is_correction(user_message):
@@ -86,7 +97,8 @@ class SalesAgent:
             corrected = self._extract_correction(user_message, business_info)
             if corrected:
                 business_info.update(corrected)
-                self._save(user_id, business_info)
+                if not skip_save:
+                    self._save(user_id, business_info)
 
                 missing = [f for f in REQUIRED_FIELDS if not has_value(business_info.get(f))]
                 reply   = self._correction_response(corrected, missing)
@@ -105,7 +117,8 @@ class SalesAgent:
             extracted = self._extract_info(user_message, business_info, missing_before)
             print(f"[SalesAgent] Extracted: {extracted}")
             business_info.update(extracted)
-            self._save(user_id, business_info)
+            if not skip_save:
+                self._save(user_id, business_info)
 
         missing = [f for f in REQUIRED_FIELDS if not has_value(business_info.get(f))]
 
@@ -121,7 +134,7 @@ class SalesAgent:
 
         # ── Ask next question ────────────────────────────────
         next_field = missing[0]
-        question   = self._generate_question(next_field, user_message, business_info)
+        question   = self._generate_question(next_field, user_message, business_info, conversation_history)
 
         return {
             "action":         "ask_question",
@@ -254,7 +267,7 @@ If nothing was found: {{}}"""
                 if k in missing_fields and has_value(v)}
 
     # ── QUESTION GENERATION ──────────────────────────────────
-    def _generate_question(self, field: str, user_message: str, business_info: dict) -> str:
+    def _generate_question(self, field: str, user_message: str, business_info: dict, conversation_history: Optional[list] = None) -> str:
         """
         Generate a natural, context-aware question for the next field.
         Uses Bedrock with the full conversation context.
@@ -266,6 +279,15 @@ If nothing was found: {{}}"""
             f"{f}: {business_info.get(f, '-')}"
             for f in REQUIRED_FIELDS
         )
+
+        recent_lines = []
+        for turn in (conversation_history or [])[-6:]:
+            if isinstance(turn, dict):
+                role = "User" if turn.get("role") == "user" else "AMAI"
+                content = str(turn.get("content", "")).strip()
+                if content:
+                    recent_lines.append(f"{role}: {content[:200]}")
+        recent_block = "\n".join(recent_lines) if recent_lines else "(first turn)"
 
         FIELD_HINTS = {
             "business_name": "Ask for the business name conversationally.",
@@ -281,6 +303,9 @@ If nothing was found: {{}}"""
 CURRENT STATUS (internal — never show this to the user):
 {status}
 
+RECENT CONVERSATION:
+{recent_block}
+
 NEXT FIELD TO ASK ABOUT: {field}
 HOW TO ASK: {FIELD_HINTS.get(field, "Ask naturally.")}
 DETECTED INDUSTRY: {industry}
@@ -290,7 +315,7 @@ USER JUST SAID: "{user_message}"
 Write a 1-2 sentence reply that:
 1. Briefly acknowledges what they just said (naturally, not robotically).
 2. Asks ONE question to learn "{field}".
-3. Never asks about [done] fields.
+3. Never asks about [done] fields or repeats an earlier question from RECENT CONVERSATION.
 4. Sounds like a real person — no emojis, no bullet points.
 
 Reply:"""
